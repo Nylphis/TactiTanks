@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 54698470}
   - component: {fileID: 54698469}
   - component: {fileID: 54698468}
+  - component: {fileID: 54698472}
   m_Layer: 0
   m_Name: TankPart_07
   m_TagString: Untagged
@@ -220,6 +221,19 @@ Transform:
   m_Father: {fileID: 1018416421}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &54698472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54698467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &86264294
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,6 +246,7 @@ GameObject:
   - component: {fileID: 86264298}
   - component: {fileID: 86264297}
   - component: {fileID: 86264296}
+  - component: {fileID: 86264299}
   m_Layer: 0
   m_Name: TankPart_02
   m_TagString: Untagged
@@ -317,6 +332,97 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 86264294}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &86264299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86264294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &105018495
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 105018496}
+  m_Layer: 0
+  m_Name: --------UNITS------------------------------------------------------------
+    (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &105018496
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105018495}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &120419798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 120419799}
+  - component: {fileID: 120419800}
+  m_Layer: 0
+  m_Name: AlliedTank03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &120419799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120419798}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.77, y: 0, z: -5.91}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1273889054}
+  m_Father: {fileID: 0}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &120419800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120419798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6af3de06efb662c4ab8b2116b88058ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _globalMiss: 0
 --- !u!1 &120890569
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,6 +474,7 @@ GameObject:
   - component: {fileID: 140327592}
   - component: {fileID: 140327591}
   - component: {fileID: 140327593}
+  - component: {fileID: 140327594}
   m_Layer: 0
   m_Name: TankPart_02
   m_TagString: Untagged
@@ -453,6 +560,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &140327594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140327589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &197885210
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,7 +666,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
 --- !u!114 &197885213
 MonoBehaviour:
@@ -580,6 +700,7 @@ GameObject:
   - component: {fileID: 223525682}
   - component: {fileID: 223525681}
   - component: {fileID: 223525680}
+  - component: {fileID: 223525683}
   m_Layer: 0
   m_Name: TankPart_06
   m_TagString: Untagged
@@ -665,6 +786,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223525678}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &223525683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223525678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &252963720
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,8 +811,9 @@ GameObject:
   - component: {fileID: 252963723}
   - component: {fileID: 252963722}
   - component: {fileID: 252963721}
+  - component: {fileID: 252963725}
   m_Layer: 0
-  m_Name: Obstacle (1)
+  m_Name: LittleObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -754,14 +889,27 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 252963720}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.29, y: 0, z: 0.57}
-  m_LocalScale: {x: 2.1844, y: 3.413125, z: 3.7953951}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.29, y: -0.69, z: 0.57}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_Father: {fileID: 1285105357}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &252963725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252963720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 30
 --- !u!1 &258576364
 GameObject:
   m_ObjectHideFlags: 0
@@ -774,6 +922,7 @@ GameObject:
   - component: {fileID: 258576368}
   - component: {fileID: 258576367}
   - component: {fileID: 258576366}
+  - component: {fileID: 258576369}
   m_Layer: 0
   m_Name: TankPart_05
   m_TagString: Untagged
@@ -859,6 +1008,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 258576364}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &258576369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258576364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &267147546
 GameObject:
   m_ObjectHideFlags: 0
@@ -871,8 +1033,9 @@ GameObject:
   - component: {fileID: 267147549}
   - component: {fileID: 267147548}
   - component: {fileID: 267147547}
+  - component: {fileID: 267147551}
   m_Layer: 0
-  m_Name: Obstacle
+  m_Name: BigObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -948,14 +1111,27 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267147546}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -7.28, y: 0, z: 0.57}
-  m_LocalScale: {x: 2.1844, y: 3.413125, z: 3.7953951}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_Father: {fileID: 1285105357}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &267147551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267147546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 50
 --- !u!1 &362191724
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,6 +1144,7 @@ GameObject:
   - component: {fileID: 362191727}
   - component: {fileID: 362191726}
   - component: {fileID: 362191728}
+  - component: {fileID: 362191729}
   m_Layer: 0
   m_Name: TankPart_06
   m_TagString: Untagged
@@ -1053,6 +1230,154 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &362191729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362191724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &402707447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 402707448}
+  - component: {fileID: 402707451}
+  - component: {fileID: 402707450}
+  - component: {fileID: 402707449}
+  m_Layer: 0
+  m_Name: ShootingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &402707448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402707447}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1031570852}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &402707449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402707447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eceeac29cd6eb94b8722a87af9de3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 402707451}
+  scopeAndShoot_SC: {fileID: 402707450}
+  _targetedTank: {fileID: 0}
+  _targetedPart: {fileID: 0}
+  _distanceToPart: 0
+  _obstacleValue: 0
+  _accuracyFalloff: 0
+  _generalAccuracy: 0
+  _missChance: 0
+  _globalMiss: 0
+  _localMiss: 0
+  _scratchChance: 0
+--- !u!114 &402707450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402707447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 402707451}
+  alliedTanks:
+  - {fileID: 1825164490}
+  - {fileID: 1031570851}
+  - {fileID: 120419798}
+  maxDistance: 10
+  tankAccuracy: 5
+  inaccuracy: 2
+  barrelAccuracy:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0.1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  tankParts: []
+  partsInRange: []
+  touchedObstacles: []
+  poolOfTargetedTanks: []
+  poolOfTargetedParts: []
+  targetedTank: {fileID: 0}
+  targetedPart: {fileID: 0}
+  distanceToPart: 0
+  obstacleValue: 0
+  accuracyFalloff: 0
+  generalAccuracy: 0
+  missChance: 0
+  globalMiss: 0
+  localMiss: 0
+  scratchChance: 0
+--- !u!114 &402707451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402707447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a470c5357f4ac214b95e71496156357e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scopeAndShoot_SC: {fileID: 402707450}
+  enemyTanks:
+  - {fileID: 2065059957}
+  - {fileID: 1561809231}
+  - {fileID: 1324617468}
+  validTarget: []
 --- !u!1 &422738523
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,6 +1390,7 @@ GameObject:
   - component: {fileID: 422738527}
   - component: {fileID: 422738526}
   - component: {fileID: 422738525}
+  - component: {fileID: 422738528}
   m_Layer: 0
   m_Name: TankPart_04
   m_TagString: Untagged
@@ -1150,6 +1476,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 422738523}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &422738528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422738523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &498535093
 GameObject:
   m_ObjectHideFlags: 0
@@ -1162,6 +1501,7 @@ GameObject:
   - component: {fileID: 498535097}
   - component: {fileID: 498535096}
   - component: {fileID: 498535095}
+  - component: {fileID: 498535098}
   m_Layer: 0
   m_Name: TankPart_03
   m_TagString: Untagged
@@ -1247,6 +1587,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 498535093}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &498535098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 498535093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &558654044
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,7 +1647,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &585654457
 GameObject:
@@ -1308,6 +1661,7 @@ GameObject:
   - component: {fileID: 585654460}
   - component: {fileID: 585654459}
   - component: {fileID: 585654461}
+  - component: {fileID: 585654462}
   m_Layer: 0
   m_Name: TankPart_00
   m_TagString: Untagged
@@ -1393,6 +1747,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &585654462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585654457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &607430507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,45 +1769,16 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 607430509}
-  - component: {fileID: 607430508}
-  - component: {fileID: 607430511}
   - component: {fileID: 607430510}
+  - component: {fileID: 607430511}
+  - component: {fileID: 607430512}
   m_Layer: 0
-  m_Name: ShootingPoints
+  m_Name: ShootingPoint
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &607430508
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 607430507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 435f5782d1f573b4ea44efbbb696a3b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  findEnemyTank_SC: {fileID: 607430510}
-  maxDistance: 10
-  tankAccuracy: 5
-  inaccuracy: 2
-  generalAccuracy: 0
-  distanceToPart: 0
-  barrelAccuracy:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  targetedTank: {fileID: 2065059957}
-  tankParts: []
-  partsInRange: []
-  touchedObstacles: []
-  partLocations: []
 --- !u!4 &607430509
 Transform:
   m_ObjectHideFlags: 0
@@ -1448,13 +1786,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 607430507}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.99, y: 1.9, z: -2.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_Father: {fileID: 1825164491}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &607430510
 MonoBehaviour:
@@ -1468,8 +1806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a470c5357f4ac214b95e71496156357e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scopeAndShoot_SC: {fileID: 607430508}
-  newScopeAndShoot_SC: {fileID: 607430511}
+  scopeAndShoot_SC: {fileID: 607430511}
   enemyTanks:
   - {fileID: 2065059957}
   - {fileID: 1561809231}
@@ -1488,23 +1825,76 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   findEnemyTank_SC: {fileID: 607430510}
+  alliedTanks:
+  - {fileID: 1825164490}
+  - {fileID: 1031570851}
+  - {fileID: 120419798}
   maxDistance: 10
   tankAccuracy: 5
   inaccuracy: 2
-  generalAccuracy: 0
-  distanceToPart: 0
   barrelAccuracy:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0.1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   tankParts: []
   partsInRange: []
-  poolOfTargets: []
   touchedObstacles: []
+  poolOfTargetedTanks: []
+  poolOfTargetedParts: []
   targetedTank: {fileID: 0}
-  partLocations: []
+  targetedPart: {fileID: 0}
+  distanceToPart: 0
+  obstacleValue: 0
+  accuracyFalloff: 0
+  generalAccuracy: 0
+  missChance: 0
+  globalMiss: 0
+  localMiss: 0
+  scratchChance: 0
+--- !u!114 &607430512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607430507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eceeac29cd6eb94b8722a87af9de3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 607430510}
+  scopeAndShoot_SC: {fileID: 607430511}
+  _targetedTank: {fileID: 0}
+  _targetedPart: {fileID: 0}
+  _distanceToPart: 0
+  _obstacleValue: 0
+  _accuracyFalloff: 0
+  _generalAccuracy: 0
+  _missChance: 0
+  _globalMiss: 0
+  _localMiss: 0
+  _scratchChance: 0
 --- !u!1 &691116308
 GameObject:
   m_ObjectHideFlags: 0
@@ -1517,6 +1907,7 @@ GameObject:
   - component: {fileID: 691116311}
   - component: {fileID: 691116310}
   - component: {fileID: 691116312}
+  - component: {fileID: 691116313}
   m_Layer: 0
   m_Name: TankPart_03
   m_TagString: Untagged
@@ -1602,6 +1993,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &691116313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691116308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &794350745
 GameObject:
   m_ObjectHideFlags: 0
@@ -1614,6 +2018,7 @@ GameObject:
   - component: {fileID: 794350748}
   - component: {fileID: 794350747}
   - component: {fileID: 794350749}
+  - component: {fileID: 794350750}
   m_Layer: 0
   m_Name: TankPart_05
   m_TagString: Untagged
@@ -1699,6 +2104,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &794350750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794350745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &802265262
 GameObject:
   m_ObjectHideFlags: 0
@@ -1711,6 +2129,7 @@ GameObject:
   - component: {fileID: 802265266}
   - component: {fileID: 802265265}
   - component: {fileID: 802265264}
+  - component: {fileID: 802265267}
   m_Layer: 0
   m_Name: TankPart_01
   m_TagString: Untagged
@@ -1796,6 +2215,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802265262}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &802265267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802265262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &824671611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 824671612}
+  - component: {fileID: 824671613}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &824671612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824671611}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &824671613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824671611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f793a3d1501be41a875f21b42b8534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &832255742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1847,6 +2323,7 @@ GameObject:
   - component: {fileID: 885065361}
   - component: {fileID: 885065360}
   - component: {fileID: 885065359}
+  - component: {fileID: 885065362}
   m_Layer: 0
   m_Name: TankPart_00
   m_TagString: Untagged
@@ -1932,6 +2409,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885065357}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &885065362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885065357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1003114164
 GameObject:
   m_ObjectHideFlags: 0
@@ -1944,6 +2434,7 @@ GameObject:
   - component: {fileID: 1003114168}
   - component: {fileID: 1003114167}
   - component: {fileID: 1003114166}
+  - component: {fileID: 1003114169}
   m_Layer: 0
   m_Name: TankPart_03
   m_TagString: Untagged
@@ -2029,6 +2520,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1003114164}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1003114169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003114164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1018416420
 GameObject:
   m_ObjectHideFlags: 0
@@ -2068,6 +2572,84 @@ Transform:
   m_Father: {fileID: 1324617470}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1031570851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1031570852}
+  - component: {fileID: 1031570853}
+  m_Layer: 0
+  m_Name: AlliedTank02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1031570852
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031570851}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.08, y: 0, z: 7.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 402707448}
+  m_Father: {fileID: 0}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1031570853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031570851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6af3de06efb662c4ab8b2116b88058ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _globalMiss: 0
+--- !u!1 &1035044873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1035044874}
+  m_Layer: 0
+  m_Name: --------LEVEL------------------------------------------------------------
+    (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1035044874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035044873}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1051415457
 GameObject:
   m_ObjectHideFlags: 0
@@ -2080,6 +2662,7 @@ GameObject:
   - component: {fileID: 1051415461}
   - component: {fileID: 1051415460}
   - component: {fileID: 1051415459}
+  - component: {fileID: 1051415462}
   m_Layer: 0
   m_Name: TankPart_01
   m_TagString: Untagged
@@ -2165,6 +2748,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1051415457}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1051415462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051415457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &1114061697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114061698}
+  m_Layer: 0
+  m_Name: --------BASICS------------------------------------------------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1114061698
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114061697}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1169778961
 GameObject:
   m_ObjectHideFlags: 0
@@ -2177,6 +2804,7 @@ GameObject:
   - component: {fileID: 1169778965}
   - component: {fileID: 1169778964}
   - component: {fileID: 1169778963}
+  - component: {fileID: 1169778966}
   m_Layer: 0
   m_Name: TankPart_00
   m_TagString: Untagged
@@ -2262,6 +2890,219 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1169778961}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1169778966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169778961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &1273889053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1273889054}
+  - component: {fileID: 1273889057}
+  - component: {fileID: 1273889056}
+  - component: {fileID: 1273889055}
+  m_Layer: 0
+  m_Name: ShootingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1273889054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273889053}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 120419799}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1273889055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273889053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eceeac29cd6eb94b8722a87af9de3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 1273889057}
+  scopeAndShoot_SC: {fileID: 1273889056}
+  _targetedTank: {fileID: 0}
+  _targetedPart: {fileID: 0}
+  _distanceToPart: 0
+  _obstacleValue: 0
+  _accuracyFalloff: 0
+  _generalAccuracy: 0
+  _missChance: 0
+  _globalMiss: 0
+  _localMiss: 0
+  _scratchChance: 0
+--- !u!114 &1273889056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273889053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 1273889057}
+  alliedTanks:
+  - {fileID: 1825164490}
+  - {fileID: 1031570851}
+  - {fileID: 120419798}
+  maxDistance: 10
+  tankAccuracy: 5
+  inaccuracy: 2
+  barrelAccuracy:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0.1
+      inSlope: -0.9
+      outSlope: -0.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  tankParts: []
+  partsInRange: []
+  touchedObstacles: []
+  poolOfTargetedTanks: []
+  poolOfTargetedParts: []
+  targetedTank: {fileID: 0}
+  targetedPart: {fileID: 0}
+  distanceToPart: 0
+  obstacleValue: 0
+  accuracyFalloff: 0
+  generalAccuracy: 0
+  missChance: 0
+  globalMiss: 0
+  localMiss: 0
+  scratchChance: 0
+--- !u!114 &1273889057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273889053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a470c5357f4ac214b95e71496156357e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scopeAndShoot_SC: {fileID: 1273889056}
+  enemyTanks:
+  - {fileID: 2065059957}
+  - {fileID: 1561809231}
+  - {fileID: 1324617468}
+  validTarget: []
+--- !u!1 &1275479416
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275479417}
+  m_Layer: 0
+  m_Name: --------MANAGERS------------------------------------------------------------
+    (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1275479417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275479416}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1285105356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1285105357}
+  m_Layer: 0
+  m_Name: Obstacles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1285105357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285105356}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 267147550}
+  - {fileID: 252963724}
+  m_Father: {fileID: 0}
+  m_RootOrder: 14
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1324617468
 GameObject:
   m_ObjectHideFlags: 0
@@ -2314,7 +3155,7 @@ Transform:
   m_Children:
   - {fileID: 1018416421}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1430868397
 GameObject:
@@ -2328,6 +3169,7 @@ GameObject:
   - component: {fileID: 1430868400}
   - component: {fileID: 1430868399}
   - component: {fileID: 1430868398}
+  - component: {fileID: 1430868402}
   m_Layer: 0
   m_Name: TankPart_07
   m_TagString: Untagged
@@ -2413,6 +3255,19 @@ Transform:
   m_Father: {fileID: 832255743}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1430868402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430868397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1561809231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2465,7 +3320,7 @@ Transform:
   m_Children:
   - {fileID: 832255743}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1627717342
 GameObject:
@@ -2479,6 +3334,7 @@ GameObject:
   - component: {fileID: 1627717346}
   - component: {fileID: 1627717345}
   - component: {fileID: 1627717344}
+  - component: {fileID: 1627717347}
   m_Layer: 0
   m_Name: TankPart_06
   m_TagString: Untagged
@@ -2564,6 +3420,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627717342}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1627717347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627717342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1640549163
 GameObject:
   m_ObjectHideFlags: 0
@@ -2576,6 +3445,7 @@ GameObject:
   - component: {fileID: 1640549166}
   - component: {fileID: 1640549165}
   - component: {fileID: 1640549167}
+  - component: {fileID: 1640549168}
   m_Layer: 0
   m_Name: TankPart_01
   m_TagString: Untagged
@@ -2661,6 +3531,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1640549168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640549163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1667601384
 GameObject:
   m_ObjectHideFlags: 0
@@ -2673,6 +3556,7 @@ GameObject:
   - component: {fileID: 1667601387}
   - component: {fileID: 1667601386}
   - component: {fileID: 1667601388}
+  - component: {fileID: 1667601389}
   m_Layer: 0
   m_Name: TankPart_07
   m_TagString: Untagged
@@ -2758,6 +3642,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1667601389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667601384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1719971071
 GameObject:
   m_ObjectHideFlags: 0
@@ -2770,6 +3667,7 @@ GameObject:
   - component: {fileID: 1719971074}
   - component: {fileID: 1719971073}
   - component: {fileID: 1719971075}
+  - component: {fileID: 1719971076}
   m_Layer: 0
   m_Name: TankPart_04
   m_TagString: Untagged
@@ -2855,6 +3753,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1719971076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1719971071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &1781014242
 GameObject:
   m_ObjectHideFlags: 0
@@ -2867,6 +3778,7 @@ GameObject:
   - component: {fileID: 1781014246}
   - component: {fileID: 1781014245}
   - component: {fileID: 1781014244}
+  - component: {fileID: 1781014247}
   m_Layer: 0
   m_Name: TankPart_05
   m_TagString: Untagged
@@ -2952,6 +3864,65 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1781014242}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1781014247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1781014242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
+--- !u!1 &1825164490
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1825164491}
+  - component: {fileID: 1825164492}
+  m_Layer: 0
+  m_Name: AlliedTank01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1825164491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825164490}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.48, y: 0, z: 0.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 607430509}
+  m_Father: {fileID: 0}
+  m_RootOrder: 10
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1825164492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825164490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6af3de06efb662c4ab8b2116b88058ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _globalMiss: 0
 --- !u!1 &1919477178
 GameObject:
   m_ObjectHideFlags: 0
@@ -3035,7 +4006,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1919477182
 MonoBehaviour:
@@ -3082,6 +4053,7 @@ GameObject:
   - component: {fileID: 1978920503}
   - component: {fileID: 1978920502}
   - component: {fileID: 1978920501}
+  - component: {fileID: 1978920504}
   m_Layer: 0
   m_Name: TankPart_04
   m_TagString: Untagged
@@ -3167,6 +4139,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1978920499}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1978920504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978920499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10
 --- !u!1 &2065059957
 GameObject:
   m_ObjectHideFlags: 0
@@ -3198,7 +4183,7 @@ Transform:
   m_Children:
   - {fileID: 120890570}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2065059959
 MonoBehaviour:
@@ -3233,6 +4218,7 @@ GameObject:
   - component: {fileID: 2113844513}
   - component: {fileID: 2113844512}
   - component: {fileID: 2113844511}
+  - component: {fileID: 2113844514}
   m_Layer: 0
   m_Name: TankPart_02
   m_TagString: Untagged
@@ -3318,3 +4304,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2113844509}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2113844514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113844509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _obstacleValue: 10

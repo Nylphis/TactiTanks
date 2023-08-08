@@ -7,9 +7,8 @@ using UnityEngine;
 
 public class FindEnemyTank_SC : MonoBehaviour
 {
-    [Header("Références")]
+    [Header("Script références")]
     public ScopeAndShoot_SC scopeAndShoot_SC;
-    public NewScopeAndShoot_SC newScopeAndShoot_SC;
 
     public List<GameObject> enemyTanks = new List<GameObject>();
     public List<GameObject> validTarget = new List<GameObject>();
@@ -22,6 +21,7 @@ public class FindEnemyTank_SC : MonoBehaviour
     }
 
     [Button(ButtonSizes.Large)]
+    //Récupère les tank ennemis et check lequels sont à portée
     public void FindAnEnemy()
     {
        validTarget.Clear();
@@ -33,6 +33,7 @@ public class FindEnemyTank_SC : MonoBehaviour
                 validTarget.Add(tank);
             }
         }
-        newScopeAndShoot_SC.SetTargetsPool();
+        //update le pool de tank à portée (et donc visable)
+        scopeAndShoot_SC.SetTargetsPool();
     }
 }

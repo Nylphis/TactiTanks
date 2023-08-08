@@ -1,0 +1,225 @@
+using Sirenix.OdinInspector;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor.Build.Content;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+
+public class ScopeAndShoot_SC : MonoBehaviour
+{
+    [Header("Script références")]
+    public FindEnemyTank_SC findEnemyTank_SC;
+    public List<GameObject> alliedTanks = new List<GameObject>();
+
+    [Header("Paramètres de tir")]
+    [Range(0, 50)] public float maxDistance;
+    [Range(0, 50)] public float tankAccuracy;
+    [Range(0, 50)] public float inaccuracy;
+    public AnimationCurve barrelAccuracy;
+    
+    [Header("Paramètres de ciblage")]
+    [SerializeField] private List<GameObject> tankParts = new List<GameObject>();
+    [SerializeField] private List<GameObject> partsInRange = new List<GameObject>();
+    [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
+
+    [SerializeField] private List<GameObject> poolOfTargetedTanks = new List<GameObject>();
+    [SerializeField] private List<GameObject> poolOfTargetedParts = new List<GameObject>();
+
+    [Header("Information sur la cible")]
+    public GameObject targetedTank;
+    public GameObject targetedPart;
+    public float distanceToPart;
+    public float obstacleValue;
+    public float accuracyFalloff;
+    public float generalAccuracy;
+    public float missChance;
+    public float globalMiss = 0f;
+    public float localMiss = 0f;
+    public float scratchChance = 0f;
+
+    private int targetIndex = 0;
+    private int partIndex = 0;
+    public void SetTargetsPool()
+    {
+        poolOfTargetedTanks = findEnemyTank_SC.validTarget;
+    }
+
+    [Button(ButtonSizes.Large)]
+    public void ChooseTarget()
+    {
+        NextTarget(1);
+    }
+    public void NextTarget(int indexUp)
+    {
+        targetIndex = (targetIndex + indexUp + poolOfTargetedTanks.Count) % poolOfTargetedTanks.Count;
+        targetedTank = poolOfTargetedTanks[targetIndex];
+        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankParts_SC>().Parts);
+        partIndex = 0;
+        NextTankPart(0);
+    }
+
+    [Button(ButtonSizes.Large)]
+    public void ChoosePartToShoot()
+    {
+        NextTankPart(1);
+    }
+
+    public void NextTankPart(int indexUp)
+    {
+        partIndex = (partIndex + indexUp + poolOfTargetedParts.Count) % poolOfTargetedParts.Count;
+        targetedPart = poolOfTargetedParts[partIndex];
+    }
+
+    [Button(ButtonSizes.Large)]
+    public void ScopeOnPart()
+    {
+        float _distanceToPart = Vector3.Distance(targetedPart.transform.position, transform.position);
+        distanceToPart = _distanceToPart;
+        
+
+        IsThereObstacles();
+        FDP();
+        FinalAccuracy();
+        ScopedPartInfo();
+    }
+
+    //check si il y a un obstacle entre le point de tir et la partie visée, puis stock le/les obstacles dans une liste
+    public void IsThereObstacles()
+    {
+        touchedObstacles.Clear();
+        RaycastHit[] hits = Physics.RaycastAll(transform.position, targetedPart.transform.position - transform.position, distanceToPart);
+
+        // Vérifie s'il y a des collisions
+        if (hits.Length > 0)
+        {
+            // Parcourt tous les rayons touchés
+            foreach (RaycastHit hit in hits)
+            {
+                GameObject hitObject = hit.collider.gameObject;
+                // Ajoute les objets trouvés dans une liste
+                touchedObstacles.Add(hitObject);
+            }
+            //retire du pool des obstacles l'objet visé pour ne prendre que les objets sur le chemin
+            touchedObstacles.Remove(targetedPart);
+        }
+
+        ObstacleValue();
+    }
+
+    //calcul le montant total du bloquage entre le point de tir et la partie visée
+    public void ObstacleValue()
+    {
+        obstacleValue = 0f;
+
+        if(touchedObstacles != null)
+        {
+            foreach (GameObject touchedObstacle in touchedObstacles)
+            {
+                obstacleValue = obstacleValue + touchedObstacle.GetComponent<ObstacleValue_SC>()._obstacleValue;
+            }
+        }
+        else
+        {
+            print("pas d'obstacle");
+        }
+    }
+
+    //calcul de la précision brute (avant malus / bonus de l'environnement)
+    public void FDP()
+    {
+        accuracyFalloff = distanceToPart / maxDistance;
+        generalAccuracy = (barrelAccuracy.Evaluate(accuracyFalloff) * 100) + tankAccuracy - inaccuracy;
+        missChance = Mathf.Clamp(100f - generalAccuracy, 0f, 100f);
+    }
+
+    public void FinalAccuracy()
+    {
+        globalMiss = gameObject.GetComponentInParent<GlobalMissTransfert_SC>()._globalMiss;
+        if (obstacleValue > 0f)
+        {
+            generalAccuracy = generalAccuracy - obstacleValue + localMiss + globalMiss;
+        }
+    }
+
+    [Button(ButtonSizes.Large)]
+    public void Fire()
+    {
+        if (targetedPart != null)
+        {
+            int random100 = Random.Range(0, 101); //nombre aléatoire entre un min (inclus) et un max (exclus)
+
+            if(random100 > generalAccuracy)
+            {
+                scratchChance = ((2.0f * generalAccuracy) / missChance) * 100;
+                Mathf.Clamp(scratchChance, 0, generalAccuracy);
+                int randomScratch = Random.Range(0, Mathf.RoundToInt(generalAccuracy));
+
+                if(randomScratch > scratchChance)
+                {
+                    print("Missed");
+                    localMiss = localMiss + 5f;
+                    globalMiss = globalMiss + 5f;
+                }
+                else
+                {
+                    print("Scratched");
+                    localMiss = localMiss + 5f;
+                    globalMiss = globalMiss + 5f;
+                }
+
+            }
+            else
+            {
+                print("Hit");
+                localMiss = 0f;
+                globalMiss = 0f;
+            }
+            UpdateGlobalMiss();
+        }
+    }
+
+    public void UpdateGlobalMiss()
+    {
+        foreach (GameObject allied in alliedTanks)
+        {
+            allied.GetComponent<GlobalMissTransfert_SC>()._globalMiss = globalMiss;
+        }
+    }
+    public void ScopedPartInfo()
+    {
+        
+        print("Distance de la partie = " + distanceToPart);
+        print("Valeur de blocage = " + obstacleValue);
+        print("Perte de précision = " + accuracyFalloff);
+        print("Précision générale = " + generalAccuracy);
+        print("Local miss = " + localMiss);
+        print("Global miss = " + globalMiss);
+        
+    }
+
+    public void ClearAll()
+    {
+        tankParts.Clear();
+        partsInRange.Clear();
+        touchedObstacles.Clear();
+        poolOfTargetedTanks.Clear();
+        poolOfTargetedParts.Clear();
+
+        targetedTank = null;
+        targetedPart = null;
+        distanceToPart = 0f;
+        obstacleValue = 0f;
+        accuracyFalloff = 0f;
+        generalAccuracy = 0f;
+        missChance = 0f;
+        scratchChance = 0f;
+    }
+
+    public void OnDrawGizmosSelected()
+    {
+        if(targetedPart != null)
+        {
+            Gizmos.DrawLine(transform.position, targetedPart.transform.position);
+        }
+    }
+}
