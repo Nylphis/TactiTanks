@@ -116,8 +116,8 @@ public class TankMouvement_SC : MonoBehaviour
     void RotationCalcul()
     {
         //calcul de la distance de rotation entre le start et le curseur
-        finalAngle = Quaternion.ToEulerAngles();
-        initialAngle = transform.rotation;
+        //finalAngle = Quaternion.ToEulerAngles();
+        //initialAngle = transform.rotation;
         angleToRotate = initialAngle.z - finalAngle.z;
         
         //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
@@ -145,9 +145,9 @@ public class TankMouvement_SC : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / timeToMove);
-            float calcul = Mathf.Lerp(initialAngle, finalAngle, t);
+            //float calcul = Mathf.Lerp(initialAngle, finalAngle, t);
 
-            transform.rotation = Quaternion.Euler(transform.rotation.x, calcul, transform.rotation.z);
+            //transform.rotation = Quaternion.Euler(transform.rotation.x, calcul, transform.rotation.z);
             return;
         }
 
