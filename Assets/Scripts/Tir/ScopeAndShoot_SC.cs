@@ -215,7 +215,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         scratchChance = 0f;
     }
 
-    public void OnDrawGizmosSelected()
+    public void OnDrawGizmos()
     {
         if(targetedPart != null)
         {
