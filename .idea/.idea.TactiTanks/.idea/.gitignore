@@ -4,10 +4,10 @@
 # Rider ignored files
 /modules.xml
 /.idea.TactiTanks.iml
-/contentModel.xml
 /projectSettingsUpdater.xml
-# Editor-based HTTP Client requests
-/httpRequests/
+/contentModel.xml
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
