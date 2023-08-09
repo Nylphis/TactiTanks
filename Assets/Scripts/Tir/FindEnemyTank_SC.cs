@@ -8,8 +8,10 @@ using UnityEngine;
 public class FindEnemyTank_SC : MonoBehaviour
 {
     [Header("Script références")]
-    public ScopeAndShoot_SC scopeAndShoot_SC;
+    [HideInInspector] public ScopeAndShoot_SC scopeAndShoot_SC;
 
+    [Header("Enemy values")]
+    public string enemyTag;
     public List<GameObject> enemyTanks = new List<GameObject>();
     public List<GameObject> validTarget = new List<GameObject>();
 
@@ -17,7 +19,14 @@ public class FindEnemyTank_SC : MonoBehaviour
 
     public void Awake()
     {
+        scopeAndShoot_SC = gameObject.GetComponent<ScopeAndShoot_SC>();
         maxRange = scopeAndShoot_SC.maxDistance;
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(enemyTag);
+
+        foreach(GameObject enemyObj in enemy)
+        {
+            enemyTanks.Add(enemyObj);
+        }
     }
 
     [Button(ButtonSizes.Large)]
