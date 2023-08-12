@@ -8,6 +8,7 @@ public class Tank
     public string tankName;
     public tankType type;
     public List<GameObject> Parts = new List<GameObject>(); //Liste de toutes les parties visables du tank
+    public List<GameObject> Plate = new List<GameObject>(); //Liste de toutes les parties de blindage du tank
 
     [Header("Squad")]
     public string alliedTag;
@@ -35,6 +36,7 @@ public class Armor
 {
     public float intergrity;
     public float damageReduction;
+    public GameObject plating;
 }
 public class TankStats_SC : MonoBehaviour
 {
@@ -45,12 +47,20 @@ public class TankStats_SC : MonoBehaviour
     //récupère tous les enfants de l'enfant à l'indice 0 pour les mettres dans la liste "Parts"
     private void Awake()
     {
-        int childCount = transform.GetChild(1).childCount;
+        int partsCount = transform.GetChild(1).childCount;
 
-        for (int i = 0; i < childCount; i++)
+        for (int i = 0; i < partsCount; i++)
         {
             Transform child = transform.GetChild(1).GetChild(i);
             tankStat.Parts.Add(child.gameObject);
+        }
+        
+        int plateCount = transform.GetChild(2).childCount;
+
+        for (int i = 0; i < plateCount; i++)
+        {
+            Transform child = transform.GetChild(1).GetChild(i);
+            tankStat.Plate.Add(child.gameObject);
         }
     }
 

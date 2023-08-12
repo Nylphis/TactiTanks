@@ -14,7 +14,17 @@ public class MovementPhase_SC : MonoBehaviour
 
     [OnValueChanged("Refresh")]
     [Range(-180f, 180f)] public float cursorRotationValue;
-    
+
+    private void Update()
+    {
+        /*
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            BougerLeTank();
+        }
+        */
+    }
+
     void Refresh()
     {
         controlsMouvements_SC._cursorForwardValue = cursorForwardValue;
