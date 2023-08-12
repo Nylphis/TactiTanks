@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class ChooseTank_SC : MonoBehaviour
@@ -8,56 +9,159 @@ public class ChooseTank_SC : MonoBehaviour
     [Header("Script références")]
     public ShootingPhase_SC shootingPhase_SC;
 
-    public List<GameObject> alliedTanks = new List<GameObject>();
+    [Header("Squad informations")]
+    public string redTag;
+    public string blueTag;
+    public List<GameObject> redTanks = new List<GameObject>();
+    public List<GameObject> blueTanks = new List<GameObject>();
 
-    public GameObject alliedTank01;
-    public GameObject alliedTank02;
-    public GameObject alliedTank03;
+    public GameObject blueTank01;
+    public GameObject blueTank02;
+    public GameObject blueTank03;
+    
+    public GameObject redTank01;
+    public GameObject redTank02;
+    public GameObject redTank03;
+
+    [Header("Gizmos related")]
+    public GameObject actualTank;
+    [Range(0, 50)] public float gizmosRadius = 20f;
 
     public void Awake()
     {
-        foreach(GameObject tank in alliedTanks)
+        GameObject[] red = GameObject.FindGameObjectsWithTag(redTag);
+
+        foreach (GameObject redObj in red)
         {
-            if (tank.name.Equals("AlliedTank01"))
+            redTanks.Add(redObj);
+        }
+
+        foreach (GameObject tank in redTanks)
+        {
+            if (tank.name.Equals("RedTank01"))
             {
-                alliedTank01 = tank;
+                redTank01 = tank;
             }
-            if (tank.name.Equals("AlliedTank02"))
+            if (tank.name.Equals("RedTank02"))
             {
-                alliedTank02 = tank;
+                redTank02 = tank;
             }
-            if (tank.name.Equals("AlliedTank03"))
+            if (tank.name.Equals("RedTank03"))
             {
-                alliedTank03 = tank;
+                redTank03 = tank;
             }
         }
 
-        shootingPhase_SC.findEnemyTank_SC = alliedTank01.GetComponentInChildren<FindEnemyTank_SC>();
-        shootingPhase_SC.scopeAndShoot_SC = alliedTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        GameObject[] blue = GameObject.FindGameObjectsWithTag(blueTag);
+
+        foreach (GameObject blueObj in blue)
+        {
+            blueTanks.Add(blueObj);
+        }
+
+        foreach (GameObject tank in blueTanks)
+        {
+            if (tank.name.Equals("BlueTank01"))
+            {
+                blueTank01 = tank;
+            }
+            if (tank.name.Equals("BlueTank02"))
+            {
+                blueTank02 = tank;
+            }
+            if (tank.name.Equals("BlueTank03"))
+            {
+                blueTank03 = tank;
+            }
+        }
     }
 
-    [ButtonGroup]
-    public void Tank1()
+    private void Start()
     {
-        shootingPhase_SC.ClearAll();
-        shootingPhase_SC.findEnemyTank_SC = alliedTank01.GetComponentInChildren<FindEnemyTank_SC>();
-        shootingPhase_SC.scopeAndShoot_SC = alliedTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        int randomStart = Random.Range(0, 2);
+        if(randomStart == 0)
+        {
+            print("Red team start");
+            shootingPhase_SC.findEnemyTank_SC = redTank01.GetComponentInChildren<FindEnemyTank_SC>();
+            shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+            actualTank = redTank01;
+        }
+        else
+        {
+            print("Blue team start");
+            shootingPhase_SC.findEnemyTank_SC = blueTank01.GetComponentInChildren<FindEnemyTank_SC>();
+            shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+            actualTank = blueTank01;
+        }
     }
 
-    [ButtonGroup]
-    public void Tank2()
+    #region Buttons
+
+
+    [BoxGroup("Tanks", ShowLabel = true)]
+    [TitleGroup("Tanks/Red tanks buttons")]
+    [ButtonGroup("Tanks/Red tanks buttons/Buttons")]
+    public void RedTank01()
     {
         shootingPhase_SC.ClearAll();
-        shootingPhase_SC.findEnemyTank_SC = alliedTank02.GetComponentInChildren<FindEnemyTank_SC>();
-        shootingPhase_SC.scopeAndShoot_SC = alliedTank02.GetComponentInChildren<ScopeAndShoot_SC>();
+        shootingPhase_SC.findEnemyTank_SC = redTank01.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = redTank01;
     }
 
-    [ButtonGroup]
-    public void Tank3()
+    [ButtonGroup("Tanks/Red tanks buttons/Buttons")]
+    public void RedTank02()
     {
         shootingPhase_SC.ClearAll();
-        shootingPhase_SC.findEnemyTank_SC = alliedTank03.GetComponentInChildren<FindEnemyTank_SC>();
-        shootingPhase_SC.scopeAndShoot_SC = alliedTank03.GetComponentInChildren<ScopeAndShoot_SC>();
+        shootingPhase_SC.findEnemyTank_SC = redTank02.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = redTank02.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = redTank02;
+    }
+
+    [ButtonGroup("Tanks/Red tanks buttons/Buttons")]
+    public void RedTank03()
+    {
+        shootingPhase_SC.ClearAll();
+        shootingPhase_SC.findEnemyTank_SC = redTank03.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = redTank03.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = redTank03;
+    }
+
+    [TitleGroup("Tanks/Blue tanks buttons")]
+    [ButtonGroup("Tanks/Blue tanks buttons/Buttons")]
+    public void BlueTank01()
+    {
+        shootingPhase_SC.ClearAll();
+        shootingPhase_SC.findEnemyTank_SC = blueTank01.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = blueTank01;
+    }
+
+    [ButtonGroup("Tanks/Blue tanks buttons/Buttons")]
+    public void BlueTank02()
+    {
+        shootingPhase_SC.ClearAll();
+        shootingPhase_SC.findEnemyTank_SC = blueTank02.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = blueTank02.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = blueTank02;
+    }
+
+    [ButtonGroup("Tanks/Blue tanks buttons/Buttons")]
+    public void BlueTank03()
+    {
+        shootingPhase_SC.ClearAll();
+        shootingPhase_SC.findEnemyTank_SC = blueTank03.GetComponentInChildren<FindEnemyTank_SC>();
+        shootingPhase_SC.scopeAndShoot_SC = blueTank03.GetComponentInChildren<ScopeAndShoot_SC>();
+        actualTank = blueTank03;
+    }
+    #endregion
+
+    public void OnDrawGizmos()
+    {
+        if (actualTank != null)
+        {
+            Gizmos.DrawWireSphere(actualTank.transform.position, gizmosRadius);
+        }
     }
 
 }

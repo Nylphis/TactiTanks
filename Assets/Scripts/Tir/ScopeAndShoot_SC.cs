@@ -8,13 +8,15 @@ using UnityEngine;
 public class ScopeAndShoot_SC : MonoBehaviour
 {
     [Header("Script références")]
-    public FindEnemyTank_SC findEnemyTank_SC;
+    [HideInInspector] public FindEnemyTank_SC findEnemyTank_SC;
     public List<GameObject> alliedTanks = new List<GameObject>();
+    public string alliedTag;
+
 
     [Header("Paramètres de tir")]
-    [Range(0, 50)] public float maxDistance;
-    [Range(0, 50)] public float tankAccuracy;
-    [Range(0, 50)] public float inaccuracy;
+    [Range(0, 50)] public float maxDistance = 20f;
+    [Range(0, 50)] public float tankAccuracy = 5f;
+    [Range(0, 50)] public float inaccuracy = 2f;
     public AnimationCurve barrelAccuracy;
     
     [Header("Paramètres de ciblage")]
@@ -39,6 +41,19 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     private int targetIndex = 0;
     private int partIndex = 0;
+
+    private void Awake()
+    {
+        findEnemyTank_SC = gameObject.GetComponent<FindEnemyTank_SC>();
+
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(alliedTag);
+
+        foreach (GameObject enemyObj in enemy)
+        {
+            alliedTanks.Add(enemyObj);
+        }
+    }
+
     public void SetTargetsPool()
     {
         poolOfTargetedTanks = findEnemyTank_SC.validTarget;
@@ -150,7 +165,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
             if(random100 > generalAccuracy)
             {
-                scratchChance = ((2.0f * generalAccuracy) / missChance) * 100;
+                scratchChance = ((0.2f * generalAccuracy) / missChance) * 100;
                 Mathf.Clamp(scratchChance, 0, generalAccuracy);
                 int randomScratch = Random.Range(0, Mathf.RoundToInt(generalAccuracy));
 
