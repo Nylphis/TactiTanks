@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2665430338692449540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2665430338692449539}
+  - component: {fileID: 2665430338692449538}
+  - component: {fileID: 2665430338692449537}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2665430338692449539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665430338692449540}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2665430338692449538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665430338692449540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f793a3d1501be41a875f21b42b8534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootingPhase_SC: {fileID: 2665430338692449537}
+  redTag: RedTeam
+  blueTag: BlueTeam
+  redTanks: []
+  blueTanks: []
+  blueTank01: {fileID: 0}
+  blueTank02: {fileID: 0}
+  blueTank03: {fileID: 0}
+  redTank01: {fileID: 0}
+  redTank02: {fileID: 0}
+  redTank03: {fileID: 0}
+  actualTank: {fileID: 0}
+  gizmosRadius: 6.3
+--- !u!114 &2665430338692449537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665430338692449540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eceeac29cd6eb94b8722a87af9de3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findEnemyTank_SC: {fileID: 0}
+  scopeAndShoot_SC: {fileID: 0}
+  _targetedTank: {fileID: 0}
+  _targetedPart: {fileID: 0}
+  _distanceToPart: 0
+  _obstacleValue: 0
+  _accuracyFalloff: 0
+  _generalAccuracy: 0
+  _missChance: 0
+  _globalMiss: 0
+  _localMiss: 0
+  _scratchChance: 0
