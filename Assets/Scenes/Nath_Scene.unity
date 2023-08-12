@@ -1063,7 +1063,6 @@ GameObject:
   - component: {fileID: 1158996334}
   - component: {fileID: 1158996337}
   - component: {fileID: 1158996336}
-  - component: {fileID: 1158996335}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -1086,20 +1085,6 @@ Transform:
   m_Father: {fileID: 1169140775}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!136 &1158996335
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158996333}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &1158996336
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1516,7 +1501,6 @@ GameObject:
   - component: {fileID: 1740448683}
   - component: {fileID: 1740448686}
   - component: {fileID: 1740448685}
-  - component: {fileID: 1740448684}
   m_Layer: 0
   m_Name: Moving Counter
   m_TagString: Untagged
@@ -1539,19 +1523,6 @@ Transform:
   m_Father: {fileID: 1202013830}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1740448684
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1740448682}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1740448685
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1859,7 +1830,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1986543811}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 2.7713294}
+  m_LocalPosition: {x: 0, y: 0.4, z: 2.7713294}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1925,7 +1896,7 @@ Rigidbody:
   m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -1945,8 +1916,8 @@ MonoBehaviour:
   cursorTransform: {fileID: 1740448683}
   cursorRotation: {fileID: 1169140775}
   startPoint: {fileID: 1202013830}
-  timeByUnit: 0.5
-  timeByAngle: 0.05
+  timeByUnit: 0.3
+  timeByAngle: 0.03
   energyToMoveByUnit: 0.5
   energyToRotateByUnit: 0.5
   distanceToMove: 0

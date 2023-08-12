@@ -1,4 +1,6 @@
+using System;
 using Sirenix.OdinInspector;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -115,10 +117,56 @@ public class TankMouvement_SC : MonoBehaviour
     [ButtonGroup("Buttons/Rotation Buttons")]
     void RotationCalcul()
     {
+        //standardisation des rotation
+        float tankRotation = transform.rotation.eulerAngles.y;
+        float cursorRotationY = cursorRotation.rotation.eulerAngles.y;
+        
+        {//l'angle de rotation du tank est restreint entre -180° et 180°
+            if (tankRotation > 180)
+            {
+                tankRotation -= 360;
+                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
+                    transform.rotation.eulerAngles.z);
+            }
+
+            if (tankRotation < -180)
+            {
+                tankRotation += 360;
+                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
+                    transform.rotation.eulerAngles.z);
+            }
+        }
+        if (cursorRotationY > 180)
+        {
+            cursorRotationY -= 360;
+        }
+        if (cursorRotationY < -180)
+        {
+            cursorRotationY += 360;
+        }
+
         //calcul de la distance de rotation entre le start et le curseur
-        finalAngle = Quaternion.ToEulerAngles();
-        initialAngle = transform.rotation;
-        angleToRotate = initialAngle.z - finalAngle.z;
+        float calcul = tankRotation - cursorRotationY; 
+        if (calcul >= 0)
+        {
+            if (calcul > 180)
+            {
+                calcul -= 360;
+                
+            }
+        }
+        else
+        {
+            if (calcul < -180)
+            {
+                calcul += 360;
+            }
+        }
+        
+        angleToRotate = Mathf.Abs(calcul);
+        initialAngle = new Vector3(transform.rotation.x, tankRotation, transform.rotation.z);
+        finalAngle = new Vector3(transform.rotation.x, tankRotation - calcul, transform.rotation.z);
+        
         
         //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
         //ce temps est calculé via une unité fixe ( timeByUnit ) modifiée par la vitesse du tank
@@ -145,9 +193,9 @@ public class TankMouvement_SC : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / timeToMove);
-            float calcul = Mathf.Lerp(initialAngle, finalAngle, t);
+            Vector3 calcul = Vector3.Lerp(initialAngle, finalAngle, t);
 
-            transform.rotation = Quaternion.Euler(transform.rotation.x, calcul, transform.rotation.z);
+            transform.rotation = Quaternion.Euler(calcul);
             return;
         }
 
