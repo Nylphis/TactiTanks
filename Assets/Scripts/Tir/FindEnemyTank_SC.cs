@@ -9,24 +9,33 @@ public class FindEnemyTank_SC : MonoBehaviour
 {
     [Header("Script références")]
     [HideInInspector] public ScopeAndShoot_SC scopeAndShoot_SC;
+    [HideInInspector] public TankStats_SC tankStats_SC;
 
     [Header("Enemy values")]
-    public string enemyTag;
+    [HideInInspector] public string _enemyTag;
     public List<GameObject> enemyTanks = new List<GameObject>();
     public List<GameObject> validTarget = new List<GameObject>();
 
-    private float maxRange;
+    private float _maxRange;
 
     public void Awake()
     {
-        scopeAndShoot_SC = gameObject.GetComponent<ScopeAndShoot_SC>();
-        maxRange = scopeAndShoot_SC.maxDistance;
-        GameObject[] enemy = GameObject.FindGameObjectsWithTag(enemyTag);
+        Setup();
+        
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(_enemyTag);
 
         foreach(GameObject enemyObj in enemy)
         {
             enemyTanks.Add(enemyObj);
         }
+    }
+
+    public void Setup()
+    {
+        tankStats_SC = gameObject.GetComponentInParent<TankStats_SC>();
+        scopeAndShoot_SC = gameObject.GetComponent<ScopeAndShoot_SC>();
+        _maxRange = tankStats_SC.tankStat.maxRange;
+        _enemyTag = tankStats_SC.tankStat.enemyTag;
     }
 
     [Button(ButtonSizes.Large)]
@@ -37,7 +46,7 @@ public class FindEnemyTank_SC : MonoBehaviour
         foreach (var tank in enemyTanks)
         {
             float _distanceToEnemy = Vector3.Distance(tank.transform.position, transform.position);
-            if (_distanceToEnemy <= maxRange)
+            if (_distanceToEnemy <= _maxRange)
             {
                 validTarget.Add(tank);
             }

@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Build.Content;
 using UnityEditor.Rendering;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class ChooseTank_SC : MonoBehaviour
 {
     [Header("Script références")]
     public ShootingPhase_SC shootingPhase_SC;
+    public MovementPhase_SC movementPhase_SC;
 
     [Header("Squad informations")]
     public string redTag;
@@ -29,6 +31,13 @@ public class ChooseTank_SC : MonoBehaviour
 
     public void Awake()
     {
+        Setup();
+    }
+
+    public void Setup()
+    {
+        shootingPhase_SC = gameObject.GetComponent<ShootingPhase_SC>();
+
         GameObject[] red = GameObject.FindGameObjectsWithTag(redTag);
 
         foreach (GameObject redObj in red)
@@ -82,16 +91,21 @@ public class ChooseTank_SC : MonoBehaviour
         if(randomStart == 0)
         {
             print("Red team start");
+            actualTank = redTank01;
             shootingPhase_SC.findEnemyTank_SC = redTank01.GetComponentInChildren<FindEnemyTank_SC>();
             shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponentInChildren<ScopeAndShoot_SC>();
-            actualTank = redTank01;
+            movementPhase_SC.tankMouvement_SC = redTank01.GetComponent<TankMouvement_SC>();
+            movementPhase_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
+            
         }
         else
         {
             print("Blue team start");
+            actualTank = blueTank01;
             shootingPhase_SC.findEnemyTank_SC = blueTank01.GetComponentInChildren<FindEnemyTank_SC>();
             shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponentInChildren<ScopeAndShoot_SC>();
-            actualTank = blueTank01;
+            movementPhase_SC.tankMouvement_SC = blueTank01.GetComponent<TankMouvement_SC>();
+            movementPhase_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
         }
     }
 
@@ -106,6 +120,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = redTank01.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = redTank01.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank01;
     }
 
@@ -115,6 +131,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = redTank02.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = redTank02.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = redTank02.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = redTank02.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank02;
     }
 
@@ -124,6 +142,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = redTank03.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = redTank03.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = redTank03.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = redTank03.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank03;
     }
 
@@ -134,6 +154,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = blueTank01.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = blueTank01.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank01;
     }
 
@@ -143,6 +165,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = blueTank02.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = blueTank02.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = blueTank02.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = blueTank02.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank02;
     }
 
@@ -152,6 +176,8 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC.ClearAll();
         shootingPhase_SC.findEnemyTank_SC = blueTank03.GetComponentInChildren<FindEnemyTank_SC>();
         shootingPhase_SC.scopeAndShoot_SC = blueTank03.GetComponentInChildren<ScopeAndShoot_SC>();
+        movementPhase_SC.tankMouvement_SC = blueTank03.GetComponent<TankMouvement_SC>();
+        movementPhase_SC.controlsMouvements_SC = blueTank03.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank03;
     }
     #endregion

@@ -72,7 +72,7 @@ public class TankMouvement_SC : MonoBehaviour
     
     [TitleGroup("Buttons")]
     [ButtonGroup("Buttons/ Mouvement Buttons")]
-    void MovementCalcul()
+    public void MovementCalcul()
     {
         //calcul de la distance ( distanceToMove ) entre le start et le curseur
         distanceToMove = Vector3.Distance(startPoint.position, cursorTransform.position);
@@ -96,7 +96,7 @@ public class TankMouvement_SC : MonoBehaviour
     private Vector3 positionToMove;
     private Vector3 initialPosition;
     [ButtonGroup("Buttons/Mouvement Buttons")]
-    void MoveTank()
+    public void MoveTank()
     {
         shouldMove = true;
         if (elapsedTime < timeToMove)
@@ -115,7 +115,7 @@ public class TankMouvement_SC : MonoBehaviour
     #region Rotation
     
     [ButtonGroup("Buttons/Rotation Buttons")]
-    void RotationCalcul()
+    public void RotationCalcul()
     {
         //standardisation des rotation
         float tankRotation = transform.rotation.eulerAngles.y;
@@ -186,7 +186,7 @@ public class TankMouvement_SC : MonoBehaviour
     private Vector3 finalAngle;
     private Vector3 initialAngle;
     [ButtonGroup("Buttons/Rotation Buttons")]
-    void RotateTank()
+    public void RotateTank()
     {
         shouldRotate = true;
         if (elapsedTime < timeToMove)

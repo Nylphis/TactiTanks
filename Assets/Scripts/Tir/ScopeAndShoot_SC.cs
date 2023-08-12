@@ -9,18 +9,18 @@ public class ScopeAndShoot_SC : MonoBehaviour
 {
     [Header("Script références")]
     [HideInInspector] public FindEnemyTank_SC findEnemyTank_SC;
+    [HideInInspector] public TankStats_SC tankStats_SC;
     public List<GameObject> alliedTanks = new List<GameObject>();
-    public string alliedTag;
+    [HideInInspector] public string _alliedTag;
 
 
     [Header("Paramètres de tir")]
-    [Range(0, 50)] public float maxDistance = 20f;
-    [Range(0, 50)] public float tankAccuracy = 5f;
-    [Range(0, 50)] public float inaccuracy = 2f;
-    public AnimationCurve barrelAccuracy;
+    [HideInInspector] public float _maxRange;
+    [HideInInspector] public float _tankAccuracy;
+    [HideInInspector] public float _inaccuracy;
+    [HideInInspector] public AnimationCurve _barrelAccuracy;
     
     [Header("Paramètres de ciblage")]
-    [SerializeField] private List<GameObject> tankParts = new List<GameObject>();
     [SerializeField] private List<GameObject> partsInRange = new List<GameObject>();
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
 
@@ -44,14 +44,25 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     private void Awake()
     {
-        findEnemyTank_SC = gameObject.GetComponent<FindEnemyTank_SC>();
+        Setup();
 
-        GameObject[] enemy = GameObject.FindGameObjectsWithTag(alliedTag);
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(_alliedTag);
 
         foreach (GameObject enemyObj in enemy)
         {
             alliedTanks.Add(enemyObj);
         }
+    }
+
+    public void Setup()
+    {
+        tankStats_SC = gameObject.GetComponentInParent<TankStats_SC>();
+        findEnemyTank_SC = gameObject.GetComponent<FindEnemyTank_SC>();
+        _alliedTag = tankStats_SC.tankStat.alliedTag;
+        _maxRange = tankStats_SC.tankStat.maxRange;
+        _tankAccuracy = tankStats_SC.tankStat.tankAccuracy;
+        _inaccuracy = tankStats_SC.tankStat.inaccuracy;
+        _barrelAccuracy = tankStats_SC.tankStat.barrelAccuracy;
     }
 
     public void SetTargetsPool()
@@ -68,7 +79,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         targetIndex = (targetIndex + indexUp + poolOfTargetedTanks.Count) % poolOfTargetedTanks.Count;
         targetedTank = poolOfTargetedTanks[targetIndex];
-        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankParts_SC>().Parts);
+        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tankStat.Parts);
         partIndex = 0;
         NextTankPart(0);
     }
@@ -142,8 +153,8 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //calcul de la précision brute (avant malus / bonus de l'environnement)
     public void FDP()
     {
-        accuracyFalloff = distanceToPart / maxDistance;
-        generalAccuracy = (barrelAccuracy.Evaluate(accuracyFalloff) * 100) + tankAccuracy - inaccuracy;
+        accuracyFalloff = distanceToPart / _maxRange;
+        generalAccuracy = (_barrelAccuracy.Evaluate(accuracyFalloff) * 100) + _tankAccuracy - _inaccuracy;
         missChance = Mathf.Clamp(100f - generalAccuracy, 0f, 100f);
     }
 
@@ -214,7 +225,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     public void ClearAll()
     {
-        tankParts.Clear();
         partsInRange.Clear();
         touchedObstacles.Clear();
         poolOfTargetedTanks.Clear();

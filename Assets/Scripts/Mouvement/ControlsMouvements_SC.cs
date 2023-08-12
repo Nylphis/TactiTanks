@@ -4,16 +4,21 @@ using UnityEngine;
 public class ControlsMouvements_SC : MonoBehaviour
 {
     [OnValueChanged("Refresh")]
-    [Range(0, 40)] public float cursorForwardValue;
+    [Range(0, 40)] public float _cursorForwardValue;
     
     [OnValueChanged("Refresh")]
-    [Range(-180f, 180f)] public float cursorRotationValue;
+    [Range(-180f, 180f)] public float _cursorRotationValue;
     
     [Range(0.1f, 5)] public float incrementValue;
     
     private Transform cursorForward;
     private Transform cursorRotation;
-    
+
+    private void Update()
+    {
+        Refresh();
+    }
+
     [ButtonGroup("Modify cursor distance")]
     [ButtonGroup("Modify cursor distance/Increment")]
     public void IncrementDistance()
@@ -35,7 +40,7 @@ public class ControlsMouvements_SC : MonoBehaviour
             cursorForward = GetComponent<TankMouvement_SC>().cursorTransform;
         }
         
-        cursorForwardValue = Mathf.Clamp(cursorForwardValue + arg, 0, 40);
+        _cursorForwardValue = Mathf.Clamp(_cursorForwardValue + arg, 0, 40);
         Refresh();
     }
 
@@ -45,12 +50,12 @@ public class ControlsMouvements_SC : MonoBehaviour
         {
             cursorForward = GetComponent<TankMouvement_SC>().cursorTransform;
         }
-        cursorForward.localPosition = new Vector3(0, 0, cursorForwardValue);
+        cursorForward.localPosition = new Vector3(0, 0, _cursorForwardValue);
         
         if (cursorRotation == null)
         {
             cursorRotation = GetComponent<TankMouvement_SC>().cursorRotation;
         }
-        cursorRotation.localRotation = Quaternion.Euler(0, cursorRotationValue, 0);
+        cursorRotation.localRotation = Quaternion.Euler(0, _cursorRotationValue, 0);
     }
 }
