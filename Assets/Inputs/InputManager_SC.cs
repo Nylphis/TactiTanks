@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using UnityEngine.InputSystem;
 using UnityEngine;
 using System.Numerics;
@@ -13,6 +14,7 @@ public class InputManager_SC : MonoBehaviour
     public ControlsMouvements_SC controlsMouvements_SC;
 
     public float cursorValue;
+    public float rotationCursorValue;
 
     private void Awake()
     {
@@ -21,6 +23,9 @@ public class InputManager_SC : MonoBehaviour
 
         tankMovement.Bouger.started += _nothing => movementPhase_SC.BougerLeTank();
         tankMovement.Cursor.performed += context => cursorValue = context.ReadValue<float>();
+        tankMovement.RotationCursor.performed += context => rotationCursorValue = context.ReadValue<float>();
+
+        controlsMouvements_SC = movementPhase_SC.controlsMouvements_SC;
     }
 
     private void OnEnable()
@@ -33,8 +38,9 @@ public class InputManager_SC : MonoBehaviour
         tankActionAsset.Disable();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        controlsMouvements_SC._cursorForwardValue += cursorValue;
+        movementPhase_SC.controlsMouvements_SC.ModifyCursorRange(cursorValue);
+        movementPhase_SC.controlsMouvements_SC.ModifyRotationCursor(rotationCursorValue);
     }
 }

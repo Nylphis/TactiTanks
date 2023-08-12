@@ -44,6 +44,15 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""RotationCursor"",
+                    ""type"": ""PassThrough"",
+                    ""id"": ""7cccbeef-4b7d-4d88-a9ed-d36e2376cc0b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -72,7 +81,7 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""positive"",
                     ""id"": ""cd3e2693-2565-4fc6-ae11-6358b2f5b49b"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""path"": ""<Keyboard>/w"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -83,11 +92,44 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""negative"",
                     ""id"": ""082fd5e5-5b9a-4111-9cff-5706923f8463"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/s"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Cursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""3aa0dd50-8100-4eed-b6bf-62fa6086a535"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""08e529a7-a765-4c31-9ab1-4a057938f6b0"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""2d7faadd-2e17-4ebf-83af-25792a55b737"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 }
@@ -100,6 +142,7 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
         m_TankMovement = asset.FindActionMap("TankMovement", throwIfNotFound: true);
         m_TankMovement_Bouger = m_TankMovement.FindAction("Bouger", throwIfNotFound: true);
         m_TankMovement_Cursor = m_TankMovement.FindAction("Cursor", throwIfNotFound: true);
+        m_TankMovement_RotationCursor = m_TankMovement.FindAction("RotationCursor", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -163,12 +206,14 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
     private List<ITankMovementActions> m_TankMovementActionsCallbackInterfaces = new List<ITankMovementActions>();
     private readonly InputAction m_TankMovement_Bouger;
     private readonly InputAction m_TankMovement_Cursor;
+    private readonly InputAction m_TankMovement_RotationCursor;
     public struct TankMovementActions
     {
         private @TankActionAsset m_Wrapper;
         public TankMovementActions(@TankActionAsset wrapper) { m_Wrapper = wrapper; }
         public InputAction @Bouger => m_Wrapper.m_TankMovement_Bouger;
         public InputAction @Cursor => m_Wrapper.m_TankMovement_Cursor;
+        public InputAction @RotationCursor => m_Wrapper.m_TankMovement_RotationCursor;
         public InputActionMap Get() { return m_Wrapper.m_TankMovement; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -184,6 +229,9 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
             @Cursor.started += instance.OnCursor;
             @Cursor.performed += instance.OnCursor;
             @Cursor.canceled += instance.OnCursor;
+            @RotationCursor.started += instance.OnRotationCursor;
+            @RotationCursor.performed += instance.OnRotationCursor;
+            @RotationCursor.canceled += instance.OnRotationCursor;
         }
 
         private void UnregisterCallbacks(ITankMovementActions instance)
@@ -194,6 +242,9 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
             @Cursor.started -= instance.OnCursor;
             @Cursor.performed -= instance.OnCursor;
             @Cursor.canceled -= instance.OnCursor;
+            @RotationCursor.started -= instance.OnRotationCursor;
+            @RotationCursor.performed -= instance.OnRotationCursor;
+            @RotationCursor.canceled -= instance.OnRotationCursor;
         }
 
         public void RemoveCallbacks(ITankMovementActions instance)
@@ -215,5 +266,6 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
     {
         void OnBouger(InputAction.CallbackContext context);
         void OnCursor(InputAction.CallbackContext context);
+        void OnRotationCursor(InputAction.CallbackContext context);
     }
 }
