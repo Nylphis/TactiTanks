@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faadba3cbe90836449d9ea781bbfb035, type: 3}
+  m_Name: Turret01
+  m_EditorClassIdentifier: 
+  partMesh: {fileID: 7606810232388334107, guid: 7899f145fba498a4196d4651296a74c2,
+    type: 3}
+  isAChoosablePart: 0
+  isTargetable: 0
+  partIntegrity: 0
+  amrorValue: 0
+  upGlobalIntegrity: 0
+  upAccuracy: 0
+  upTurretRotationSpeed: 0

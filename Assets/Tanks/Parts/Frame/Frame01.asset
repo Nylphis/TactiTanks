@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 194c2845a1720f94c89ab7aeb8d1552d, type: 3}
+  m_Name: Frame01
+  m_EditorClassIdentifier: 
+  partMesh: {fileID: 3575294334301156196, guid: f4ccbf2ca6ac09e4d9042e47127ff434,
+    type: 3}
+  isAChoosablePart: 0
+  isTargetable: 0
+  partIntegrity: 0
+  amrorValue: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  amrmorParts: []

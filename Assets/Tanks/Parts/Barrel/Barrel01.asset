@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3552bb89249a39c4197fb912a5897133, type: 3}
+  m_Name: Barrel01
+  m_EditorClassIdentifier: 
+  partMesh: {fileID: 8704220178172326932, guid: fd6c8bdf42ab1324d90e487bcc9d918a,
+    type: 3}
+  isAChoosablePart: 0
+  isTargetable: 0
+  partIntegrity: 0
+  amrorValue: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  downDamage: 0
+  downAccuracy: 0

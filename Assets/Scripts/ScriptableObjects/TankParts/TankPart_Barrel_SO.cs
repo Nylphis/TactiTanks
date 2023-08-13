@@ -1,0 +1,33 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Barrel_SO")]
+public class TankPart_Barrel_SO : ScriptableObject
+{
+    [Header("Mesh construction")]
+
+    public GameObject partMesh;
+
+    [Header("Off game")]
+
+    public bool isAChoosablePart; //est-ce que cette partie peut-être choisie dans le garage
+
+    [Header("In game stats")]
+
+    public bool isTargetable;
+    public bool partIntegrity;
+    public float amrorValue;
+
+    [Header("Garage bonus")]
+
+    public float upDamage;
+    public float upRange;
+    public float upAccuracy;
+    public float upReloading;
+
+    [Header("Destruction malus")]
+
+    public float downDamage;
+    public float downAccuracy;
+}

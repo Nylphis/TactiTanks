@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6c1d118705140c4a8542c30321a514e, type: 3}
+  m_Name: Radar01
+  m_EditorClassIdentifier: 
+  partMesh: {fileID: 4554239460943641070, guid: 125f4d4b1790c844092be9a36655989c,
+    type: 3}
+  isAChoosablePart: 0
+  isTargetable: 0
+  partIntegrity: 0
+  amrorValue: 0
+  upAccuracy: 0
+  upRange: 0
+  downAccuracy: 0
+  downRange: 0
