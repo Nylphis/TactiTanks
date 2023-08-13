@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MovementPhase_SC : MonoBehaviour
 {
-    [Header("Script références")]
+    [Header("Script rÃ©fÃ©rences")]
     public TankMouvement_SC tankMouvement_SC;
     public ControlsMouvements_SC controlsMouvements_SC;
 
@@ -14,16 +14,6 @@ public class MovementPhase_SC : MonoBehaviour
 
     [OnValueChanged("Refresh")]
     [Range(-180f, 180f)] public float cursorRotationValue;
-
-    private void Update()
-    {
-        /*
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            BougerLeTank();
-        }
-        */
-    }
 
     void Refresh()
     {
@@ -40,7 +30,10 @@ public class MovementPhase_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void BougerLeTank()
     {
-        tankMouvement_SC.MoveTank();
+        if (tankMouvement_SC.canMove)
+        {
+            tankMouvement_SC.MoveTank();
+        }
     }
 
     [Button(ButtonSizes.Large)]
@@ -52,6 +45,9 @@ public class MovementPhase_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void RotaterLeTank()
     {
-        tankMouvement_SC.RotateTank();
+        if (tankMouvement_SC.canRotate)
+        {
+            tankMouvement_SC.RotateTank();
+        }
     }
 }
