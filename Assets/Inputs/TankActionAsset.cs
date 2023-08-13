@@ -37,7 +37,7 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Cursor"",
+                    ""name"": ""MoveCursor"",
                     ""type"": ""PassThrough"",
                     ""id"": ""21f53048-d413-449c-b7ba-5e2c93f642d8"",
                     ""expectedControlType"": """",
@@ -53,6 +53,24 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Stop"",
+                    ""type"": ""Button"",
+                    ""id"": ""4ccdd7cb-0bbf-474d-95e3-30bcd45363aa"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Rotate"",
+                    ""type"": ""Button"",
+                    ""id"": ""bd6702d1-fd06-4b70-b63a-6acece56333a"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -68,13 +86,24 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
+                    ""name"": """",
+                    ""id"": ""c134c42b-e724-403e-87fb-bd4b5dc23688"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Bouger"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
                     ""name"": ""1D Axis"",
                     ""id"": ""7f340d64-1342-4687-b99d-e97c24e6664b"",
                     ""path"": ""1DAxis(minValue=-0.1,maxValue=0.1)"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Cursor"",
+                    ""action"": ""MoveCursor"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -85,7 +114,7 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Cursor"",
+                    ""action"": ""MoveCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -96,7 +125,40 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Cursor"",
+                    ""action"": ""MoveCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Stick"",
+                    ""id"": ""bc30f86b-3bac-4443-be2f-098b1d273545"",
+                    ""path"": ""1DAxis(minValue=-0.1,maxValue=0.1)"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveCursor"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""d5cda799-869d-45af-a194-9479e39c462a"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""349c9628-dd8e-428d-93a9-73ad05a643c3"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -132,6 +194,83 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
                     ""action"": ""RotationCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Stick"",
+                    ""id"": ""56512a9f-e4b7-49fa-88bc-b9fa5c58dbc2"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""3f476759-03ca-4e25-9d81-8193c0213a31"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""6d0e1314-ad84-4bc3-ab7d-4858b58b6fb3"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotationCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7b363d74-9f91-48f5-b7b8-94339981e750"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Stop"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""109ed37f-03db-465b-a006-9d632545a134"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Stop"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9aa4daba-7abb-44a6-aa85-dcc394bfa574"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Rotate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a63c8b40-2476-46e9-a237-e643afbeb4c3"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Rotate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -141,8 +280,10 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
         // TankMovement
         m_TankMovement = asset.FindActionMap("TankMovement", throwIfNotFound: true);
         m_TankMovement_Bouger = m_TankMovement.FindAction("Bouger", throwIfNotFound: true);
-        m_TankMovement_Cursor = m_TankMovement.FindAction("Cursor", throwIfNotFound: true);
+        m_TankMovement_MoveCursor = m_TankMovement.FindAction("MoveCursor", throwIfNotFound: true);
         m_TankMovement_RotationCursor = m_TankMovement.FindAction("RotationCursor", throwIfNotFound: true);
+        m_TankMovement_Stop = m_TankMovement.FindAction("Stop", throwIfNotFound: true);
+        m_TankMovement_Rotate = m_TankMovement.FindAction("Rotate", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -205,15 +346,19 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_TankMovement;
     private List<ITankMovementActions> m_TankMovementActionsCallbackInterfaces = new List<ITankMovementActions>();
     private readonly InputAction m_TankMovement_Bouger;
-    private readonly InputAction m_TankMovement_Cursor;
+    private readonly InputAction m_TankMovement_MoveCursor;
     private readonly InputAction m_TankMovement_RotationCursor;
+    private readonly InputAction m_TankMovement_Stop;
+    private readonly InputAction m_TankMovement_Rotate;
     public struct TankMovementActions
     {
         private @TankActionAsset m_Wrapper;
         public TankMovementActions(@TankActionAsset wrapper) { m_Wrapper = wrapper; }
         public InputAction @Bouger => m_Wrapper.m_TankMovement_Bouger;
-        public InputAction @Cursor => m_Wrapper.m_TankMovement_Cursor;
+        public InputAction @MoveCursor => m_Wrapper.m_TankMovement_MoveCursor;
         public InputAction @RotationCursor => m_Wrapper.m_TankMovement_RotationCursor;
+        public InputAction @Stop => m_Wrapper.m_TankMovement_Stop;
+        public InputAction @Rotate => m_Wrapper.m_TankMovement_Rotate;
         public InputActionMap Get() { return m_Wrapper.m_TankMovement; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -226,12 +371,18 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
             @Bouger.started += instance.OnBouger;
             @Bouger.performed += instance.OnBouger;
             @Bouger.canceled += instance.OnBouger;
-            @Cursor.started += instance.OnCursor;
-            @Cursor.performed += instance.OnCursor;
-            @Cursor.canceled += instance.OnCursor;
+            @MoveCursor.started += instance.OnMoveCursor;
+            @MoveCursor.performed += instance.OnMoveCursor;
+            @MoveCursor.canceled += instance.OnMoveCursor;
             @RotationCursor.started += instance.OnRotationCursor;
             @RotationCursor.performed += instance.OnRotationCursor;
             @RotationCursor.canceled += instance.OnRotationCursor;
+            @Stop.started += instance.OnStop;
+            @Stop.performed += instance.OnStop;
+            @Stop.canceled += instance.OnStop;
+            @Rotate.started += instance.OnRotate;
+            @Rotate.performed += instance.OnRotate;
+            @Rotate.canceled += instance.OnRotate;
         }
 
         private void UnregisterCallbacks(ITankMovementActions instance)
@@ -239,12 +390,18 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
             @Bouger.started -= instance.OnBouger;
             @Bouger.performed -= instance.OnBouger;
             @Bouger.canceled -= instance.OnBouger;
-            @Cursor.started -= instance.OnCursor;
-            @Cursor.performed -= instance.OnCursor;
-            @Cursor.canceled -= instance.OnCursor;
+            @MoveCursor.started -= instance.OnMoveCursor;
+            @MoveCursor.performed -= instance.OnMoveCursor;
+            @MoveCursor.canceled -= instance.OnMoveCursor;
             @RotationCursor.started -= instance.OnRotationCursor;
             @RotationCursor.performed -= instance.OnRotationCursor;
             @RotationCursor.canceled -= instance.OnRotationCursor;
+            @Stop.started -= instance.OnStop;
+            @Stop.performed -= instance.OnStop;
+            @Stop.canceled -= instance.OnStop;
+            @Rotate.started -= instance.OnRotate;
+            @Rotate.performed -= instance.OnRotate;
+            @Rotate.canceled -= instance.OnRotate;
         }
 
         public void RemoveCallbacks(ITankMovementActions instance)
@@ -265,7 +422,9 @@ public partial class @TankActionAsset: IInputActionCollection2, IDisposable
     public interface ITankMovementActions
     {
         void OnBouger(InputAction.CallbackContext context);
-        void OnCursor(InputAction.CallbackContext context);
+        void OnMoveCursor(InputAction.CallbackContext context);
         void OnRotationCursor(InputAction.CallbackContext context);
+        void OnStop(InputAction.CallbackContext context);
+        void OnRotate(InputAction.CallbackContext context);
     }
 }

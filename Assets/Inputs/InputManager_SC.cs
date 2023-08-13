@@ -22,7 +22,10 @@ public class InputManager_SC : MonoBehaviour
         tankMovement = tankActionAsset.TankMovement;
 
         tankMovement.Bouger.started += _nothing => movementPhase_SC.BougerLeTank();
-        tankMovement.Cursor.performed += context => cursorValue = context.ReadValue<float>();
+        tankMovement.Rotate.started += _nothing => movementPhase_SC.RotaterLeTank();
+        tankMovement.Stop.started += _nothing => movementPhase_SC.controlsMouvements_SC.StopTank();
+        
+        tankMovement.MoveCursor.performed += context => cursorValue = context.ReadValue<float>();
         tankMovement.RotationCursor.performed += context => rotationCursorValue = context.ReadValue<float>();
 
         controlsMouvements_SC = movementPhase_SC.controlsMouvements_SC;

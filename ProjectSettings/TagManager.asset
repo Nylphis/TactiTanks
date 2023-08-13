@@ -6,6 +6,7 @@ TagManager:
   tags:
   - BlueTeam
   - RedTeam
+  - ObstaclesBloquant
   layers:
   - Default
   - TransparentFX
