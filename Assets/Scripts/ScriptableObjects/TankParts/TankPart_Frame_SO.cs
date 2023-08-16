@@ -16,7 +16,7 @@ public class TankPart_Frame_SO : ScriptableObject
     [Header("In game stats")]
 
     public bool isTargetable;
-    public bool partIntegrity;
+    public float partIntegrity;
     public float amrorValue;
 
     [Header("Garage bonus")]
@@ -26,5 +26,5 @@ public class TankPart_Frame_SO : ScriptableObject
 
     [Header("Armor part")]
 
-    public List<GameObject> amrmorParts;
+    public List<GameObject> armorParts;
 }

@@ -16,7 +16,8 @@ public class TankPart_Batteries_SO : ScriptableObject
     [Header("In game stats")]
 
     public bool isTargetable;
-    public bool partIntegrity;
+    public float partIntegrity;
     public float accuracyMalus;
+    public float maxEnergy;
     public float amrorValue;
 }

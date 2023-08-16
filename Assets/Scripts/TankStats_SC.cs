@@ -14,6 +14,12 @@ public class Tank
     public string alliedTag;
     public string enemyTag;
 
+    [Header("General")]
+    [Range(0, 200)] public float maxEnergy;
+    [Range(0, 200)] public float baseIntegrity;
+    public float maxIntegrity;
+
+
     [Header("Movement")]
     [Range(0, 200)] public float speed;
     [Range(0, 50)] public float offRoad;
@@ -44,8 +50,23 @@ public class TankStats_SC : MonoBehaviour
     public float energyLeft;
     public Tank tankStat;
 
-    //récupère tous les enfants de l'enfant à l'indice 0 pour les mettres dans la liste "Parts"
     private void Awake()
+    {
+        if(gameObject.tag == "BlueTeam")
+        {
+            tankStat.alliedTag = "BlueTeam";
+            tankStat.enemyTag = "RedTeam";
+        }
+
+        if (gameObject.tag == "RedTeam")
+        {
+            tankStat.alliedTag = "RedTeam";
+            tankStat.enemyTag = "BlueTeam";
+        }
+    }
+
+    //récupère tous les enfants de l'enfant à l'indice 0 pour les mettres dans la liste "Parts"
+    public void SearchForParts()
     {
         int partsCount = transform.GetChild(1).childCount;
 

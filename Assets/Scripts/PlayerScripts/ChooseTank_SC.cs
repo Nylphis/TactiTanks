@@ -47,15 +47,15 @@ public class ChooseTank_SC : MonoBehaviour
 
         foreach (GameObject tank in redTanks)
         {
-            if (tank.name.Equals("RedTank01"))
+            if (tank.name.Equals("_RedTank01"))
             {
                 redTank01 = tank;
             }
-            if (tank.name.Equals("RedTank02"))
+            if (tank.name.Equals("_RedTank02"))
             {
                 redTank02 = tank;
             }
-            if (tank.name.Equals("RedTank03"))
+            if (tank.name.Equals("_RedTank03"))
             {
                 redTank03 = tank;
             }
@@ -70,15 +70,15 @@ public class ChooseTank_SC : MonoBehaviour
 
         foreach (GameObject tank in blueTanks)
         {
-            if (tank.name.Equals("BlueTank01"))
+            if (tank.name.Equals("_BlueTank01"))
             {
                 blueTank01 = tank;
             }
-            if (tank.name.Equals("BlueTank02"))
+            if (tank.name.Equals("_BlueTank02"))
             {
                 blueTank02 = tank;
             }
-            if (tank.name.Equals("BlueTank03"))
+            if (tank.name.Equals("_BlueTank03"))
             {
                 blueTank03 = tank;
             }

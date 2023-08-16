@@ -15,6 +15,6 @@ MonoBehaviour:
   partMesh: {fileID: 1893728091553946841, guid: c453efc4dc70a47498f55fc0e93d3e1a,
     type: 3}
   isAChoosablePart: 0
-  isTargetable: 0
-  partIntegrity: 0
+  isTargetable: 1
+  partIntegrity: 100
   downTurretRotationSpeed: 0

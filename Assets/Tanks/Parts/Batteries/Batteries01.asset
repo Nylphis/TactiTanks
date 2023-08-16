@@ -15,7 +15,8 @@ MonoBehaviour:
   partMesh: {fileID: 6425585809171539756, guid: 60838a740441dee4f947b1a7b9efdb75,
     type: 3}
   isAChoosablePart: 0
-  isTargetable: 0
-  partIntegrity: 0
-  accuracyMalus: 0
-  amrorValue: 0
+  isTargetable: 1
+  partIntegrity: 100
+  accuracyMalus: 10
+  maxEnergy: 10
+  amrorValue: 10

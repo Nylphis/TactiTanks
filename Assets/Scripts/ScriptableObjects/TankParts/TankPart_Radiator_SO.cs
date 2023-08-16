@@ -16,7 +16,7 @@ public class TankPart_Radiator_SO : ScriptableObject
     [Header("In game stats")]
 
     public bool isTargetable;
-    public bool partIntegrity;
+    public float partIntegrity;
     public float amrorValue;
 
     [Header("Garage bonus")]

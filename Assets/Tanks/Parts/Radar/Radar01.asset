@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   partMesh: {fileID: 4554239460943641070, guid: 125f4d4b1790c844092be9a36655989c,
     type: 3}
-  isAChoosablePart: 0
-  isTargetable: 0
-  partIntegrity: 0
-  amrorValue: 0
-  upAccuracy: 0
-  upRange: 0
+  isAChoosablePart: 1
+  isTargetable: 1
+  partIntegrity: 100
+  amrorValue: 10
+  upAccuracy: 10
+  upRange: 10
   downAccuracy: 0
   downRange: 0

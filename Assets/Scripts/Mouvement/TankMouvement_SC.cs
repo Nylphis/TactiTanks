@@ -396,6 +396,7 @@ public class TankMouvement_SC : MonoBehaviour
         return (leftBackwardRaycast || frontLeftRaycast || backRightRaycast || rightForwardRaycast);
     }
     
+    /*
     private void OnDrawGizmos()
     {
         Quaternion tankRotation = transform.rotation;
@@ -417,6 +418,7 @@ public class TankMouvement_SC : MonoBehaviour
         Gizmos.DrawRay(leftEmitter.position, tankRotation * Vector3.back * zDistance);
 
     }
+    */
 
     #endregion
 }

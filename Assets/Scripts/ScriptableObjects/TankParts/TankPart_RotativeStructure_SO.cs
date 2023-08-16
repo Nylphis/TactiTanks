@@ -16,7 +16,7 @@ public class TankPart_RotativeStructure_SO : ScriptableObject
     [Header("In game stats")]
 
     public bool isTargetable;
-    public bool partIntegrity;
+    public float partIntegrity;
 
     [Header("Destruction malus")]
 

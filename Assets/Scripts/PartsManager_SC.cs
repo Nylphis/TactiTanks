@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class PartsManager_SC : MonoBehaviour
 {
+    [Header("Script Reference")]
+    public TankStats_SC tankStats_SC;
+
+    [Header("Tank Parts Scriptable Objects")]
     public TankPart_Barrel_SO barrelPart;
     public TankPart_Batteries_SO batteriesPart;
     public TankPart_Breech_SO breechPart;
@@ -15,6 +19,7 @@ public class PartsManager_SC : MonoBehaviour
     public TankPart_Track_SO trackRPart;
     public TankPart_Turret_SO turretPart;
 
+    [Header("Parts spawn transform reference")]
     public Transform barrelPosition;
     public Transform batteriesPosition;
     public Transform breechPosition;
@@ -29,6 +34,15 @@ public class PartsManager_SC : MonoBehaviour
 
     private void Awake()
     {
+        InstantiateParts();
+        LaunchPartsSearch();
+        tankStats_SC = GetComponentInParent<TankStats_SC>();
+        SendStats();
+    }
+
+    //Instantie toutes les parties du tank
+    private void InstantiateParts()
+    {
         Instantiate(barrelPart.partMesh, barrelPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(batteriesPart.partMesh, batteriesPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(breechPart.partMesh, breechPosition.position, Quaternion.identity, gameObject.transform);
@@ -39,6 +53,26 @@ public class PartsManager_SC : MonoBehaviour
         Instantiate(trackLPart.partMesh, trackLPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(trackRPart.partMesh, trackRPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(turretPart.partMesh, turretPosition.position, Quaternion.identity, gameObject.transform);
-        print("oui");
+    }
+
+    //Lance la récupération de parties par le script TankStats
+    private void LaunchPartsSearch()
+    {
+        GetComponentInParent<TankStats_SC>().SearchForParts();
+    }
+
+    //Envoi les stats de parties au script de référence TankStats, toujours formés de cette façon : stat = (bonus) + (malus)
+    private void SendStats()
+    {
+        //ajouter la consommation d'énergie du radiateur (mouvement uniquement)
+        tankStats_SC.tankStat.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
+        tankStats_SC.tankStat.maxIntegrity = (tankStats_SC.tankStat.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
+        tankStats_SC.tankStat.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
+        tankStats_SC.tankStat.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) + (barrelPart.downAccuracy + radarPart.downAccuracy);
+        tankStats_SC.tankStat.reloadTime = (barrelPart.upReloading + breechPart.upReloading) + (breechPart.downReloading);
+        tankStats_SC.tankStat.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) + (rotativeStructurePart.downTurretRotationSpeed);
+        tankStats_SC.tankStat.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) + (radiatorPart.downOffRoadSpeed);
+        tankStats_SC.tankStat.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) + (trackLPart.downSpeed + trackRPart.downSpeed + radiatorPart.downSpeed);
+        tankStats_SC.tankStat.maxEnergy = (batteriesPart.maxEnergy);
     }
 }
