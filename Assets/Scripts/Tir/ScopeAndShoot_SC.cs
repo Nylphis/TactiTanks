@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class ScopeAndShoot_SC : MonoBehaviour
 {
+    #region Variables
     [Header("Script références")]
     [HideInInspector] public FindEnemyTank_SC findEnemyTank_SC;
     [HideInInspector] public TankStats_SC tankStats_SC;
@@ -42,16 +43,11 @@ public class ScopeAndShoot_SC : MonoBehaviour
     private int targetIndex = 0;
     private int partIndex = 0;
 
+    #endregion
+
     private void Awake()
     {
         Setup();
-
-        GameObject[] enemy = GameObject.FindGameObjectsWithTag(_alliedTag);
-
-        foreach (GameObject enemyObj in enemy)
-        {
-            alliedTanks.Add(enemyObj);
-        }
     }
 
     public void Setup()
@@ -63,8 +59,18 @@ public class ScopeAndShoot_SC : MonoBehaviour
         _tankAccuracy = tankStats_SC.tankStat.tankAccuracy;
         _inaccuracy = tankStats_SC.tankStat.inaccuracy;
         _barrelAccuracy = tankStats_SC.tankStat.barrelAccuracy;
+
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(_alliedTag);
+
+        foreach (GameObject enemyObj in enemy)
+        {
+            alliedTanks.Add(enemyObj);
+        }
     }
 
+    #region Choosing target
+
+    //met dans une liste les ennemis
     public void SetTargetsPool()
     {
         poolOfTargetedTanks = findEnemyTank_SC.validTarget;
@@ -96,6 +102,9 @@ public class ScopeAndShoot_SC : MonoBehaviour
         targetedPart = poolOfTargetedParts[partIndex];
     }
 
+    #endregion
+
+    #region Scope region
     [Button(ButtonSizes.Large)]
     public void ScopeOnPart()
     {
@@ -158,6 +167,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         missChance = Mathf.Clamp(100f - generalAccuracy, 0f, 100f);
     }
 
+    //déduit l'accuracy finale à partir de la fonction FDP, des valeurs de miss et des obstacles sur le chemin du tir 
     public void FinalAccuracy()
     {
         globalMiss = gameObject.GetComponentInParent<GlobalMissTransfert_SC>()._globalMiss;
@@ -167,7 +177,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region Fire region
+
     [Button(ButtonSizes.Large)]
+    //gère le tir ainsi que les chances de miss et de scratch
     public void Fire()
     {
         if (targetedPart != null)
@@ -204,6 +219,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         }
     }
 
+    // transmet les informations de miss globale entre les tank alliés
     public void UpdateGlobalMiss()
     {
         foreach (GameObject allied in alliedTanks)
@@ -211,6 +227,10 @@ public class ScopeAndShoot_SC : MonoBehaviour
             allied.GetComponent<GlobalMissTransfert_SC>()._globalMiss = globalMiss;
         }
     }
+
+    #endregion
+
+    //fait apparaître les informations de tir dans la console
     public void ScopedPartInfo()
     {
         
@@ -223,6 +243,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         
     }
 
+    //remet toutes les valeurs de tir à zéro
     public void ClearAll()
     {
         partsInRange.Clear();
@@ -240,6 +261,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         scratchChance = 0f;
     }
 
+    //montre quel tank est actuellement sélectionné par le joueur
     public void OnDrawGizmos()
     {
         if(targetedPart != null)
