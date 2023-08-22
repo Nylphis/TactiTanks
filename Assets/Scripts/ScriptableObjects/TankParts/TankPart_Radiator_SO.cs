@@ -26,6 +26,6 @@ public class TankPart_Radiator_SO : ScriptableObject
 
     [Header("Destruction malus")]
 
-    public float downSpeed; // uniquement sur le déplacement, pas sur la vitesse de rotation
+    public float downSpeed; // uniquement sur le déplacement, pas sur la vitesse de rotation de tourelle
     public float downOffRoadSpeed;
 }

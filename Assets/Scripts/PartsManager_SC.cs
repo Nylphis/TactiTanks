@@ -64,7 +64,6 @@ public class PartsManager_SC : MonoBehaviour
     //Envoi les stats de parties au script de référence TankStats, toujours formés de cette façon : stat = (bonus) + (malus)
     private void SendStats()
     {
-        //ajouter la consommation d'énergie du radiateur (mouvement uniquement)
         tankStats_SC.tankStat.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
         tankStats_SC.tankStat.maxIntegrity = (tankStats_SC.tankStat.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
         tankStats_SC.tankStat.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
