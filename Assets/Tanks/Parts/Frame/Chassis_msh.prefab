@@ -126,3 +126,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partsManager_SC: {fileID: 0}
+  partType: 3

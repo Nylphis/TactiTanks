@@ -5950,7 +5950,7 @@ GameObject:
   - component: {fileID: 6431539471378009264}
   - component: {fileID: 6431539471378009265}
   m_Layer: 0
-  m_Name: _OLDRedTank01
+  m_Name: _OLD_V2_RedTank01
   m_TagString: RedTeam
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
