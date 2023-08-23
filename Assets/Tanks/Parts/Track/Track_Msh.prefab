@@ -2967,6 +2967,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partsManager_SC: {fileID: 0}
+  part: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
+  partType: 7
 --- !u!1 &8381427009561991866
 GameObject:
   m_ObjectHideFlags: 0

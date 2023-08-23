@@ -430,7 +430,7 @@ GameObject:
   - component: {fileID: 355284657698367327}
   - component: {fileID: 355284657698367308}
   m_Layer: 0
-  m_Name: _OLDBlueTank01
+  m_Name: _OLD_V1_BlueTank01
   m_TagString: BlueTeam
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
