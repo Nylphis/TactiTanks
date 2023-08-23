@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 [System.Serializable]
@@ -63,6 +64,7 @@ public class TankStats_SC : MonoBehaviour
             tankStat.alliedTag = "RedTeam";
             tankStat.enemyTag = "BlueTeam";
         }
+        RefillEnergy();
     }
 
     //récupère tous les enfants de l'enfant à l'indice 0 pour les mettres dans la liste "Parts"
@@ -85,5 +87,9 @@ public class TankStats_SC : MonoBehaviour
         }
     }
 
-
+    [Button]
+    void RefillEnergy()
+    {
+        energyLeft = energyMax;
+    }
 }

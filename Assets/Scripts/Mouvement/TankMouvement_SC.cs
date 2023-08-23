@@ -37,6 +37,7 @@ public class TankMouvement_SC : MonoBehaviour
     public float distanceToMove;
     public float timeToMove;
     public float energyToMove;
+    private float initialEnergy;
     [Wrap(-180f, 180f)]
     public float angleToRotate;
 
@@ -121,6 +122,7 @@ public class TankMouvement_SC : MonoBehaviour
         //calcul de l'energie necéssaire au déplacement du tank
         //elle est calculé en fonction du temps de déplacement
 
+        initialEnergy = tankStats.energyLeft;
         energyToMove = timeToMove * energyToMoveByUnit;
         canMove = true;
     }
@@ -157,6 +159,11 @@ public class TankMouvement_SC : MonoBehaviour
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / timeToMove);
             transform.position = Vector3.Lerp(initialPosition, positionToMove, t);
+            
+            //energy drain
+            float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
+            tankStats.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+            
             return;
         }
 
@@ -230,6 +237,7 @@ public class TankMouvement_SC : MonoBehaviour
         //calcul de l'energie necéssaire au déplacement du tank
         //elle est calculé en fonction du temps de déplacement
 
+        initialEnergy = tankStats.energyLeft;
         energyToMove = timeToMove * energyToRotateByUnit;
         canRotate = true;
     }
@@ -266,6 +274,11 @@ public class TankMouvement_SC : MonoBehaviour
             float t = Mathf.Clamp01(elapsedTime / timeToMove);
             Vector3 calcul = Vector3.Lerp(initialAngle, finalAngle, t);
             transform.rotation = Quaternion.Euler(calcul);
+            
+            //energy drain
+            float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
+            tankStats.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+            
             return;
         }
 
@@ -396,7 +409,7 @@ public class TankMouvement_SC : MonoBehaviour
         return (leftBackwardRaycast || frontLeftRaycast || backRightRaycast || rightForwardRaycast);
     }
     
-    /*
+    
     private void OnDrawGizmos()
     {
         Quaternion tankRotation = transform.rotation;
@@ -416,9 +429,6 @@ public class TankMouvement_SC : MonoBehaviour
         Gizmos.DrawRay(rightEmitter.position, tankRotation * Vector3.forward * zDistance);
         Gizmos.DrawRay(backEmitter.position, tankRotation * Vector3.right * xDistance);
         Gizmos.DrawRay(leftEmitter.position, tankRotation * Vector3.back * zDistance);
-
     }
-    */
-
     #endregion
 }
