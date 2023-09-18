@@ -19,5 +19,5 @@ public class TankPart_Batteries_SO : ScriptableObject
     public float partIntegrity;
     public float accuracyMalus;
     public float maxEnergy;
-    public float amrorValue;
+    public float armorValue;
 }

@@ -36,6 +36,26 @@ public class Tank
     [Header("Damage")]
     [Range(0, 200)] public float rawDamage;
     public Armor[] defense;
+
+    [Header("Parts Integrity")] 
+    public float barrelIntegrity;
+    public float batteriesIntegrity;
+    public float breechIntegrity;
+    public float radarIntegrity;
+    public float radiatorIntegrity;
+    public float rotativeStructureIntegrity;
+    public float trackLIntegrity;
+    public float trackRIntegrity;
+    
+    [Header("Plates Integrity")]
+    public float plateBarrelIntegrity;
+    public float plateTrackLIntegrity;
+    public float plateTrackRIntegrity;
+    public float plateTurretIntegrity;
+    public float plateFrameFront;
+    public float plateFrameBack;
+    public float plateFrameLeft;
+    public float plateFrameRight;
 }
 
 [System.Serializable]
@@ -86,7 +106,8 @@ public class TankStats_SC : MonoBehaviour
             tankStat.Plate.Add(child.gameObject);
         }
     }
-
+    
+    
     [Button]
     void RefillEnergy()
     {

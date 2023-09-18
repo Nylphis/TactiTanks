@@ -17,6 +17,7 @@ public class TankPart_RotativeStructure_SO : ScriptableObject
 
     public bool isTargetable;
     public float partIntegrity;
+    public float armorValue;
 
     [Header("Destruction malus")]
 

@@ -17,7 +17,7 @@ public class TankPart_Barrel_SO : ScriptableObject
 
     public bool isTargetable;
     public float partIntegrity;
-    public float amrorValue;
+    public float armorValue;
 
     [Header("Garage bonus")]
 
