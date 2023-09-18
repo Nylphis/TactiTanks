@@ -4,14 +4,18 @@ using UnityEngine;
 
 public class ReferencePartsManager_SC : MonoBehaviour
 {
+    /*
     [Header("Script Reference")]
     public PartsManager_SC partsManager_SC;
+    */
 
     [Header("Part Type")]
-    public ScriptableObject part;
-    public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, Track, Turret}
     public PartType partType;
+    public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
+    //public ScriptableObject part;
+
+    /*
     private void Awake()
     {
         partsManager_SC = GetComponentInParent<PartsManager_SC>();
@@ -53,7 +57,12 @@ public class ReferencePartsManager_SC : MonoBehaviour
                     CopieRotativeStructure();
                     break;
                 }
-            case PartType.Track:
+            case PartType.TrackL:
+                {
+                    CopieTrack();
+                    break;
+                }
+            case PartType.TrackR:
                 {
                     CopieTrack();
                     break;
@@ -69,7 +78,7 @@ public class ReferencePartsManager_SC : MonoBehaviour
 
     private void CopieBarrel()
     {
-        var copiePart = new TankPart_Barrel_SO();
+
     }
     private void CopieBatteries()
     {
@@ -103,4 +112,5 @@ public class ReferencePartsManager_SC : MonoBehaviour
     {
         
     }
+    */
 }

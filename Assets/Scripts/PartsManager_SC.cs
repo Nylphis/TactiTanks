@@ -31,6 +31,8 @@ public class PartsManager_SC : MonoBehaviour
     public Transform trackRPosition;
     public Transform turretPosition;
 
+    private GameObject trackL;
+    private GameObject trackR;
 
     private void Awake()
     {
@@ -43,6 +45,7 @@ public class PartsManager_SC : MonoBehaviour
     //Instantie toutes les parties du tank
     private void InstantiateParts()
     {
+        //instancie chaque gameObject présent dans les SO de références à la postion donnée par l'objet ancre associé
         Instantiate(barrelPart.partMesh, barrelPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(batteriesPart.partMesh, batteriesPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(breechPart.partMesh, breechPosition.position, Quaternion.identity, gameObject.transform);
@@ -50,9 +53,13 @@ public class PartsManager_SC : MonoBehaviour
         Instantiate(radarPart.partMesh, radarPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(radiatorPart.partMesh, radiatorPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(rotativeStructurePart.partMesh, rotativeStructurePosition.position, Quaternion.identity, gameObject.transform);
-        Instantiate(trackLPart.partMesh, trackLPosition.position, Quaternion.identity, gameObject.transform);
-        Instantiate(trackRPart.partMesh, trackRPosition.position, Quaternion.identity, gameObject.transform);
+        trackL = Instantiate(trackLPart.partMesh, trackLPosition.position, Quaternion.identity, gameObject.transform);
+        trackR = Instantiate(trackRPart.partMesh, trackRPosition.position, Quaternion.identity, gameObject.transform);
         Instantiate(turretPart.partMesh, turretPosition.position, Quaternion.identity, gameObject.transform);
+
+        //set le type de track en fonction de quel côté il a été instancié
+        trackL.GetComponent<ReferencePartsManager_SC>().partType = ReferencePartsManager_SC.PartType.TrackL;
+        trackR.GetComponent<ReferencePartsManager_SC>().partType = ReferencePartsManager_SC.PartType.TrackR;
     }
 
     //Lance la récupération de parties par le script TankStats

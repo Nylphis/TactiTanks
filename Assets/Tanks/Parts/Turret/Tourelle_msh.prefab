@@ -211,4 +211,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partsManager_SC: {fileID: 0}
-  partType: 9
+  part: {fileID: 0}
+  partType: 8

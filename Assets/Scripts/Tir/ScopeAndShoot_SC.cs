@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEditor.Build.Content;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using static ReferencePartsManager_SC;
 
 public class ScopeAndShoot_SC : MonoBehaviour
 {
@@ -13,7 +14,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [HideInInspector] public TankStats_SC tankStats_SC;
     public List<GameObject> alliedTanks = new List<GameObject>();
     [HideInInspector] public string _alliedTag;
-
 
     [Header("Paramètres de tir")]
     [HideInInspector] public float _maxRange;
@@ -39,6 +39,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
     public float globalMiss = 0f;
     public float localMiss = 0f;
     public float scratchChance = 0f;
+
+    [Header("Application des dégâts")]
+    public float targetedPartMaxIntegrity;
+    public float targetedPartActualIntegrity;
+    public float tankRawDamage;
+    public float damageDealed;
 
     private int targetIndex = 0;
     private int partIndex = 0;
@@ -214,10 +220,69 @@ public class ScopeAndShoot_SC : MonoBehaviour
                 print("Hit");
                 localMiss = 0f;
                 globalMiss = 0f;
+                ApplyDamage();
             }
             UpdateGlobalMiss();
         }
     }
+    //va chercher de quel type de partie il s'agit pour ensuite calculer la quantité de dégâts subit
+    public void ApplyDamage()
+    {
+        switch (targetedPart.GetComponent<ReferencePartsManager_SC>().partType)
+        {
+            case PartType.Barrel:
+                {
+                    targetedPartMaxIntegrity = tankStats_SC.tankStat.barrelIntegrity;
+                    targetedPartActualIntegrity = tankStats_SC.tankStat.barrelIntegrity;
+                    tankRawDamage = tankStats_SC.tankStat.rawDamage;
+                    DamageCalculation();
+                    break;
+                }
+            case PartType.Batteries:
+                {
+                    break;
+                }
+            case PartType.Breech:
+                {
+                    break;
+                }
+            case PartType.Frame:
+                {
+                    break;
+                }
+            case PartType.Radar:
+                {
+                    break;
+                }
+            case PartType.Radiator:
+                {
+                    break;
+                }
+            case PartType.RotativeStructure:
+                {
+                    break;
+                }
+            case PartType.TrackL:
+                {
+                    break;
+                }
+            case PartType.TrackR:
+                {
+                    break;
+                }
+            case PartType.Turret:
+                {
+                    break;
+                }
+        }
+    }
+    //calcul la quantité de dégâts qui doit être appliquée et envoi le résultat vers TankStat_SC
+    public void DamageCalculation()
+    {
+        damageDealed = (1 - (targetedPartActualIntegrity / targetedPartMaxIntegrity)) * tankRawDamage;
+    }
+
+    
 
     // transmet les informations de miss globale entre les tank alliés
     public void UpdateGlobalMiss()
@@ -240,7 +305,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         print("Précision générale = " + generalAccuracy);
         print("Local miss = " + localMiss);
         print("Global miss = " + globalMiss);
-        
+
     }
 
     //remet toutes les valeurs de tir à zéro
@@ -259,7 +324,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
         generalAccuracy = 0f;
         missChance = 0f;
         scratchChance = 0f;
-    }
+
+        targetedPartMaxIntegrity = 0f;
+        targetedPartActualIntegrity = 0f;
+        tankRawDamage = 0f;
+        damageDealed = 0f;
+}
 
     //montre quel tank est actuellement sélectionné par le joueur
     public void OnDrawGizmos()
