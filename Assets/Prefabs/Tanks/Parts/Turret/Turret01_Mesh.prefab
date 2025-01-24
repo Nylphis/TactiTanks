@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: -5275750350368258841}
   - component: {fileID: 5815427457054726301}
   m_Layer: 0
-  m_Name: Tourelle_msh
+  m_Name: Turret01_Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -7,6 +7,8 @@ public class TankParts_SC : MonoBehaviour
 {
     public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
+    public ScriptableObject partSO;
+    
     [Header("Part Type")]
     public PartType partType;
     

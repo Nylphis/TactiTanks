@@ -9,18 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3552bb89249a39c4197fb912a5897133, type: 3}
-  m_Name: Barrel01
+  m_Script: {fileID: 11500000, guid: 5c072a28e82273742804d88619989591, type: 3}
+  m_Name: RotativeStructure01_SO
   m_EditorClassIdentifier: 
-  partMesh: {fileID: 8704220178172326932, guid: fd6c8bdf42ab1324d90e487bcc9d918a,
+  partMesh: {fileID: 1893728091553946841, guid: c453efc4dc70a47498f55fc0e93d3e1a,
     type: 3}
-  isAChoosablePart: 1
+  isAChoosablePart: 0
   isTargetable: 1
   partIntegrity: 100
-  amrorValue: 10
-  upDamage: 10
-  upRange: 10
-  upAccuracy: 10
-  upReloading: 10
-  downDamage: 0
-  downAccuracy: 0
+  downTurretRotationSpeed: 0

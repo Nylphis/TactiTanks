@@ -9,16 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80952b6d07ec6424b93d59b4964580a4, type: 3}
-  m_Name: Radiator01
+  m_Script: {fileID: 11500000, guid: f12b023abd289da479df0e82f7d99aa3, type: 3}
+  m_Name: Breech01_SO
   m_EditorClassIdentifier: 
-  partMesh: {fileID: 9041654360485420314, guid: 4fd13fa58862b204f810c437018ffb83,
+  partMesh: {fileID: 4889675921185855157, guid: fd5547aa07ccb824b946844b8566e0cf,
     type: 3}
   isAChoosablePart: 1
   isTargetable: 1
   partIntegrity: 100
   amrorValue: 10
-  upSpeed: 10
-  upOffRoadSpeed: 10
-  downSpeed: 0
-  downOffRoadSpeed: 0
+  upAccuracy: 10
+  upTurretRotationSpeed: 10
+  upReloading: 10
+  downReloading: 0

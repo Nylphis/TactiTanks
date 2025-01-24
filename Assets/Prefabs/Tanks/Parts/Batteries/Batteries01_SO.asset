@@ -9,16 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4768cee009bdb6a4a85ec9f81e79548f, type: 3}
-  m_Name: Track01
+  m_Script: {fileID: 11500000, guid: f2b94fa6384673c42837454451446479, type: 3}
+  m_Name: Batteries01_SO
   m_EditorClassIdentifier: 
-  partMesh: {fileID: 8280541711300854975, guid: 6d83c568d1b54064a863eaf5b82d3b2a,
+  partMesh: {fileID: 6425585809171539756, guid: 60838a740441dee4f947b1a7b9efdb75,
     type: 3}
-  isAChoosablePart: 1
+  isAChoosablePart: 0
   isTargetable: 1
   partIntegrity: 100
+  accuracyMalus: 10
+  maxEnergy: 10
   amrorValue: 10
-  upSpeed: 10
-  upGlobalIntegrity: 10
-  upOffRoadSpeed: 10
-  downSpeed: 0

@@ -2905,7 +2905,7 @@ GameObject:
   - component: {fileID: -136333802161047596}
   - component: {fileID: -7380176239505622148}
   m_Layer: 0
-  m_Name: Track_Msh
+  m_Name: Track01_Msh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2966,8 +2966,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3f172729ac9c647ba3df4cd815d396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  partsManager_SC: {fileID: 0}
-  part: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
   partType: 7
 --- !u!1 &8381427009561991866
 GameObject:

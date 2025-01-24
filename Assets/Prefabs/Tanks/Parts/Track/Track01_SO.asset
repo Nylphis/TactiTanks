@@ -9,15 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: faadba3cbe90836449d9ea781bbfb035, type: 3}
-  m_Name: Turret01
+  m_Script: {fileID: 11500000, guid: 4768cee009bdb6a4a85ec9f81e79548f, type: 3}
+  m_Name: Track01_SO
   m_EditorClassIdentifier: 
-  partMesh: {fileID: 7606810232388334107, guid: 7899f145fba498a4196d4651296a74c2,
+  partMesh: {fileID: 8280541711300854975, guid: 6d83c568d1b54064a863eaf5b82d3b2a,
     type: 3}
   isAChoosablePart: 1
-  isTargetable: 0
+  isTargetable: 1
   partIntegrity: 100
   amrorValue: 10
+  upSpeed: 10
   upGlobalIntegrity: 10
-  upAccuracy: 10
-  upTurretRotationSpeed: 10
+  upOffRoadSpeed: 10
+  downSpeed: 0

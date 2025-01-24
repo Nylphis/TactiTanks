@@ -9,14 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2b94fa6384673c42837454451446479, type: 3}
-  m_Name: Batteries01
+  m_Script: {fileID: 11500000, guid: f6c1d118705140c4a8542c30321a514e, type: 3}
+  m_Name: Radar01_SO
   m_EditorClassIdentifier: 
-  partMesh: {fileID: 6425585809171539756, guid: 60838a740441dee4f947b1a7b9efdb75,
+  partMesh: {fileID: 4554239460943641070, guid: 125f4d4b1790c844092be9a36655989c,
     type: 3}
-  isAChoosablePart: 0
+  isAChoosablePart: 1
   isTargetable: 1
   partIntegrity: 100
-  accuracyMalus: 10
-  maxEnergy: 10
   amrorValue: 10
+  upAccuracy: 10
+  upRange: 10
+  downAccuracy: 0
+  downRange: 0

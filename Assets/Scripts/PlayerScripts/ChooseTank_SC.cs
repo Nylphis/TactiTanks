@@ -41,6 +41,12 @@ public class ChooseTank_SC : MonoBehaviour
         shootingPhase_SC = gameObject.GetComponent<ShootingPhase_SC>();
         movementPhase_SC = gameObject.GetComponent<MovementPhase_SC>();
 
+        DefineRedTeam();
+        DefineBlueTeam();
+    }
+
+    private void DefineRedTeam()
+    {
         GameObject[] red = GameObject.FindGameObjectsWithTag(redTag);
 
         foreach (GameObject redObj in red)
@@ -48,22 +54,25 @@ public class ChooseTank_SC : MonoBehaviour
             redTanks.Add(redObj);
         }
 
-        foreach (GameObject tank in redTanks) //va chercher dans la scène les objets portant les noms suivant /!\ les noms dans la scène doivent matcher avec la string
+        for (int i = 0; i < redTanks.Count; i++)
         {
-            if (tank.name.Equals("_RedTank01"))
+            if (i == 0)
             {
-                redTank01 = tank;
+                redTank01 = redTanks[i];
             }
-            if (tank.name.Equals("_RedTank02"))
+            if (i == 1)
             {
-                redTank02 = tank;
+                redTank02 = redTanks[i];
             }
-            if (tank.name.Equals("_RedTank03"))
+            if (i == 2)
             {
-                redTank03 = tank;
+                redTank03 = redTanks[i];
             }
         }
-
+    }
+    
+    private void DefineBlueTeam()
+    {
         GameObject[] blue = GameObject.FindGameObjectsWithTag(blueTag);
 
         foreach (GameObject blueObj in blue)
@@ -71,30 +80,30 @@ public class ChooseTank_SC : MonoBehaviour
             blueTanks.Add(blueObj);
         }
 
-        foreach (GameObject tank in blueTanks) //va chercher dans la scène les objets portant les noms suivant /!\ les noms dans la scène doivent matcher avec la string
+        for (int i = 0; i < blueTanks.Count; i++)
         {
-            if (tank.name.Equals("_BlueTank01"))
+            if (i == 0)
             {
-                blueTank01 = tank;
+                blueTank01 = blueTanks[i];
             }
-            if (tank.name.Equals("_BlueTank02"))
+            if (i == 1)
             {
-                blueTank02 = tank;
+                blueTank02 = blueTanks[i];
             }
-            if (tank.name.Equals("_BlueTank03"))
+            if (i == 2)
             {
-                blueTank03 = tank;
+                blueTank03 = blueTanks[i];
             }
         }
     }
-
+    
     private void Start()
     {
         int randomStart = Random.Range(0, 2);
         if(randomStart == 0)
         {
             print("Red team start");
-            actualTank = redTank01;
+            actualTank = redTanks[0];
             shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponentInChildren<ScopeAndShoot_SC>();
             movementPhase_SC.tankMouvement_SC = redTank01.GetComponent<TankMouvement_SC>();
             movementPhase_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
@@ -103,7 +112,7 @@ public class ChooseTank_SC : MonoBehaviour
         else
         {
             print("Blue team start");
-            actualTank = blueTank01;
+            actualTank = blueTanks[0];
             shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponentInChildren<ScopeAndShoot_SC>();
             movementPhase_SC.tankMouvement_SC = blueTank01.GetComponent<TankMouvement_SC>();
             movementPhase_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
