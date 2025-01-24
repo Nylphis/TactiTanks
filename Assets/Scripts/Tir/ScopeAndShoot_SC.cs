@@ -1,6 +1,8 @@
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector.Editor.Drawers;
+using Unity.VisualScripting;
 using UnityEditor.Build.Content;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -9,24 +11,20 @@ using static ReferencePartsManager_SC;
 public class ScopeAndShoot_SC : MonoBehaviour
 {
     #region Variables
-    [Header("Script références")]
-    [HideInInspector] public FindEnemyTank_SC findEnemyTank_SC;
-    [HideInInspector] public TankStats_SC tankStats_SC;
-    public List<GameObject> alliedTanks = new List<GameObject>();
-    [HideInInspector] public string _alliedTag;
 
-    [Header("Paramètres de tir")]
-    [HideInInspector] public float _maxRange;
-    [HideInInspector] public float _tankAccuracy;
-    [HideInInspector] public float _inaccuracy;
-    [HideInInspector] public AnimationCurve _barrelAccuracy;
+    private TankStats_SC tankStats_SC;
     
     [Header("Paramètres de ciblage")]
+    [SerializeField] private List<GameObject> alliedTanks = new List<GameObject>();
+    [SerializeField] private List<GameObject> enemyTanks = new List<GameObject>();
+    [SerializeField] public List<GameObject> validTarget = new List<GameObject>();
+    
     [SerializeField] private List<GameObject> partsInRange = new List<GameObject>();
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
 
     [SerializeField] private List<GameObject> poolOfTargetedTanks = new List<GameObject>();
     [SerializeField] private List<GameObject> poolOfTargetedParts = new List<GameObject>();
+    
 
     [Header("Information sur la cible")]
     public GameObject targetedTank;
@@ -39,6 +37,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     public float globalMiss = 0f;
     public float localMiss = 0f;
     public float scratchChance = 0f;
+    
 
     [Header("Application des dégâts")]
     public float targetedPartMaxIntegrity;
@@ -55,33 +54,54 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         Setup();
     }
-
+    
     public void Setup()
     {
         tankStats_SC = gameObject.GetComponentInParent<TankStats_SC>();
-        findEnemyTank_SC = gameObject.GetComponent<FindEnemyTank_SC>();
-        _alliedTag = tankStats_SC.tankStat.alliedTag;
-        _maxRange = tankStats_SC.tankStat.maxRange;
-        _tankAccuracy = tankStats_SC.tankStat.tankAccuracy;
-        _inaccuracy = tankStats_SC.tankStat.inaccuracy;
-        _barrelAccuracy = tankStats_SC.tankStat.barrelAccuracy;
-
-        GameObject[] enemy = GameObject.FindGameObjectsWithTag(_alliedTag);
-
-        foreach (GameObject enemyObj in enemy)
-        {
-            alliedTanks.Add(enemyObj);
-        }
     }
 
+    private void Start()
+    {
+        GameObject[] ally = GameObject.FindGameObjectsWithTag(tankStats_SC.tank.alliedTag);
+
+        foreach (GameObject allyObj in ally)
+        {
+            alliedTanks.Add(allyObj);
+        }
+        
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(tankStats_SC.tank.enemyTag);
+
+        foreach(GameObject enemyObj in enemy)
+        {
+            enemyTanks.Add(enemyObj);
+        }
+    }
+    
     #region Choosing target
 
     //met dans une liste les ennemis
     public void SetTargetsPool()
     {
-        poolOfTargetedTanks = findEnemyTank_SC.validTarget;
+        poolOfTargetedTanks = validTarget;
     }
 
+    [Button(ButtonSizes.Large)]
+    //Récupère les tank ennemis et check lequels sont à portée
+    public void FindAnEnemy()
+    {
+        validTarget.Clear();
+        foreach (var tank in enemyTanks)
+        {
+            float _distanceToEnemy = Vector3.Distance(tank.transform.position, transform.position);
+            if (_distanceToEnemy <= tankStats_SC.tank.maxRange)
+            {
+                validTarget.Add(tank);
+            }
+        }
+        //update le pool de tank à portée (et donc visable)
+        SetTargetsPool();
+    }
+    
     [Button(ButtonSizes.Large)]
     public void ChooseTarget()
     {
@@ -91,7 +111,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         targetIndex = (targetIndex + indexUp + poolOfTargetedTanks.Count) % poolOfTargetedTanks.Count;
         targetedTank = poolOfTargetedTanks[targetIndex];
-        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tankStat.Parts);
+        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tank.Parts);
         partIndex = 0;
         NextTankPart(0);
     }
@@ -168,15 +188,14 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //calcul de la précision brute (avant malus / bonus de l'environnement)
     public void FDP()
     {
-        accuracyFalloff = distanceToPart / _maxRange;
-        generalAccuracy = (_barrelAccuracy.Evaluate(accuracyFalloff) * 100) + _tankAccuracy - _inaccuracy;
+        accuracyFalloff = distanceToPart / tankStats_SC.tank.maxRange;
+        generalAccuracy = (tankStats_SC.tank.barrelAccuracy.Evaluate(accuracyFalloff) * 100) + tankStats_SC.tank.tankAccuracy - tankStats_SC.tank.inaccuracy;
         missChance = Mathf.Clamp(100f - generalAccuracy, 0f, 100f);
     }
 
     //déduit l'accuracy finale à partir de la fonction FDP, des valeurs de miss et des obstacles sur le chemin du tir 
     public void FinalAccuracy()
     {
-        globalMiss = gameObject.GetComponentInParent<GlobalMissTransfert_SC>()._globalMiss;
         if (obstacleValue > 0f)
         {
             generalAccuracy = generalAccuracy - obstacleValue + localMiss + globalMiss;
@@ -232,9 +251,9 @@ public class ScopeAndShoot_SC : MonoBehaviour
         {
             case PartType.Barrel:
                 {
-                    targetedPartMaxIntegrity = tankStats_SC.tankStat.barrelIntegrity;
-                    targetedPartActualIntegrity = tankStats_SC.tankStat.barrelIntegrity;
-                    tankRawDamage = tankStats_SC.tankStat.rawDamage;
+                    targetedPartMaxIntegrity = tankStats_SC.tank.barrelIntegrity;
+                    targetedPartActualIntegrity = tankStats_SC.tank.barrelIntegrity;
+                    tankRawDamage = tankStats_SC.tank.rawDamage;
                     DamageCalculation();
                     break;
                 }
@@ -289,7 +308,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         foreach (GameObject allied in alliedTanks)
         {
-            allied.GetComponent<GlobalMissTransfert_SC>()._globalMiss = globalMiss;
+            allied.GetComponentInChildren<ScopeAndShoot_SC>().globalMiss = globalMiss;
         }
     }
 

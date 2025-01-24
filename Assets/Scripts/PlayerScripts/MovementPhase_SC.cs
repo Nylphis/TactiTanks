@@ -10,7 +10,7 @@ public class MovementPhase_SC : MonoBehaviour
     public ControlsMouvements_SC controlsMouvements_SC;
 
     [OnValueChanged("Refresh")]
-    [Range(0, 40)] public float cursorForwardValue;
+    [Range(-40, 40)] public float cursorForwardValue;
 
     [OnValueChanged("Refresh")]
     [Range(-180f, 180f)] public float cursorRotationValue;
@@ -33,6 +33,8 @@ public class MovementPhase_SC : MonoBehaviour
         if (tankMouvement_SC.canMove)
         {
             tankMouvement_SC.MoveTank();
+            cursorForwardValue = 0f;
+            Refresh();
         }
     }
 
@@ -48,6 +50,8 @@ public class MovementPhase_SC : MonoBehaviour
         if (tankMouvement_SC.canRotate)
         {
             tankMouvement_SC.RotateTank();
+            cursorRotationValue = 0f;
+            Refresh();
         }
     }
 }

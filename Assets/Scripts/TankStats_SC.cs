@@ -17,6 +17,7 @@ public class Tank
 
     [Header("General")]
     [Range(0, 200)] public float maxEnergy;
+    [Range(0, 200)] public float energyLeft;
     [Range(0, 200)] public float baseIntegrity;
     public float maxIntegrity;
 
@@ -67,22 +68,21 @@ public class Armor
 }
 public class TankStats_SC : MonoBehaviour
 {
-    private float energyMax = 50;
-    public float energyLeft;
-    public Tank tankStat;
+    
+    public Tank tank;
 
     private void Awake()
     {
-        if(gameObject.tag == "BlueTeam")
+        if(gameObject.CompareTag("BlueTeam"))
         {
-            tankStat.alliedTag = "BlueTeam";
-            tankStat.enemyTag = "RedTeam";
+            tank.alliedTag = "BlueTeam";
+            tank.enemyTag = "RedTeam";
         }
 
-        if (gameObject.tag == "RedTeam")
+        if (gameObject.CompareTag("RedTeam"))
         {
-            tankStat.alliedTag = "RedTeam";
-            tankStat.enemyTag = "BlueTeam";
+            tank.alliedTag = "RedTeam";
+            tank.enemyTag = "BlueTeam";
         }
         RefillEnergy();
     }
@@ -95,7 +95,7 @@ public class TankStats_SC : MonoBehaviour
         for (int i = 0; i < partsCount; i++)
         {
             Transform child = transform.GetChild(1).GetChild(i);
-            tankStat.Parts.Add(child.gameObject);
+            tank.Parts.Add(child.gameObject);
         }
         
         int plateCount = transform.GetChild(2).childCount;
@@ -103,14 +103,13 @@ public class TankStats_SC : MonoBehaviour
         for (int i = 0; i < plateCount; i++)
         {
             Transform child = transform.GetChild(1).GetChild(i);
-            tankStat.Plate.Add(child.gameObject);
+            tank.Plate.Add(child.gameObject);
         }
     }
-    
     
     [Button]
     void RefillEnergy()
     {
-        energyLeft = energyMax;
+        tank.energyLeft = tank.maxEnergy;
     }
 }

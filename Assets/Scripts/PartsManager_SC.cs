@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class PartsManager_SC : MonoBehaviour
 {
-    [Header("Script Reference")]
-    public TankStats_SC tankStats_SC;
+    private TankStats_SC tankStats_SC;
 
     [Header("Tank Parts Scriptable Objects")]
     public TankPart_Barrel_SO barrelPart;
@@ -64,7 +63,7 @@ public class PartsManager_SC : MonoBehaviour
 
     private void ChangeTankColor()
     {
-        switch (tankStats_SC.tankStat.alliedTag)
+        switch (tankStats_SC.tank.alliedTag)
         {
             case "BlueTeam":
                 return;
@@ -83,34 +82,34 @@ public class PartsManager_SC : MonoBehaviour
     private void SendStats()
     {
         //envoi les stats de chaque scriptable composant le tank vers le script TankStat_SC
-        tankStats_SC.tankStat.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
-        tankStats_SC.tankStat.maxIntegrity = (tankStats_SC.tankStat.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
-        tankStats_SC.tankStat.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
-        tankStats_SC.tankStat.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) + (barrelPart.downAccuracy + radarPart.downAccuracy);
-        tankStats_SC.tankStat.reloadTime = (barrelPart.upReloading + breechPart.upReloading) + (breechPart.downReloading);
-        tankStats_SC.tankStat.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) + (rotativeStructurePart.downTurretRotationSpeed);
-        tankStats_SC.tankStat.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) + (radiatorPart.downOffRoadSpeed);
-        tankStats_SC.tankStat.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) + (trackLPart.downSpeed + trackRPart.downSpeed + radiatorPart.downSpeed);
-        tankStats_SC.tankStat.maxEnergy = (batteriesPart.maxEnergy);
+        tankStats_SC.tank.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
+        tankStats_SC.tank.maxIntegrity = (tankStats_SC.tank.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
+        tankStats_SC.tank.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
+        tankStats_SC.tank.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) + (barrelPart.downAccuracy + radarPart.downAccuracy);
+        tankStats_SC.tank.reloadTime = (barrelPart.upReloading + breechPart.upReloading) + (breechPart.downReloading);
+        tankStats_SC.tank.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) + (rotativeStructurePart.downTurretRotationSpeed);
+        tankStats_SC.tank.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) + (radiatorPart.downOffRoadSpeed);
+        tankStats_SC.tank.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) + (trackLPart.downSpeed + trackRPart.downSpeed + radiatorPart.downSpeed);
+        tankStats_SC.tank.maxEnergy = (batteriesPart.maxEnergy);
 
         //envoi l'intégrité de chaque partie composant le tank vers le script TankStat_SC
-        tankStats_SC.tankStat.barrelIntegrity = (barrelPart.partIntegrity);
-        tankStats_SC.tankStat.batteriesIntegrity = (batteriesPart.partIntegrity);
-        tankStats_SC.tankStat.breechIntegrity = (breechPart.partIntegrity);
-        tankStats_SC.tankStat.radarIntegrity = (radarPart.partIntegrity);
-        tankStats_SC.tankStat.radiatorIntegrity = (radiatorPart.partIntegrity);
-        tankStats_SC.tankStat.rotativeStructureIntegrity = (rotativeStructurePart.partIntegrity);
-        tankStats_SC.tankStat.trackLIntegrity = (trackLPart.partIntegrity);
-        tankStats_SC.tankStat.trackRIntegrity = (trackRPart.partIntegrity);
+        tankStats_SC.tank.barrelIntegrity = (barrelPart.partIntegrity);
+        tankStats_SC.tank.batteriesIntegrity = (batteriesPart.partIntegrity);
+        tankStats_SC.tank.breechIntegrity = (breechPart.partIntegrity);
+        tankStats_SC.tank.radarIntegrity = (radarPart.partIntegrity);
+        tankStats_SC.tank.radiatorIntegrity = (radiatorPart.partIntegrity);
+        tankStats_SC.tank.rotativeStructureIntegrity = (rotativeStructurePart.partIntegrity);
+        tankStats_SC.tank.trackLIntegrity = (trackLPart.partIntegrity);
+        tankStats_SC.tank.trackRIntegrity = (trackRPart.partIntegrity);
 
         //envoi la valeur de blindage des parties blindées vers le script TankStat_SC
-        tankStats_SC.tankStat.plateBarrelIntegrity = (barrelPart.armorValue);
-        tankStats_SC.tankStat.plateFrameFront = (framePart.armorValue);
-        tankStats_SC.tankStat.plateFrameBack = (framePart.armorValue);
-        tankStats_SC.tankStat.plateFrameLeft = (framePart.armorValue);
-        tankStats_SC.tankStat.plateFrameRight = (framePart.armorValue);
-        tankStats_SC.tankStat.plateTrackLIntegrity = (trackLPart.armorValue);
-        tankStats_SC.tankStat.plateTrackRIntegrity = (trackRPart.armorValue);
-        tankStats_SC.tankStat.plateTurretIntegrity = (turretPart.armorValue);
+        tankStats_SC.tank.plateBarrelIntegrity = (barrelPart.armorValue);
+        tankStats_SC.tank.plateFrameFront = (framePart.armorValue);
+        tankStats_SC.tank.plateFrameBack = (framePart.armorValue);
+        tankStats_SC.tank.plateFrameLeft = (framePart.armorValue);
+        tankStats_SC.tank.plateFrameRight = (framePart.armorValue);
+        tankStats_SC.tank.plateTrackLIntegrity = (trackLPart.armorValue);
+        tankStats_SC.tank.plateTrackRIntegrity = (trackRPart.armorValue);
+        tankStats_SC.tank.plateTurretIntegrity = (turretPart.armorValue);
     }
 }

@@ -532,7 +532,6 @@ GameObject:
   - component: {fileID: 5618308219351365346}
   - component: {fileID: 5618308219351365344}
   - component: {fileID: 5618308219351365361}
-  - component: {fileID: 5618308219351365362}
   m_Layer: 0
   m_Name: _BlueTank01
   m_TagString: BlueTeam
@@ -590,43 +589,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 327a54cae3fe12d4bb7350bf41f183ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  energyLeft: 0
-  tankStat:
+  tank:
     tankName: 
     type: 0
     Parts: []
     Plate: []
-    alliedTag: BlueTeam
-    enemyTag: RedTeam
+    alliedTag: 
+    enemyTag: 
     maxEnergy: 0
+    energyLeft: 0
     baseIntegrity: 0
     maxIntegrity: 0
-    speed: 60
+    speed: 0
     offRoad: 0
-    maxRange: 50
+    maxRange: 20
     tankAccuracy: 5
     inaccuracy: 2
     barrelAccuracy:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: -0.9
-        outSlope: -0.9
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 0.1
-        inSlope: -0.9
-        outSlope: -0.9
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -634,6 +615,22 @@ MonoBehaviour:
     reloadTime: 0
     rawDamage: 0
     defense: []
+    barrelIntegrity: 0
+    batteriesIntegrity: 0
+    breechIntegrity: 0
+    radarIntegrity: 0
+    radiatorIntegrity: 0
+    rotativeStructureIntegrity: 0
+    trackLIntegrity: 0
+    trackRIntegrity: 0
+    plateBarrelIntegrity: 0
+    plateTrackLIntegrity: 0
+    plateTrackRIntegrity: 0
+    plateTurretIntegrity: 0
+    plateFrameFront: 0
+    plateFrameBack: 0
+    plateFrameLeft: 0
+    plateFrameRight: 0
 --- !u!114 &5618308219351365344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -683,19 +680,6 @@ MonoBehaviour:
   _cursorForwardValue: 0
   _cursorRotationValue: 0
   incrementValue: 1
---- !u!114 &5618308219351365362
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5618308219351365353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6af3de06efb662c4ab8b2116b88058ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _globalMiss: 0
 --- !u!1 &6881147998475290218
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,7 +720,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6881147998620715180}
-  - component: {fileID: 6881147998620715186}
   - component: {fileID: 6881147998620715181}
   m_Layer: 0
   m_Name: ShootingPoint
@@ -760,23 +743,6 @@ Transform:
   m_Father: {fileID: 5618308219351365357}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6881147998620715186
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6881147998620715183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a470c5357f4ac214b95e71496156357e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scopeAndShoot_SC: {fileID: 0}
-  tankStats_SC: {fileID: 0}
-  _enemyTag: 
-  enemyTanks: []
-  validTarget: []
 --- !u!114 &6881147998620715181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -789,19 +755,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  findEnemyTank_SC: {fileID: 0}
-  tankStats_SC: {fileID: 0}
   alliedTanks: []
-  _alliedTag: 
-  _maxRange: 20
-  _tankAccuracy: 5
-  _inaccuracy: 2
-  _barrelAccuracy:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  enemyTanks: []
+  validTarget: []
   partsInRange: []
   touchedObstacles: []
   poolOfTargetedTanks: []
@@ -816,6 +772,10 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+  targetedPartMaxIntegrity: 0
+  targetedPartActualIntegrity: 0
+  tankRawDamage: 0
+  damageDealed: 0
 --- !u!1 &6881147999195623920
 GameObject:
   m_ObjectHideFlags: 0
@@ -922,7 +882,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48167b6179993c64e8ff5e879281e6e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tankStats_SC: {fileID: 0}
   barrelPart: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
   batteriesPart: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
   breechPart: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}

@@ -6,10 +6,10 @@ using UnityEngine;
 public class ShootingPhase_SC : MonoBehaviour
 {
     [Header("Script références")]
-    public FindEnemyTank_SC findEnemyTank_SC;
     public ScopeAndShoot_SC scopeAndShoot_SC;
 
     [Header("Information sur la cible")]
+    public List<GameObject> _validTarget;
     public GameObject _targetedTank;
     public GameObject _targetedPart;
     public float _distanceToPart;
@@ -24,7 +24,7 @@ public class ShootingPhase_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void TrouverLesEnnemisVisibles()
     {
-        findEnemyTank_SC.FindAnEnemy();
+        scopeAndShoot_SC.FindAnEnemy();
         UpdateValues();
     }
 
@@ -65,6 +65,7 @@ public class ShootingPhase_SC : MonoBehaviour
 
     public void UpdateValues()
     {
+        _validTarget = scopeAndShoot_SC.validTarget;
         _targetedTank = scopeAndShoot_SC.targetedTank;
         _targetedPart = scopeAndShoot_SC.targetedPart;
         _distanceToPart = scopeAndShoot_SC.distanceToPart;

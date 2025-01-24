@@ -428,7 +428,6 @@ GameObject:
   - component: {fileID: 355284657698367324}
   - component: {fileID: 355284657698367326}
   - component: {fileID: 355284657698367327}
-  - component: {fileID: 355284657698367308}
   m_Layer: 0
   m_Name: _OLD_V1_BlueTank01
   m_TagString: BlueTeam
@@ -454,6 +453,7 @@ Transform:
   - {fileID: 4206191407440626842}
   - {fileID: 355284658525364498}
   - {fileID: 355284658558471091}
+  - {fileID: 3878782984619390858}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -485,40 +485,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 327a54cae3fe12d4bb7350bf41f183ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  energyLeft: 0
-  tankStat:
+  tank:
     tankName: 
     type: 0
     Parts: []
     Plate: []
-    alliedTag: BlueTeam
-    enemyTag: RedTeam
-    speed: 60
+    alliedTag: 
+    enemyTag: 
+    maxEnergy: 0
+    energyLeft: 0
+    baseIntegrity: 0
+    maxIntegrity: 0
+    speed: 0
     offRoad: 0
-    maxRange: 50
+    maxRange: 20
     tankAccuracy: 5
     inaccuracy: 2
     barrelAccuracy:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: -0.9
-        outSlope: -0.9
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 0.1
-        inSlope: -0.9
-        outSlope: -0.9
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -526,6 +511,22 @@ MonoBehaviour:
     reloadTime: 0
     rawDamage: 0
     defense: []
+    barrelIntegrity: 0
+    batteriesIntegrity: 0
+    breechIntegrity: 0
+    radarIntegrity: 0
+    radiatorIntegrity: 0
+    rotativeStructureIntegrity: 0
+    trackLIntegrity: 0
+    trackRIntegrity: 0
+    plateBarrelIntegrity: 0
+    plateTrackLIntegrity: 0
+    plateTrackRIntegrity: 0
+    plateTurretIntegrity: 0
+    plateFrameFront: 0
+    plateFrameBack: 0
+    plateFrameLeft: 0
+    plateFrameRight: 0
 --- !u!114 &355284657698367326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -549,6 +550,17 @@ MonoBehaviour:
   timeToMove: 0
   energyToMove: 0
   angleToRotate: 0
+  xDistance: 0
+  zDistance: 0
+  frontEmitter: {fileID: 6156606004389820553}
+  rightEmitter: {fileID: 7171717170139895629}
+  backEmitter: {fileID: 8916210891058820821}
+  leftEmitter: {fileID: 5608655230219666502}
+  direction: 0
+  storedPosition: {x: 0, y: 0, z: 0}
+  storedRotation: {x: 0, y: 0, z: 0, w: 0}
+  canMove: 0
+  canRotate: 0
 --- !u!114 &355284657698367327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -564,19 +576,6 @@ MonoBehaviour:
   _cursorForwardValue: 0
   _cursorRotationValue: 0
   incrementValue: 1
---- !u!114 &355284657698367308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 355284657698367319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6af3de06efb662c4ab8b2116b88058ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _globalMiss: 0
 --- !u!1 &355284657988994110
 GameObject:
   m_ObjectHideFlags: 0
@@ -1671,6 +1670,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &972414172267967848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8916210891058820821}
+  m_Layer: 0
+  m_Name: BackEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8916210891058820821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972414172267967848}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -5.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3878782984619390858}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1103091369765459647
 GameObject:
   m_ObjectHideFlags: 0
@@ -2942,7 +2972,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1614746800499202322}
-  - component: {fileID: 1614746800499202316}
   - component: {fileID: 1614746800499202323}
   m_Layer: 0
   m_Name: ShootingPoint
@@ -2966,23 +2995,6 @@ Transform:
   m_Father: {fileID: 355284657698367315}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1614746800499202316
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1614746800499202321}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a470c5357f4ac214b95e71496156357e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scopeAndShoot_SC: {fileID: 0}
-  tankStats_SC: {fileID: 0}
-  _enemyTag: 
-  enemyTanks: []
-  validTarget: []
 --- !u!114 &1614746800499202323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2995,19 +3007,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  findEnemyTank_SC: {fileID: 0}
-  tankStats_SC: {fileID: 0}
   alliedTanks: []
-  _alliedTag: 
-  _maxRange: 20
-  _tankAccuracy: 5
-  _inaccuracy: 2
-  _barrelAccuracy:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  enemyTanks: []
+  validTarget: []
   partsInRange: []
   touchedObstacles: []
   poolOfTargetedTanks: []
@@ -3022,6 +3024,10 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+  targetedPartMaxIntegrity: 0
+  targetedPartActualIntegrity: 0
+  tankRawDamage: 0
+  damageDealed: 0
 --- !u!1 &1614746800623392724
 GameObject:
   m_ObjectHideFlags: 0
@@ -4981,6 +4987,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4624509215912988409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5608655230219666502}
+  m_Layer: 0
+  m_Name: LeftEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5608655230219666502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4624509215912988409}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.8, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3878782984619390858}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4706045732700494277
 GameObject:
   m_ObjectHideFlags: 0
@@ -6130,6 +6167,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5850715117756601546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7171717170139895629}
+  m_Layer: 0
+  m_Name: RightEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7171717170139895629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5850715117756601546}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.8000002, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3878782984619390858}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5891905187931747709
 GameObject:
   m_ObjectHideFlags: 0
@@ -6961,6 +7029,41 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7196360228339423675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3878782984619390858}
+  m_Layer: 0
+  m_Name: Proximity Sensors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3878782984619390858
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7196360228339423675}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.07, y: 1.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6156606004389820553}
+  - {fileID: 7171717170139895629}
+  - {fileID: 8916210891058820821}
+  - {fileID: 5608655230219666502}
+  m_Father: {fileID: 355284657698367315}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7229665183239159987
 GameObject:
   m_ObjectHideFlags: 0
@@ -7907,6 +8010,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8071309750145676430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6156606004389820553}
+  m_Layer: 0
+  m_Name: FrontEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6156606004389820553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8071309750145676430}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3878782984619390858}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8228760990240705189
 GameObject:
   m_ObjectHideFlags: 0

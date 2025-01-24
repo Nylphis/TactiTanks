@@ -125,5 +125,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3f172729ac9c647ba3df4cd815d396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  partsManager_SC: {fileID: 0}
   partType: 3

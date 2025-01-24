@@ -66,7 +66,7 @@ public class TankMouvement_SC : MonoBehaviour
     private void Setup()
     {
         tankStats = GetComponent<TankStats_SC>();
-        tankSpeed = tankStats.tankStat.speed;
+        tankSpeed = tankStats.tank.speed;
         timeByUnit = timeByUnit * (tankSpeed * 2 / 100);
     }
 
@@ -122,7 +122,7 @@ public class TankMouvement_SC : MonoBehaviour
         //calcul de l'energie necéssaire au déplacement du tank
         //elle est calculé en fonction du temps de déplacement
 
-        initialEnergy = tankStats.energyLeft;
+        initialEnergy = tankStats.tank.energyLeft;
         energyToMove = timeToMove * energyToMoveByUnit;
         canMove = true;
     }
@@ -162,7 +162,7 @@ public class TankMouvement_SC : MonoBehaviour
             
             //energy drain
             float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
-            tankStats.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+            tankStats.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
             
             return;
         }
@@ -237,7 +237,7 @@ public class TankMouvement_SC : MonoBehaviour
         //calcul de l'energie necéssaire au déplacement du tank
         //elle est calculé en fonction du temps de déplacement
 
-        initialEnergy = tankStats.energyLeft;
+        initialEnergy = tankStats.tank.energyLeft;
         energyToMove = timeToMove * energyToRotateByUnit;
         canRotate = true;
     }
@@ -277,7 +277,7 @@ public class TankMouvement_SC : MonoBehaviour
             
             //energy drain
             float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
-            tankStats.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+            tankStats.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
             
             return;
         }

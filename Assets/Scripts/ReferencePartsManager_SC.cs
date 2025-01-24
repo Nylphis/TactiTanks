@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ReferencePartsManager_SC : MonoBehaviour
 {
+    public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
     /*
     [Header("Script Reference")]
     public PartsManager_SC partsManager_SC;
@@ -11,7 +12,6 @@ public class ReferencePartsManager_SC : MonoBehaviour
 
     [Header("Part Type")]
     public PartType partType;
-    public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
     //public ScriptableObject part;
 

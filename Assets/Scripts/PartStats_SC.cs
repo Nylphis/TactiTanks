@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GlobalMissTransfert_SC : MonoBehaviour
+public class PartStats_SC : TankParts_SC
 {
-    public float _globalMiss;
 }
