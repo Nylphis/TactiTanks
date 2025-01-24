@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Radiator_SO")]
-public class TankPart_Radiator_SO : ScriptableObject
+public class TankPart_Radiator_SO : ScriptableObject, ITankPart
 {
     [Header("Mesh construction")]
 
@@ -28,4 +28,17 @@ public class TankPart_Radiator_SO : ScriptableObject
 
     public float downSpeed; // uniquement sur le déplacement, pas sur la vitesse de rotation de tourelle
     public float downOffRoadSpeed;
+    
+    public void ApplyTo(TankParts_SC target)
+    {
+        target.partMesh = partMesh;
+        target.isAChoosablePart = isAChoosablePart;
+        target.isTargetable = isTargetable;
+        target.partIntegrity = partIntegrity;
+        target.armorValue = armorValue;
+        target.upSpeed = upSpeed;
+        target.upOffRoadSpeed = upOffRoadSpeed;
+        target.downSpeed = downSpeed;
+        target.downOffRoadSpeed = downOffRoadSpeed;
+    }
 }

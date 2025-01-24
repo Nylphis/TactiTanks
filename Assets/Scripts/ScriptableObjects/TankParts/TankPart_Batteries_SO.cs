@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Batteries_SO")]
-public class TankPart_Batteries_SO : ScriptableObject
+public class TankPart_Batteries_SO : ScriptableObject, ITankPart
 {
     [Header("Mesh construction")]
 
@@ -20,4 +20,15 @@ public class TankPart_Batteries_SO : ScriptableObject
     public float accuracyMalus;
     public float maxEnergy;
     public float armorValue;
+    
+    public void ApplyTo(TankParts_SC target)
+    {
+        target.partMesh = partMesh;
+        target.isAChoosablePart = isAChoosablePart;
+        target.isTargetable = isTargetable;
+        target.partIntegrity = partIntegrity;
+        target.accuracyMalus = accuracyMalus;
+        target.maxEnergy = maxEnergy;
+        target.armorValue = armorValue;
+    }
 }

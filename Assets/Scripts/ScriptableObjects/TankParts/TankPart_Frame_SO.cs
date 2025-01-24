@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Frame_SO")]
-public class TankPart_Frame_SO : ScriptableObject
+public class TankPart_Frame_SO : ScriptableObject, ITankPart
 {
     [Header("Mesh construction")]
 
@@ -27,4 +27,16 @@ public class TankPart_Frame_SO : ScriptableObject
     [Header("Armor part")]
 
     public List<GameObject> armorParts;
+    
+    public void ApplyTo(TankParts_SC target)
+    {
+        target.partMesh = partMesh;
+        target.isAChoosablePart = isAChoosablePart;
+        target.isTargetable = isTargetable;
+        target.partIntegrity = partIntegrity;
+        target.armorValue = armorValue;
+        target.upGlobalIntegrity = upGlobalIntegrity;
+        target.upSpeed = upSpeed;
+        target.armorParts = armorParts;
+    }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Barrel_SO")]
-public class TankPart_Barrel_SO : ScriptableObject
+public class TankPart_Barrel_SO : ScriptableObject, ITankPart
 {
     [Header("Mesh construction")]
 
@@ -30,4 +30,19 @@ public class TankPart_Barrel_SO : ScriptableObject
 
     public float downDamage;
     public float downAccuracy;
+
+    public void ApplyTo(TankParts_SC target)
+    {
+        target.partMesh = partMesh;
+        target.isAChoosablePart = isAChoosablePart;
+        target.isTargetable = isTargetable;
+        target.partIntegrity = partIntegrity;
+        target.armorValue = armorValue;
+        target.upDamage = upDamage;
+        target.upRange = upRange;
+        target.upAccuracy = upAccuracy;
+        target.upReloading = upReloading;
+        target.downDamage = downDamage;
+        target.downAccuracy = downAccuracy;
+    }
 }

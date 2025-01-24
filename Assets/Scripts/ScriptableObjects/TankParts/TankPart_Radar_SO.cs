@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Radar_SO")]
-public class TankPart_Radar_SO : ScriptableObject
+public class TankPart_Radar_SO : ScriptableObject, ITankPart
 {
     [Header("Mesh construction")]
 
@@ -28,4 +28,17 @@ public class TankPart_Radar_SO : ScriptableObject
 
     public float downAccuracy;
     public float downRange;
+    
+    public void ApplyTo(TankParts_SC target)
+    {
+        target.partMesh = partMesh;
+        target.isAChoosablePart = isAChoosablePart;
+        target.isTargetable = isTargetable;
+        target.partIntegrity = partIntegrity;
+        target.armorValue = armorValue;
+        target.upAccuracy = upAccuracy;
+        target.upRange = upRange;
+        target.downAccuracy = downAccuracy;
+        target.downRange = downRange;
+    }
 }
