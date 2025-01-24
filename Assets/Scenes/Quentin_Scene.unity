@@ -1347,6 +1347,38 @@ MonoBehaviour:
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
   m_Version: 2
+--- !u!1 &1957629322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1957629323}
+  m_Layer: 0
+  m_Name: --------TESTINGZONE------------------------------------------------------------
+    (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1957629323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957629322}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &156517116699854640
 GameObject:
   m_ObjectHideFlags: 0
@@ -2350,6 +2382,22 @@ MonoBehaviour:
     reloadTime: 0
     rawDamage: 0
     defense: []
+    barrelIntegrity: 0
+    batteriesIntegrity: 0
+    breechIntegrity: 0
+    radarIntegrity: 0
+    radiatorIntegrity: 0
+    rotativeStructureIntegrity: 0
+    trackLIntegrity: 0
+    trackRIntegrity: 0
+    plateBarrelIntegrity: 0
+    plateTrackLIntegrity: 0
+    plateTrackRIntegrity: 0
+    plateTurretIntegrity: 0
+    plateFrameFront: 0
+    plateFrameBack: 0
+    plateFrameLeft: 0
+    plateFrameRight: 0
 --- !u!114 &5618308218518989596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2709,6 +2757,10 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+  targetedPartMaxIntegrity: 0
+  targetedPartActualIntegrity: 0
+  tankRawDamage: 0
+  damageDealed: 0
 --- !u!4 &6881147998991979841
 Transform:
   m_ObjectHideFlags: 0
@@ -2912,7 +2964,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7007685262842518642}
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0.000002905726}
+  m_LocalRotation: {x: -0, y: 0.72054666, z: -0, w: -0.6934065}
   m_LocalPosition: {x: 78.3, y: 0, z: -15.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2926,7 +2978,7 @@ Transform:
   - {fileID: 4831878235838859937}
   m_Father: {fileID: 0}
   m_RootOrder: 8
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 267.801, z: 0}
 --- !u!54 &7007685262842518648
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2999,6 +3051,22 @@ MonoBehaviour:
     reloadTime: 0
     rawDamage: 0
     defense: []
+    barrelIntegrity: 0
+    batteriesIntegrity: 0
+    breechIntegrity: 0
+    radarIntegrity: 0
+    radiatorIntegrity: 0
+    rotativeStructureIntegrity: 0
+    trackLIntegrity: 0
+    trackRIntegrity: 0
+    plateBarrelIntegrity: 0
+    plateTrackLIntegrity: 0
+    plateTrackRIntegrity: 0
+    plateTurretIntegrity: 0
+    plateFrameFront: 0
+    plateFrameBack: 0
+    plateFrameLeft: 0
+    plateFrameRight: 0
 --- !u!114 &7007685262842518651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3558,6 +3626,10 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+  targetedPartMaxIntegrity: 0
+  targetedPartActualIntegrity: 0
+  tankRawDamage: 0
+  damageDealed: 0
 --- !u!4 &8342582637218636343
 Transform:
   m_ObjectHideFlags: 0
