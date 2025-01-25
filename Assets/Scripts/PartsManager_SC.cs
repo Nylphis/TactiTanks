@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,49 +19,18 @@ public class PartsManager_SC : MonoBehaviour
     public TankPart_Track_SO trackRPart;
     public TankPart_Turret_SO turretPart;
 
-    [Header("Parts spawn transform reference")]
-    public Transform barrelPosition;
-    public Transform batteriesPosition;
-    public Transform breechPosition;
-    public Transform framePosition;
-    public Transform radarPosition;
-    public Transform radiatorPosition;
-    public Transform rotativeStructurePosition;
-    public Transform trackLPosition;
-    public Transform trackRPosition;
-    public Transform turretPosition;
-
-    private GameObject trackL;
-    private GameObject trackR;
-
     private void Awake()
     {
         tankStats_SC = GetComponentInParent<TankStats_SC>();
-        InstantiateParts();
+    }
+
+    private void Start() // les fonctions suivantes sont mises au start pour être certain que l'awake des parts se soit terminé
+    {
         ChangeTankColor();
         LaunchPartsSearch();
         SendStats();
     }
     
-    private void InstantiateParts()
-    {
-        //instancie chaque gameObject présent dans les SO de références à la postion donnée par l'objet ancre associé
-        Instantiate(barrelPart.partMesh, barrelPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(batteriesPart.partMesh, batteriesPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(breechPart.partMesh, breechPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(framePart.partMesh, framePosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(radarPart.partMesh, radarPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(radiatorPart.partMesh, radiatorPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(rotativeStructurePart.partMesh, rotativeStructurePosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        trackL = Instantiate(trackLPart.partMesh, trackLPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        trackR = Instantiate(trackRPart.partMesh, trackRPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-        Instantiate(turretPart.partMesh, turretPosition.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
-
-        //set le type de track en fonction de quel côté il a été instancié
-        trackL.GetComponent<ReferencePartsManager_SC>().partType = ReferencePartsManager_SC.PartType.TrackL;
-        trackR.GetComponent<ReferencePartsManager_SC>().partType = ReferencePartsManager_SC.PartType.TrackR;
-    }
-
     private void ChangeTankColor()
     {
         switch (tankStats_SC.tank.alliedTag)

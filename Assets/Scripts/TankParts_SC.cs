@@ -5,11 +5,6 @@ using Unity.VisualScripting;
 using UnityEditor.Rendering;
 using UnityEngine;
 
-public interface ITankPart
-{
-    void ApplyTo(TankParts_SC target);
-}
-
 public class TankParts_SC : MonoBehaviour
 {
     public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
@@ -71,7 +66,7 @@ public class TankParts_SC : MonoBehaviour
         if (partSO is ITankPart tankPart)
         {
             tankPart.ApplyTo(this);
-            Debug.Log("Setup de la part " + partSO.name + "terminé.");
+            //Debug.Log("Setup de la part " + partSO.name + "terminé.");
         }
         else
         {

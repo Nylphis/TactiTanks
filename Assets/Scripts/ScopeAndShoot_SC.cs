@@ -6,20 +6,19 @@ using Unity.VisualScripting;
 using UnityEditor.Build.Content;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using static ReferencePartsManager_SC;
 
 public class ScopeAndShoot_SC : MonoBehaviour
 {
     #region Variables
 
     private TankStats_SC tankStats_SC;
+    private Transform shootingPoint;
     
     [Header("Paramètres de ciblage")]
-    [SerializeField] private List<GameObject> alliedTanks = new List<GameObject>();
-    [SerializeField] private List<GameObject> enemyTanks = new List<GameObject>();
+    private List<GameObject> alliedTanks = new List<GameObject>();
+    private List<GameObject> enemyTanks = new List<GameObject>();
     [SerializeField] public List<GameObject> validTarget = new List<GameObject>();
     
-    [SerializeField] private List<GameObject> partsInRange = new List<GameObject>();
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
 
     [SerializeField] private List<GameObject> poolOfTargetedTanks = new List<GameObject>();
@@ -57,24 +56,14 @@ public class ScopeAndShoot_SC : MonoBehaviour
     
     public void Setup()
     {
-        tankStats_SC = gameObject.GetComponentInParent<TankStats_SC>();
+        shootingPoint = gameObject.transform.Find("ShootingPoint");
+        tankStats_SC = gameObject.GetComponent<TankStats_SC>();
     }
 
-    private void Start()
+    private void Start() // doit se lancer après l'awake de TankStats_SC qui détermine les alliés et les ennemis 
     {
-        GameObject[] ally = GameObject.FindGameObjectsWithTag(tankStats_SC.tank.alliedTag);
-
-        foreach (GameObject allyObj in ally)
-        {
-            alliedTanks.Add(allyObj);
-        }
-        
-        GameObject[] enemy = GameObject.FindGameObjectsWithTag(tankStats_SC.tank.enemyTag);
-
-        foreach(GameObject enemyObj in enemy)
-        {
-            enemyTanks.Add(enemyObj);
-        }
+        alliedTanks = tankStats_SC.tank.alliedTanks;
+        enemyTanks = tankStats_SC.tank.enemyTanks;
     }
     
     #region Choosing target
@@ -92,7 +81,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         validTarget.Clear();
         foreach (var tank in enemyTanks)
         {
-            float _distanceToEnemy = Vector3.Distance(tank.transform.position, transform.position);
+            float _distanceToEnemy = Vector3.Distance(tank.transform.position, shootingPoint.position);
             if (_distanceToEnemy <= tankStats_SC.tank.maxRange)
             {
                 validTarget.Add(tank);
@@ -134,7 +123,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void ScopeOnPart()
     {
-        float _distanceToPart = Vector3.Distance(targetedPart.transform.position, transform.position);
+        float _distanceToPart = Vector3.Distance(targetedPart.transform.position, shootingPoint.position);
         distanceToPart = _distanceToPart;
         
 
@@ -148,7 +137,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     public void IsThereObstacles()
     {
         touchedObstacles.Clear();
-        RaycastHit[] hits = Physics.RaycastAll(transform.position, targetedPart.transform.position - transform.position, distanceToPart);
+        RaycastHit[] hits = Physics.RaycastAll(shootingPoint.position, targetedPart.transform.position - shootingPoint.position, distanceToPart);
 
         // Vérifie s'il y a des collisions
         if (hits.Length > 0)
@@ -239,11 +228,13 @@ public class ScopeAndShoot_SC : MonoBehaviour
                 print("Hit");
                 localMiss = 0f;
                 globalMiss = 0f;
-                ApplyDamage();
+                //ApplyDamage();
             }
             UpdateGlobalMiss();
         }
     }
+    
+    /*
     //va chercher de quel type de partie il s'agit pour ensuite calculer la quantité de dégâts subit
     public void ApplyDamage()
     {
@@ -295,6 +286,9 @@ public class ScopeAndShoot_SC : MonoBehaviour
                 }
         }
     }
+    
+    */
+    
     //calcul la quantité de dégâts qui doit être appliquée et envoi le résultat vers TankStat_SC
     public void DamageCalculation()
     {
@@ -330,7 +324,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //remet toutes les valeurs de tir à zéro
     public void ClearAll()
     {
-        partsInRange.Clear();
         touchedObstacles.Clear();
         poolOfTargetedTanks.Clear();
         poolOfTargetedParts.Clear();
@@ -355,7 +348,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         if(targetedPart != null)
         {
-            Gizmos.DrawLine(transform.position, targetedPart.transform.position);
+            Gizmos.DrawLine(shootingPoint.position, targetedPart.transform.position);
         }
     }
 }

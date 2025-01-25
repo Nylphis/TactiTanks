@@ -14,6 +14,8 @@ public class Tank
     [Header("Squad")]
     public string alliedTag;
     public string enemyTag;
+    public List<GameObject> alliedTanks = new List<GameObject>();
+    public List<GameObject> enemyTanks = new List<GameObject>();
 
     [Header("General")]
     [Range(0, 200)] public float maxEnergy;
@@ -84,25 +86,50 @@ public class TankStats_SC : MonoBehaviour
             tank.alliedTag = "RedTeam";
             tank.enemyTag = "BlueTeam";
         }
+        DefineAlly();
+        DefineEnemy();
         RefillEnergy();
     }
+    
+    private void DefineAlly()
+    {
+        GameObject[] ally = GameObject.FindGameObjectsWithTag(tank.alliedTag);
 
-    //récupère tous les enfants de l'enfant à l'indice 0 pour les mettres dans la liste "Parts"
+        foreach (GameObject allyObj in ally)
+        {
+            tank.alliedTanks.Add(allyObj);
+        }
+    }
+
+    private void DefineEnemy()
+    {
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag(tank.enemyTag);
+
+        foreach(GameObject enemyObj in enemy)
+        {
+            tank.enemyTanks.Add(enemyObj);
+        }
+    }
+
+    //récupère les gameObjects en enfant des objets nommés "TankParts" et "ArmorParts" et les stock dans les list "Parts" et "Plate" de la class "Tank"
     public void SearchForParts()
     {
-        int partsCount = transform.GetChild(1).childCount;
+        Transform tankParts = gameObject.transform.Find("TankParts");
+        Transform armorParts = gameObject.transform.Find("ArmorParts");
+        
+        int partsCount = tankParts.childCount;
 
         for (int i = 0; i < partsCount; i++)
         {
-            Transform child = transform.GetChild(1).GetChild(i);
+            Transform child = tankParts.GetChild(i);
             tank.Parts.Add(child.gameObject);
         }
         
-        int plateCount = transform.GetChild(2).childCount;
+        int plateCount = armorParts.childCount;
 
         for (int i = 0; i < plateCount; i++)
         {
-            Transform child = transform.GetChild(1).GetChild(i);
+            Transform child = armorParts.GetChild(i);
             tank.Plate.Add(child.gameObject);
         }
     }

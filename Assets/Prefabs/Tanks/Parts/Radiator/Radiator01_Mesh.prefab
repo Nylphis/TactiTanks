@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 9041654360485420318}
   - component: {fileID: 9041654360485420313}
   - component: {fileID: 9041654360485420312}
-  - component: {fileID: 5093640957803266513}
   m_Layer: 0
   m_Name: Radiator01_Mesh
   m_TagString: Untagged
@@ -112,17 +111,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _obstacleValue: 0
---- !u!114 &5093640957803266513
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9041654360485420314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db3f172729ac9c647ba3df4cd815d396, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  partsManager_SC: {fileID: 0}
-  partType: 5
