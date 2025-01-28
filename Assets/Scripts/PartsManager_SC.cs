@@ -3,9 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
 public class PartsManager_SC : MonoBehaviour
 {
     private TankStats_SC tankStats_SC;
+
+    
 
     [Header("Tank Parts Scriptable Objects")]
     public TankPart_Barrel_SO barrelPart;
@@ -41,11 +44,13 @@ public class PartsManager_SC : MonoBehaviour
                 return;
         }
     }
-
+    
     //Lance la récupération de parties par le script TankStats
     private void LaunchPartsSearch()
     {
         GetComponentInParent<TankStats_SC>().SearchForParts();
+        GetComponentInParent<TankStats_SC>().GetPartObject();
+        
     }
 
     //Envoi les stats de parties au script de référence TankStats, toujours formés de cette façon : stat = (bonus) + (malus)
@@ -83,3 +88,4 @@ public class PartsManager_SC : MonoBehaviour
         tankStats_SC.tank.plateTurretIntegrity = (turretPart.armorValue);
     }
 }
+*/

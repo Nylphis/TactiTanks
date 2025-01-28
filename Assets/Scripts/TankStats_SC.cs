@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -70,9 +71,19 @@ public class Armor
 }
 public class TankStats_SC : MonoBehaviour
 {
-    
     public Tank tank;
 
+    [Header("Parts")]
+    [SerializeField] private TankParts_SC barrelPart;
+    [SerializeField] private TankParts_SC batteriesPart;
+    [SerializeField] private TankParts_SC breechPart;
+    [SerializeField] private TankParts_SC framePart;
+    [SerializeField] private TankParts_SC radarPart;
+    [SerializeField] private TankParts_SC radiatorPart;
+    [SerializeField] private TankParts_SC rotativeStructurePart;
+    [SerializeField] private TankParts_SC trackLPart;
+    [SerializeField] private TankParts_SC trackRPart;
+    [SerializeField] private TankParts_SC turretPart;
     private void Awake()
     {
         if(gameObject.CompareTag("BlueTeam"))
@@ -90,7 +101,14 @@ public class TankStats_SC : MonoBehaviour
         DefineEnemy();
         RefillEnergy();
     }
-    
+
+    private void Start()
+    {
+        SearchForParts();
+        GetPartObject();
+        SendStats();
+    }
+
     private void DefineAlly()
     {
         GameObject[] ally = GameObject.FindGameObjectsWithTag(tank.alliedTag);
@@ -112,7 +130,7 @@ public class TankStats_SC : MonoBehaviour
     }
 
     //récupère les gameObjects en enfant des objets nommés "TankParts" et "ArmorParts" et les stock dans les list "Parts" et "Plate" de la class "Tank"
-    public void SearchForParts()
+    private void SearchForParts()
     {
         Transform tankParts = gameObject.transform.Find("TankParts");
         Transform armorParts = gameObject.transform.Find("ArmorParts");
@@ -133,9 +151,109 @@ public class TankStats_SC : MonoBehaviour
             tank.Plate.Add(child.gameObject);
         }
     }
+
+    // parcours la liste des parties du tank dans la classe "Tank", récupère chaque partie et lui assigne un GameObject (de cette façon on peut de façon plus rapide acdèder à une partie spécifique)
+    private void GetPartObject()
+    {
+        foreach (var tankParts in tank.Parts)
+        {
+            TankParts_SC tankParts_SC = tankParts.GetComponent<TankParts_SC>();
+            switch (tankParts_SC.partType)
+            {
+                case(TankParts_SC.PartType.Barrel):
+                {
+                    barrelPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Batteries):
+                {
+                    batteriesPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Breech):
+                {
+                    breechPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Frame):
+                {
+                    framePart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Radar):
+                {
+                    radarPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Radiator):
+                {
+                    radiatorPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.RotativeStructure):
+                {
+                    rotativeStructurePart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.TrackL):
+                {
+                    trackLPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.TrackR):
+                {
+                    trackRPart = tankParts_SC;
+                    break;
+                }
+                case(TankParts_SC.PartType.Turret):
+                {
+                    turretPart = tankParts_SC;
+                    break;
+                }
+                default:Debug.Log("Partie invalide");
+                    break;
+            }
+        }
+    }
+    
+    // récupére, combine et envoie les stats de chaques parties du tank dans la classe "Tank"
+    [Button]
+    private void SendStats()
+    {
+        //combine et envoie les stats des parties
+        tank.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
+        tank.maxIntegrity = (tank.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
+        tank.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
+        tank.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) + (barrelPart.downAccuracy + radarPart.downAccuracy);
+        tank.reloadTime = (barrelPart.upReloading + breechPart.upReloading) + (breechPart.downReloading);
+        tank.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) + (rotativeStructurePart.downTurretRotationSpeed);
+        tank.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) + (radiatorPart.downOffRoadSpeed);
+        tank.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) + (trackLPart.downSpeed + trackRPart.downSpeed + radiatorPart.downSpeed);
+        tank.maxEnergy = (batteriesPart.maxEnergy);
+
+        //envoi l'intégrité des parties
+        tank.barrelIntegrity = (barrelPart.partIntegrity);
+        tank.batteriesIntegrity = (batteriesPart.partIntegrity);
+        tank.breechIntegrity = (breechPart.partIntegrity);
+        tank.radarIntegrity = (radarPart.partIntegrity);
+        tank.radiatorIntegrity = (radiatorPart.partIntegrity);
+        tank.rotativeStructureIntegrity = (rotativeStructurePart.partIntegrity);
+        tank.trackLIntegrity = (trackLPart.partIntegrity); 
+        tank.trackRIntegrity = (trackRPart.partIntegrity);
+
+        //envoi la valeur de blindage des parties et des plaques de blindage
+        tank.plateBarrelIntegrity = (barrelPart.armorValue);
+        tank.plateFrameFront = (framePart.armorValue);
+        tank.plateFrameBack = (framePart.armorValue);
+        tank.plateFrameLeft = (framePart.armorValue);
+        tank.plateFrameRight = (framePart.armorValue);
+        tank.plateTrackLIntegrity = (trackLPart.armorValue);
+        tank.plateTrackRIntegrity = (trackRPart.armorValue);
+        tank.plateTurretIntegrity = (turretPart.armorValue);
+    }
     
     [Button]
-    void RefillEnergy()
+    private void RefillEnergy()
     {
         tank.energyLeft = tank.maxEnergy;
     }

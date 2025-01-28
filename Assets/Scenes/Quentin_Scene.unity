@@ -639,7 +639,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 305467855}
-  - component: {fileID: 305467856}
   m_Layer: 0
   m_Name: TankParts
   m_TagString: Untagged
@@ -672,39 +671,6 @@ Transform:
   m_Father: {fileID: 7007685262842518646}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &305467856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305467854}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48167b6179993c64e8ff5e879281e6e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  barrelPart: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  batteriesPart: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  breechPart: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  framePart: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  radarPart: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  radiatorPart: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  rotativeStructurePart: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9,
-    type: 2}
-  trackLPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  trackRPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  turretPart: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  barrelPosition: {fileID: 1817730089}
-  batteriesPosition: {fileID: 1327352058}
-  breechPosition: {fileID: 1153911439}
-  framePosition: {fileID: 260973503}
-  radarPosition: {fileID: 1190962010}
-  radiatorPosition: {fileID: 1216903989}
-  rotativeStructurePosition: {fileID: 1385374268}
-  trackLPosition: {fileID: 1390635788}
-  trackRPosition: {fileID: 249561928}
-  turretPosition: {fileID: 936749712}
 --- !u!1 &378381566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1697,7 +1663,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1361561985}
-  - component: {fileID: 1361561986}
   m_Layer: 0
   m_Name: TankParts
   m_TagString: Untagged
@@ -1730,39 +1695,6 @@ Transform:
   m_Father: {fileID: 5618308218518989568}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1361561986
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1361561984}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48167b6179993c64e8ff5e879281e6e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  barrelPart: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  batteriesPart: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  breechPart: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  framePart: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  radarPart: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  radiatorPart: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  rotativeStructurePart: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9,
-    type: 2}
-  trackLPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  trackRPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  turretPart: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  barrelPosition: {fileID: 440935612}
-  batteriesPosition: {fileID: 1287171728}
-  breechPosition: {fileID: 378381567}
-  framePosition: {fileID: 1668618793}
-  radarPosition: {fileID: 579769607}
-  radiatorPosition: {fileID: 1888833368}
-  rotativeStructurePosition: {fileID: 1496680200}
-  trackLPosition: {fileID: 1672761823}
-  trackRPosition: {fileID: 1302588767}
-  turretPosition: {fileID: 1826138685}
 --- !u!1 &1381561927
 GameObject:
   m_ObjectHideFlags: 0
@@ -2938,7 +2870,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7007685262842518646}
-  m_RootOrder: 3
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3356446631064334406
 GameObject:
@@ -3695,7 +3627,7 @@ Transform:
   - {fileID: 4831878236442179431}
   - {fileID: 4831878234963760650}
   m_Father: {fileID: 7007685262842518646}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4831878236207188357
 GameObject:
@@ -4054,6 +3986,16 @@ MonoBehaviour:
     plateFrameBack: 0
     plateFrameLeft: 0
     plateFrameRight: 0
+  barrelPart: {fileID: 0}
+  batteriesPart: {fileID: 0}
+  breechPart: {fileID: 0}
+  framePart: {fileID: 0}
+  radarPart: {fileID: 0}
+  radiatorPart: {fileID: 0}
+  rotativeStructurePart: {fileID: 0}
+  trackLPart: {fileID: 0}
+  trackRPart: {fileID: 0}
+  turretPart: {fileID: 0}
 --- !u!114 &5618308218518989596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4541,6 +4483,16 @@ MonoBehaviour:
     plateFrameBack: 0
     plateFrameLeft: 0
     plateFrameRight: 0
+  barrelPart: {fileID: 0}
+  batteriesPart: {fileID: 0}
+  breechPart: {fileID: 0}
+  framePart: {fileID: 0}
+  radarPart: {fileID: 0}
+  radiatorPart: {fileID: 0}
+  rotativeStructurePart: {fileID: 0}
+  trackLPart: {fileID: 0}
+  trackRPart: {fileID: 0}
+  turretPart: {fileID: 0}
 --- !u!114 &5618308219330967295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4908,7 +4860,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6881147999853735032}
-  - component: {fileID: 6881147999853735038}
   m_Layer: 0
   m_Name: TankParts
   m_TagString: Untagged
@@ -4916,39 +4867,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &6881147999853735038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6881147999853735033}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48167b6179993c64e8ff5e879281e6e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  barrelPart: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  batteriesPart: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  breechPart: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  framePart: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  radarPart: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  radiatorPart: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  rotativeStructurePart: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9,
-    type: 2}
-  trackLPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  trackRPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  turretPart: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  barrelPosition: {fileID: 6881147999417852832}
-  batteriesPosition: {fileID: 3356446632994375556}
-  breechPosition: {fileID: 3356446632187849676}
-  framePosition: {fileID: 3356446632895153864}
-  radarPosition: {fileID: 3356446632995941940}
-  radiatorPosition: {fileID: 3356446631331095691}
-  rotativeStructurePosition: {fileID: 3356446631087532851}
-  trackLPosition: {fileID: 6881147999213892078}
-  trackRPosition: {fileID: 3356446632059180612}
-  turretPosition: {fileID: 6881147998592288372}
 --- !u!114 &7007685262842518634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4998,9 +4916,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 305467855}
-  - {fileID: 8342582637956499196}
-  - {fileID: 8342582637218636343}
   - {fileID: 156517116699854641}
+  - {fileID: 8342582637218636343}
   - {fileID: 7007685263635438135}
   - {fileID: 7007685263668293782}
   - {fileID: 4831878235838859937}
@@ -5079,6 +4996,16 @@ MonoBehaviour:
     plateFrameBack: 0
     plateFrameLeft: 0
     plateFrameRight: 0
+  barrelPart: {fileID: 0}
+  batteriesPart: {fileID: 0}
+  breechPart: {fileID: 0}
+  framePart: {fileID: 0}
+  radarPart: {fileID: 0}
+  radiatorPart: {fileID: 0}
+  rotativeStructurePart: {fileID: 0}
+  trackLPart: {fileID: 0}
+  trackRPart: {fileID: 0}
+  turretPart: {fileID: 0}
 --- !u!114 &7007685262842518651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5256,7 +5183,7 @@ Transform:
   m_Children:
   - {fileID: 7007685263096987418}
   m_Father: {fileID: 7007685262842518646}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7007685263657500096
 MeshFilter:
@@ -5355,7 +5282,7 @@ Transform:
   m_Children:
   - {fileID: 7007685263657500127}
   m_Father: {fileID: 7007685262842518646}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7007685263668293783
 GameObject:
@@ -5722,68 +5649,3 @@ Transform:
   m_Father: {fileID: 7007685262842518646}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8342582637956499194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8342582637956499197}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48167b6179993c64e8ff5e879281e6e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  barrelPart: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  batteriesPart: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  breechPart: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  framePart: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  radarPart: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  radiatorPart: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  rotativeStructurePart: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9,
-    type: 2}
-  trackLPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  trackRPart: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  turretPart: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  barrelPosition: {fileID: 0}
-  batteriesPosition: {fileID: 0}
-  breechPosition: {fileID: 0}
-  framePosition: {fileID: 0}
-  radarPosition: {fileID: 0}
-  radiatorPosition: {fileID: 0}
-  rotativeStructurePosition: {fileID: 0}
-  trackLPosition: {fileID: 0}
-  trackRPosition: {fileID: 0}
-  turretPosition: {fileID: 0}
---- !u!4 &8342582637956499196
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8342582637956499197}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 7007685262842518646}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &8342582637956499197
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8342582637956499196}
-  - component: {fileID: 8342582637956499194}
-  m_Layer: 0
-  m_Name: TankParts
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
