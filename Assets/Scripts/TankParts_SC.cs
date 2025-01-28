@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem.UI;
 
 public class TankParts_SC : MonoBehaviour
 {
     public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
     [SerializeField] private ScriptableObject partSO;
+    [SerializeField] private TankStats_SC tankStats_SC;
     
     [Header("Part Type")]
     public PartType partType;
@@ -34,12 +34,12 @@ public class TankParts_SC : MonoBehaviour
     public float upGlobalIntegrity;
     public float upSpeed;
     public float upOffRoadSpeed;
+    public float upTurretRotationSpeed;
 
     [Header("Destruction malus")]
     public float downDamage;
     public float downAccuracy;
     public float downRange;
-    public float upTurretRotationSpeed;
     public float downReloading;
     public float downSpeed; // uniquement sur le déplacement, pas sur la vitesse de rotation de tourelle
     public float downOffRoadSpeed;
@@ -52,6 +52,7 @@ public class TankParts_SC : MonoBehaviour
     {
         Setup();
         InstantiatePart();
+        tankStats_SC = GetComponentInParent<TankStats_SC>();
     }
 
     private void Setup()
@@ -71,12 +72,15 @@ public class TankParts_SC : MonoBehaviour
         Instantiate(partMesh, gameObject.transform.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
     }
 
-    public void ReceiveDamage(float damage)
+    public void ReceiveDamage(float damageReceived)
     {
-        float damageDealed;
-        damageDealed = (1 - (partActualIntegrity / partMaxIntegrity)) * damage;
-        partActualIntegrity += damageDealed;
-        Debug.Log("Dégats subit : " + damageDealed + "Intégrité restante : " + partActualIntegrity);
+        float damageToTank;
+        damageToTank = (1 - (partActualIntegrity / partMaxIntegrity)) * damageReceived; // retourne toujours 0 si la partie a 100% d'intégrité, ce qui fait que l'intégrité du tank ne baisse pas tant que la partie n'a pas pris de dégâts
+        tankStats_SC.ReceiveDamage(damageToTank);
+        partActualIntegrity -= damageReceived;
+        Debug.Log("Dégats subit : " + damageReceived);
+        Debug.Log("Dégats au tank : " + damageToTank);
+        Debug.Log("Intégrité de la partie restante : " + partActualIntegrity);
         IsPartDestroyed();
     }
 
@@ -84,11 +88,49 @@ public class TankParts_SC : MonoBehaviour
     {
         if (partActualIntegrity <= 0f)
         {
+            Debug.Log("La partie " + partSO.name + " est détruite.");
             isDestroyed = true;
-        }
-        else
-        {
-            return;
+            isTargetable = false;
         }
     }
+
+    //Les variables de la région si dessous sont à appeler au lieu des variables de la partie "Destruction malus" au dessus car elles s'adaptent en foncion du booléen "isDestroyed"
+    #region Modification après destruction
+    public float DownDamage 
+    { 
+        get { return isDestroyed ? downDamage : 0f; } //si isDestroyed est faux, downDamage prend la valeur de 0
+        set { downDamage = value; } // sinon downDamage reprend sa valeur réelle
+    }
+    public float DownAccuracy 
+    { 
+        get { return isDestroyed ? downAccuracy : 0f; }
+        set { downAccuracy = value; }
+    }
+    public float DownRange 
+    { 
+        get { return isDestroyed ? downRange : 0f; }
+        set { downRange = value; }
+    }
+    public float DownReloading 
+    { 
+        get { return isDestroyed ? downReloading : 0f; }
+        set { downReloading = value; }
+    }
+    public float DownSpeed 
+    { 
+        get { return isDestroyed ? downSpeed : 0f; }
+        set { downSpeed = value; }
+    }
+    public float DownOffRoadSpeed 
+    { 
+        get { return isDestroyed ? downOffRoadSpeed : 0f; }
+        set { downOffRoadSpeed = value; }
+    }
+    public float DownTurretRotationSpeed 
+    { 
+        get { return isDestroyed ? downTurretRotationSpeed : 0f; }
+        set { downTurretRotationSpeed = value; }
+    }
+    
+    #endregion
 }

@@ -36,13 +36,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
     public float globalMiss = 0f;
     public float localMiss = 0f;
     public float scratchChance = 0f;
-    
-
-    [Header("Application des dégâts")]
-    public float targetedPartMaxIntegrity;
-    public float targetedPartActualIntegrity;
-    public float tankRawDamage;
-    public float damageDealed;
 
     private int targetIndex = 0;
     private int partIndex = 0;
@@ -125,7 +118,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
     {
         float _distanceToPart = Vector3.Distance(targetedPart.transform.position, shootingPoint.position);
         distanceToPart = _distanceToPart;
-        
 
         IsThereObstacles();
         FDP();
@@ -279,11 +271,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
         generalAccuracy = 0f;
         missChance = 0f;
         scratchChance = 0f;
-
-        targetedPartMaxIntegrity = 0f;
-        targetedPartActualIntegrity = 0f;
-        tankRawDamage = 0f;
-        damageDealed = 0f;
 }
 
     //montre quel tank est actuellement sélectionné par le joueur

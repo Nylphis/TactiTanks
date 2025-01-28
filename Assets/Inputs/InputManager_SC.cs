@@ -28,6 +28,7 @@ public class InputManager_SC : MonoBehaviour
         tankMovement.MoveCursor.performed += context => cursorValue = context.ReadValue<float>();
         tankMovement.RotationCursor.performed += context => rotationCursorValue = context.ReadValue<float>();
 
+        //movementPhase_SC = gameObject.GetComponent<MovementPhase_SC>();
         controlsMouvements_SC = movementPhase_SC.controlsMouvements_SC;
     }
 

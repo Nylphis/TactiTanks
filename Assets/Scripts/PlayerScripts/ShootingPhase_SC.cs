@@ -1,5 +1,4 @@
 using Sirenix.OdinInspector;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,19 +6,23 @@ public class ShootingPhase_SC : MonoBehaviour
 {
     [Header("Script références")]
     public ScopeAndShoot_SC scopeAndShoot_SC;
+    public TankStats_SC tankStats_SC;
 
     [Header("Information sur la cible")]
-    public List<GameObject> _validTarget;
-    public GameObject _targetedTank;
-    public GameObject _targetedPart;
-    public float _distanceToPart;
-    public float _obstacleValue;
-    public float _accuracyFalloff;
-    public float _generalAccuracy;
-    public float _missChance;
-    public float _globalMiss;
-    public float _localMiss;
-    public float _scratchChance;
+    [SerializeField] private List<GameObject> _validTarget;
+    [SerializeField] private GameObject _targetedTank;
+    [SerializeField] private GameObject _targetedPart;
+    [SerializeField] private float _distanceToPart;
+    [SerializeField] private float _obstacleValue;
+    [SerializeField] private float _accuracyFalloff;
+    [SerializeField] private float _generalAccuracy;
+    [SerializeField] private float _missChance;
+    [SerializeField] private float _globalMiss;
+    [SerializeField] private float _localMiss;
+    [SerializeField] private float _scratchChance;
+    [SerializeField] private float _rawDamage;
+    [SerializeField] private float _enemyTankIntegrity;
+    [SerializeField] private float _enemyPartsIntegrity;
 
     [Button(ButtonSizes.Large)]
     public void TrouverLesEnnemisVisibles()
@@ -76,5 +79,8 @@ public class ShootingPhase_SC : MonoBehaviour
         _globalMiss = scopeAndShoot_SC.globalMiss;
         _localMiss = scopeAndShoot_SC.localMiss;
         _scratchChance = scopeAndShoot_SC.scratchChance;
+        _rawDamage = tankStats_SC.tank.rawDamage;
+        _enemyTankIntegrity = scopeAndShoot_SC.targetedTank?.GetComponent<TankStats_SC>()?.tank.maxIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
+        _enemyPartsIntegrity = scopeAndShoot_SC.targetedPart?.GetComponent<TankParts_SC>()?.partActualIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
     }
 }

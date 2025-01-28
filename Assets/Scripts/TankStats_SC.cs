@@ -100,6 +100,8 @@ public class TankStats_SC : MonoBehaviour
         DefineAlly();
         DefineEnemy();
         RefillEnergy();
+
+        tank.tankName = gameObject.name; // définie le nom du tank comme étant le nom du gameObject
     }
 
     private void Start()
@@ -221,14 +223,14 @@ public class TankStats_SC : MonoBehaviour
     private void SendStats()
     {
         //combine et envoie les stats des parties
-        tank.rawDamage = (barrelPart.upDamage) + (barrelPart.downDamage);
+        tank.rawDamage = (barrelPart.upDamage) - (barrelPart.DownDamage);
         tank.maxIntegrity = (tank.baseIntegrity + framePart.upGlobalIntegrity + trackLPart.upGlobalIntegrity + trackRPart.upGlobalIntegrity + turretPart.upGlobalIntegrity);
-        tank.maxRange = (barrelPart.upRange + radarPart.upRange) + (radarPart.downRange);
-        tank.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) + (barrelPart.downAccuracy + radarPart.downAccuracy);
-        tank.reloadTime = (barrelPart.upReloading + breechPart.upReloading) + (breechPart.downReloading);
-        tank.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) + (rotativeStructurePart.downTurretRotationSpeed);
-        tank.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) + (radiatorPart.downOffRoadSpeed);
-        tank.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) + (trackLPart.downSpeed + trackRPart.downSpeed + radiatorPart.downSpeed);
+        tank.maxRange = (barrelPart.upRange + radarPart.upRange) - (radarPart.DownRange);
+        tank.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) - (barrelPart.DownAccuracy + radarPart.DownAccuracy);
+        tank.reloadTime = (barrelPart.upReloading + breechPart.upReloading) - (breechPart.DownReloading);
+        tank.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) - (rotativeStructurePart.DownTurretRotationSpeed);
+        tank.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) - (radiatorPart.DownOffRoadSpeed);
+        tank.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) - (trackLPart.DownSpeed + trackRPart.DownSpeed + radiatorPart.DownSpeed);
         tank.maxEnergy = (batteriesPart.maxEnergy);
 
         //envoi l'intégrité des parties
@@ -250,6 +252,16 @@ public class TankStats_SC : MonoBehaviour
         tank.plateTrackLIntegrity = (trackLPart.armorValue);
         tank.plateTrackRIntegrity = (trackRPart.armorValue);
         tank.plateTurretIntegrity = (turretPart.armorValue);
+    }
+
+    public void ReceiveDamage(float damageReceived)
+    {
+        tank.maxIntegrity -= damageReceived;
+        Debug.Log("Intégrité du tank restante : " + tank.maxIntegrity);
+        if (tank.maxIntegrity <= 0)
+        {
+            Debug.Log(tank.tankName + " est détruit !");
+        }
     }
     
     [Button]
