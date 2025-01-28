@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Turret_SO")]
@@ -25,12 +23,12 @@ public class TankPart_Turret_SO : ScriptableObject, ITankPart
     public float upAccuracy;
     public float upTurretRotationSpeed;
     
-    public void ApplyTo(TankParts_SC target)
+    public void ApplyStatsTo(TankParts_SC target)
     {
         target.partMesh = partMesh;
         target.isAChoosablePart = isAChoosablePart;
         target.isTargetable = isTargetable;
-        target.partIntegrity = partIntegrity;
+        target.partActualIntegrity = partIntegrity;
         target.armorValue = armorValue;
         target.upGlobalIntegrity = upGlobalIntegrity;
         target.upAccuracy = upAccuracy;

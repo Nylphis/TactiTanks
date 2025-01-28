@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,12 +27,13 @@ public class TankPart_Frame_SO : ScriptableObject, ITankPart
 
     public List<GameObject> armorParts;
     
-    public void ApplyTo(TankParts_SC target)
+    public void ApplyStatsTo(TankParts_SC target)
     {
         target.partMesh = partMesh;
         target.isAChoosablePart = isAChoosablePart;
         target.isTargetable = isTargetable;
-        target.partIntegrity = partIntegrity;
+        target.partActualIntegrity = partIntegrity;
+        target.partMaxIntegrity = partIntegrity;
         target.armorValue = armorValue;
         target.upGlobalIntegrity = upGlobalIntegrity;
         target.upSpeed = upSpeed;

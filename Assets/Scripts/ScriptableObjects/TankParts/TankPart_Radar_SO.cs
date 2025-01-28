@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Scriptable Objects/TankPart_Radar_SO")]
@@ -29,12 +27,13 @@ public class TankPart_Radar_SO : ScriptableObject, ITankPart
     public float downAccuracy;
     public float downRange;
     
-    public void ApplyTo(TankParts_SC target)
+    public void ApplyStatsTo(TankParts_SC target)
     {
         target.partMesh = partMesh;
         target.isAChoosablePart = isAChoosablePart;
         target.isTargetable = isTargetable;
-        target.partIntegrity = partIntegrity;
+        target.partActualIntegrity = partIntegrity;
+        target.partMaxIntegrity = partIntegrity;
         target.armorValue = armorValue;
         target.upAccuracy = upAccuracy;
         target.upRange = upRange;

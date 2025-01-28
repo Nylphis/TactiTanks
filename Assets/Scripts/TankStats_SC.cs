@@ -232,14 +232,14 @@ public class TankStats_SC : MonoBehaviour
         tank.maxEnergy = (batteriesPart.maxEnergy);
 
         //envoi l'intégrité des parties
-        tank.barrelIntegrity = (barrelPart.partIntegrity);
-        tank.batteriesIntegrity = (batteriesPart.partIntegrity);
-        tank.breechIntegrity = (breechPart.partIntegrity);
-        tank.radarIntegrity = (radarPart.partIntegrity);
-        tank.radiatorIntegrity = (radiatorPart.partIntegrity);
-        tank.rotativeStructureIntegrity = (rotativeStructurePart.partIntegrity);
-        tank.trackLIntegrity = (trackLPart.partIntegrity); 
-        tank.trackRIntegrity = (trackRPart.partIntegrity);
+        tank.barrelIntegrity = (barrelPart.partActualIntegrity);
+        tank.batteriesIntegrity = (batteriesPart.partActualIntegrity);
+        tank.breechIntegrity = (breechPart.partActualIntegrity);
+        tank.radarIntegrity = (radarPart.partActualIntegrity);
+        tank.radiatorIntegrity = (radiatorPart.partActualIntegrity);
+        tank.rotativeStructureIntegrity = (rotativeStructurePart.partActualIntegrity);
+        tank.trackLIntegrity = (trackLPart.partActualIntegrity); 
+        tank.trackRIntegrity = (trackRPart.partActualIntegrity);
 
         //envoi la valeur de blindage des parties et des plaques de blindage
         tank.plateBarrelIntegrity = (barrelPart.armorValue);

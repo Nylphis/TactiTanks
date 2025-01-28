@@ -1,9 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem.UI;
 
 public class TankParts_SC : MonoBehaviour
 {
@@ -15,23 +12,21 @@ public class TankParts_SC : MonoBehaviour
     public PartType partType;
     
     [Header("Mesh construction")]
-
-    public GameObject partMesh = null;
+    public GameObject partMesh;
 
     [Header("Off game")]
-
     public bool isAChoosablePart; //est-ce que cette partie peut-être choisie dans le garage
 
     [Header("In game stats")]
-
     public bool isTargetable;
-    public float partIntegrity;
+    public bool isDestroyed;
+    public float partActualIntegrity;
+    public float partMaxIntegrity;
     public float armorValue;
     public float accuracyMalus;
     public float maxEnergy;
 
     [Header("Garage bonus")]
-
     public float upDamage;
     public float upRange;
     public float upAccuracy;
@@ -41,7 +36,6 @@ public class TankParts_SC : MonoBehaviour
     public float upOffRoadSpeed;
 
     [Header("Destruction malus")]
-
     public float downDamage;
     public float downAccuracy;
     public float downRange;
@@ -52,7 +46,6 @@ public class TankParts_SC : MonoBehaviour
     public float downTurretRotationSpeed;
 
     [Header("Armor part")]
-
     public List<GameObject> armorParts;
 
     private void Awake()
@@ -65,8 +58,7 @@ public class TankParts_SC : MonoBehaviour
     {
         if (partSO is ITankPart tankPart)
         {
-            tankPart.ApplyTo(this);
-            //Debug.Log("Setup de la part " + partSO.name + "terminé.");
+            tankPart.ApplyStatsTo(this);
         }
         else
         {
@@ -79,78 +71,24 @@ public class TankParts_SC : MonoBehaviour
         Instantiate(partMesh, gameObject.transform.position, Quaternion.LookRotation(gameObject.transform.forward), gameObject.transform);
     }
 
-    /*
-    #region MéthodeDictionnaire
-    
-    //DISCLAIMER : Cette méthode de fonctionnement est une alternative possible à la méthode actuelle où chaque scriptobject envoi ses propres informations.
-
-    private Dictionary<System.Type, System.Action<ScriptableObject>> partHandlers;
-    private void Awake()
+    public void ReceiveDamage(float damage)
     {
-        partHandlers = new Dictionary<System.Type, System.Action<ScriptableObject>>
-        {
-            { typeof(TankPart_Barrel_SO), so => HandleBarrelSO((TankPart_Barrel_SO)so) },
-            { typeof(TankPart_Batteries_SO), so => HandleBatteriesSO((TankPart_Batteries_SO)so) },
-            { typeof(TankPart_Breech_SO), so => HandleBreechSO((TankPart_Breech_SO)so) },
-            { typeof(TankPart_Frame_SO), so => HandleFrameSO((TankPart_Frame_SO)so) },
-            { typeof(TankPart_Radar_SO), so => HandleRadarSO((TankPart_Radar_SO)so) },
-            { typeof(TankPart_Radiator_SO), so => HandleRadiatorSO((TankPart_Radiator_SO)so) },
-            { typeof(TankPart_RotativeStructure_SO), so => HandleRotativeStructureSO((TankPart_RotativeStructure_SO)so) },
-            { typeof(TankPart_Track_SO), so => HandleTrackSO((TankPart_Track_SO)so) },
-            { typeof(TankPart_Turret_SO), so => HandleTurretSO((TankPart_Turret_SO)so) }
-        };
-        
-        Setup();
+        float damageDealed;
+        damageDealed = (1 - (partActualIntegrity / partMaxIntegrity)) * damage;
+        partActualIntegrity += damageDealed;
+        Debug.Log("Dégats subit : " + damageDealed + "Intégrité restante : " + partActualIntegrity);
+        IsPartDestroyed();
     }
-    private void Setup()
+
+    public void IsPartDestroyed()
     {
-        if (partHandlers.TryGetValue(partSO.GetType(), out var handler))
+        if (partActualIntegrity <= 0f)
         {
-            handler.Invoke(partSO);
+            isDestroyed = true;
         }
         else
         {
-            Debug.Log("Le type de ScriptableObject n'a pas de dictionnaire assigné.");
+            return;
         }
     }
-    private void HandleBarrelSO(TankPart_Barrel_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleBatteriesSO(TankPart_Batteries_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleBreechSO(TankPart_Breech_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleFrameSO(TankPart_Frame_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleRadarSO(TankPart_Radar_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleRadiatorSO(TankPart_Radiator_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleRotativeStructureSO(TankPart_RotativeStructure_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleTrackSO(TankPart_Track_SO so)
-    {
-        throw new NotImplementedException();
-    }
-    private void HandleTurretSO(TankPart_Turret_SO so)
-    {
-        throw new NotImplementedException();
-    }
-
-    #endregion
-    */
-
 }

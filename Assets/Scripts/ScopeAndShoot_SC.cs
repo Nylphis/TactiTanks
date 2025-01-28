@@ -228,75 +228,18 @@ public class ScopeAndShoot_SC : MonoBehaviour
                 print("Hit");
                 localMiss = 0f;
                 globalMiss = 0f;
-                //ApplyDamage();
+                SendDamage();
             }
             UpdateGlobalMiss();
         }
     }
     
-    /*
-    //va chercher de quel type de partie il s'agit pour ensuite calculer la quantité de dégâts subit
-    public void ApplyDamage()
+    //envoi les dégats de base à la partie ciblée (la partie fait elle même le calcul de dégâts et d'intégrité restante sur le script "TankParts_SC"
+    private void SendDamage()
     {
-        switch (targetedPart.GetComponent<ReferencePartsManager_SC>().partType)
-        {
-            case PartType.Barrel:
-                {
-                    targetedPartMaxIntegrity = tankStats_SC.tank.barrelIntegrity;
-                    targetedPartActualIntegrity = tankStats_SC.tank.barrelIntegrity;
-                    tankRawDamage = tankStats_SC.tank.rawDamage;
-                    DamageCalculation();
-                    break;
-                }
-            case PartType.Batteries:
-                {
-                    break;
-                }
-            case PartType.Breech:
-                {
-                    break;
-                }
-            case PartType.Frame:
-                {
-                    break;
-                }
-            case PartType.Radar:
-                {
-                    break;
-                }
-            case PartType.Radiator:
-                {
-                    break;
-                }
-            case PartType.RotativeStructure:
-                {
-                    break;
-                }
-            case PartType.TrackL:
-                {
-                    break;
-                }
-            case PartType.TrackR:
-                {
-                    break;
-                }
-            case PartType.Turret:
-                {
-                    break;
-                }
-        }
+        targetedPart.GetComponent<TankParts_SC>().ReceiveDamage(tankStats_SC.tank.rawDamage);
     }
     
-    */
-    
-    //calcul la quantité de dégâts qui doit être appliquée et envoi le résultat vers TankStat_SC
-    public void DamageCalculation()
-    {
-        damageDealed = (1 - (targetedPartActualIntegrity / targetedPartMaxIntegrity)) * tankRawDamage;
-    }
-
-    
-
     // transmet les informations de miss globale entre les tank alliés
     public void UpdateGlobalMiss()
     {
