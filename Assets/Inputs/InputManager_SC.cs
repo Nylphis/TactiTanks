@@ -16,6 +16,7 @@ public class InputManager_SC : MonoBehaviour
     public float cursorValue;
     public float rotationCursorValue;
 
+    /*
     private void Awake()
     {
         tankActionAsset = new TankActionAsset();
@@ -47,4 +48,5 @@ public class InputManager_SC : MonoBehaviour
         movementPhase_SC.controlsMouvements_SC.ModifyCursorRange(cursorValue);
         movementPhase_SC.controlsMouvements_SC.ModifyRotationCursor(rotationCursorValue);
     }
+    */
 }

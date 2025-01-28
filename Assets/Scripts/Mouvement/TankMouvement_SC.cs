@@ -16,11 +16,11 @@ public class TankMouvement_SC : MonoBehaviour
     [TitleGroup("Stats/Destination Transform")]
     public Transform startPoint;
     
-    private float tankSpeed;
+    [SerializeField] private float tankSpeed;
     private TankStats_SC tankStats;
     
     [TitleGroup("Stats/Values by units")]
-    [Range(0, 1)] public float timeByUnit = 5;
+    [Range(0, 1)] public float timeByUnit = 0.3f;
     
     [TitleGroup("Stats/Values by units")]
     [Range(0, 1)] public float timeByAngle = 0.05f;
@@ -60,12 +60,12 @@ public class TankMouvement_SC : MonoBehaviour
     
     private void Start()
     {
-        Setup();
+        Invoke("Setup", 0.5f);
     }
 
-    private void Setup()
+    private void Setup() // doit être lancer après le start de TankStats_SC
     {
-        tankStats = GetComponent<TankStats_SC>();
+        tankStats = gameObject.GetComponent<TankStats_SC>();
         tankSpeed = tankStats.tank.speed;
         timeByUnit = timeByUnit * (tankSpeed * 2 / 100);
     }

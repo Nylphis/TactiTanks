@@ -11,7 +11,7 @@ public class ControlsMouvements_SC : MonoBehaviour
     [OnValueChanged("Refresh")]
     [Range(-180f, 180f)] public float _cursorRotationValue;
     
-    [Range(0.1f, 5)] public float incrementValue;
+    [Range(0.1f, 5)] public float incrementValue = 1f;
    
     private Transform cursorForward;
     private Transform cursorRotation;

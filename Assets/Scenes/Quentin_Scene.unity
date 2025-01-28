@@ -123,6 +123,78 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &52212631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 52212632}
+  - component: {fileID: 52212633}
+  m_Layer: 0
+  m_Name: Frame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &52212632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52212631}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.010000229, y: 1.58, z: -0.3600006}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &52212633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52212631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 3
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
 --- !u!1 &105018495
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,6 +227,109 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &136781903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136781904}
+  m_Layer: 0
+  m_Name: ArmorParts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &136781904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136781903}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &171398287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 171398288}
+  - component: {fileID: 171398289}
+  m_Layer: 0
+  m_Name: TrackL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &171398288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171398287}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.71, y: 0.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &171398289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171398287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 7
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
 --- !u!1 &197885210
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,6 +445,78 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
+--- !u!1 &248281856
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 248281857}
+  - component: {fileID: 248281858}
+  m_Layer: 0
+  m_Name: Batteries
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &248281857
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248281856}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.13, z: -2.3500004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &248281858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248281856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 1
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
 --- !u!1 &249561927
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,6 +924,37 @@ Transform:
   m_Father: {fileID: 7007685262842518646}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &373373480
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 373373481}
+  m_Layer: 0
+  m_Name: FrontEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &373373481
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373373480}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1727352502}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &378381566
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,6 +1148,78 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &559619826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 559619827}
+  - component: {fileID: 559619828}
+  m_Layer: 0
+  m_Name: Breech
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &559619827
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559619826}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.030000687, y: 3.82, z: 1.0300007}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &559619828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559619826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 2
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
 --- !u!1 &579769606
 GameObject:
   m_ObjectHideFlags: 0
@@ -909,6 +1259,191 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579769606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 4
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &596383273
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 596383274}
+  m_Layer: 0
+  m_Name: TankParts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &596383274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596383273}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1164612889}
+  - {fileID: 248281857}
+  - {fileID: 559619827}
+  - {fileID: 52212632}
+  - {fileID: 859769428}
+  - {fileID: 770722065}
+  - {fileID: 992159967}
+  - {fileID: 171398288}
+  - {fileID: 1760483323}
+  - {fileID: 1561947018}
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &770722064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 770722065}
+  - component: {fileID: 770722066}
+  m_Layer: 0
+  m_Name: Radiator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &770722065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770722064}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.3599997, y: 2.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &770722066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770722064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 5
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &859769427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 859769428}
+  - component: {fileID: 859769429}
+  m_Layer: 0
+  m_Name: Radar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &859769428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859769427}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.460001, y: 2.33, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &859769429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859769427}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
@@ -1014,6 +1549,109 @@ MonoBehaviour:
   downOffRoadSpeed: 0
   downTurretRotationSpeed: 0
   armorParts: []
+--- !u!1 &992159966
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 992159967}
+  - component: {fileID: 992159968}
+  m_Layer: 0
+  m_Name: RotativeStructure
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &992159967
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992159966}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.7, z: -1.4899998}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &992159968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992159966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 6
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &1001280298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001280299}
+  m_Layer: 0
+  m_Name: LeftEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1001280299
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001280298}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.8, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1727352502}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1035044873
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,6 +1715,89 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1142948570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1142948571}
+  - component: {fileID: 1142948573}
+  - component: {fileID: 1142948572}
+  m_Layer: 0
+  m_Name: Cylinder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1142948571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142948570}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 3}
+  m_LocalScale: {x: 0.2, y: 3, z: 0.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1956919780}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!23 &1142948572
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142948570}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 617480b7fd419b141969870811ba5c1e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1142948573
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142948570}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1153911438
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1845,78 @@ MonoBehaviour:
   partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
   tankStats_SC: {fileID: 0}
   partType: 2
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &1164612888
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1164612889}
+  - component: {fileID: 1164612890}
+  m_Layer: 0
+  m_Name: Barrel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1164612889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164612888}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.32, z: 3.369999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1164612890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164612888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 0
   partMesh: {fileID: 0}
   isAChoosablePart: 0
   isTargetable: 0
@@ -1435,6 +2228,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1280691661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1280691662}
+  m_Layer: 0
+  m_Name: ShootingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1280691662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280691661}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.3, z: 7.93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1285105356
 GameObject:
@@ -2169,6 +2993,141 @@ MonoBehaviour:
   downOffRoadSpeed: 0
   downTurretRotationSpeed: 0
   armorParts: []
+--- !u!1 &1510823738
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510823739}
+  m_Layer: 0
+  m_Name: RightEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1510823739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510823738}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.8000002, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1727352502}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1561947017
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561947018}
+  - component: {fileID: 1561947019}
+  m_Layer: 0
+  m_Name: Turret
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1561947018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561947017}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.52, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 9
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1561947019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561947017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 9
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &1606360265
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1606360266}
+  m_Layer: 0
+  m_Name: Start point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1606360266
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606360265}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 4.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1806425382}
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1610280466
 GameObject:
   m_ObjectHideFlags: 0
@@ -2280,6 +3239,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1610280466}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1649359221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1649359222}
+  m_Layer: 0
+  m_Name: BackEmitter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1649359222
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649359221}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -5.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1727352502}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1668618792
 GameObject:
   m_ObjectHideFlags: 0
@@ -2424,6 +3414,41 @@ MonoBehaviour:
   downOffRoadSpeed: 0
   downTurretRotationSpeed: 0
   armorParts: []
+--- !u!1 &1727352501
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1727352502}
+  m_Layer: 0
+  m_Name: Proximity Sensors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1727352502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727352501}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 373373481}
+  - {fileID: 1510823739}
+  - {fileID: 1649359222}
+  - {fileID: 1001280299}
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1757789441
 GameObject:
   m_ObjectHideFlags: 0
@@ -2535,6 +3560,161 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757789441}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1760483322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1760483323}
+  - component: {fileID: 1760483324}
+  m_Layer: 0
+  m_Name: TrackR
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1760483323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760483322}
+  m_LocalRotation: {x: 0.000000007564735, y: 1, z: -0.000000006049917, w: 0.0000029280768}
+  m_LocalPosition: {x: 2.710001, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596383274}
+  m_RootOrder: 8
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &1760483324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760483322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ab31def738ba5479bf683fffc16bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
+  tankStats_SC: {fileID: 0}
+  partType: 8
+  partMesh: {fileID: 0}
+  isAChoosablePart: 0
+  isTargetable: 0
+  isDestroyed: 0
+  partActualIntegrity: 0
+  partMaxIntegrity: 0
+  armorValue: 0
+  accuracyMalus: 0
+  maxEnergy: 0
+  upDamage: 0
+  upRange: 0
+  upAccuracy: 0
+  upReloading: 0
+  upGlobalIntegrity: 0
+  upSpeed: 0
+  upOffRoadSpeed: 0
+  upTurretRotationSpeed: 0
+  downDamage: 0
+  downAccuracy: 0
+  downRange: 0
+  downReloading: 0
+  downSpeed: 0
+  downOffRoadSpeed: 0
+  downTurretRotationSpeed: 0
+  armorParts: []
+--- !u!1 &1806425381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1806425382}
+  - component: {fileID: 1806425384}
+  - component: {fileID: 1806425383}
+  m_Layer: 0
+  m_Name: Moving Counter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1806425382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806425381}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.2, y: 3.5, z: 0.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1606360266}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!23 &1806425383
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806425381}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 617480b7fd419b141969870811ba5c1e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1806425384
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806425381}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1817730088
 GameObject:
   m_ObjectHideFlags: 0
@@ -2679,6 +3859,206 @@ MonoBehaviour:
   downOffRoadSpeed: 0
   downTurretRotationSpeed: 0
   armorParts: []
+--- !u!1 &1866131486
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1866131492}
+  - component: {fileID: 1866131491}
+  - component: {fileID: 1866131490}
+  - component: {fileID: 1866131489}
+  - component: {fileID: 1866131488}
+  - component: {fileID: 1866131487}
+  m_Layer: 0
+  m_Name: _TestTank2
+  m_TagString: RedTeam
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1866131487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  validTarget: []
+  touchedObstacles: []
+  poolOfTargetedTanks: []
+  poolOfTargetedParts: []
+  targetedTank: {fileID: 0}
+  targetedPart: {fileID: 0}
+  distanceToPart: 0
+  obstacleValue: 0
+  accuracyFalloff: 0
+  generalAccuracy: 0
+  missChance: 0
+  globalMiss: 0
+  localMiss: 0
+  scratchChance: 0
+--- !u!114 &1866131488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cursorForwardValue: 0
+  _cursorRotationValue: 0
+  incrementValue: 1
+--- !u!114 &1866131489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea3c7e34afb63c49a476062f891c73f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cursorTransform: {fileID: 1806425382}
+  cursorRotation: {fileID: 1956919780}
+  startPoint: {fileID: 1606360266}
+  tankSpeed: 0
+  timeByUnit: 0.3
+  timeByAngle: 0.05
+  energyToMoveByUnit: 0.5
+  energyToRotateByUnit: 0.5
+  distanceToMove: 0
+  timeToMove: 0
+  energyToMove: 0
+  angleToRotate: 0
+  xDistance: 3.8
+  zDistance: 5.5
+  frontEmitter: {fileID: 373373481}
+  rightEmitter: {fileID: 1510823739}
+  backEmitter: {fileID: 1649359222}
+  leftEmitter: {fileID: 1001280299}
+  direction: 0
+  storedPosition: {x: 0, y: 0, z: 0}
+  storedRotation: {x: 0, y: 0, z: 0, w: 0}
+  canMove: 0
+  canRotate: 0
+--- !u!114 &1866131490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 327a54cae3fe12d4bb7350bf41f183ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tank:
+    tankName: 
+    type: 0
+    Parts: []
+    Plate: []
+    alliedTag: 
+    enemyTag: 
+    alliedTanks: []
+    enemyTanks: []
+    maxEnergy: 0
+    energyLeft: 0
+    baseIntegrity: 0
+    maxIntegrity: 0
+    speed: 0
+    offRoad: 0
+    maxRange: 20
+    tankAccuracy: 5
+    inaccuracy: 2
+    barrelAccuracy:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    turretSpeed: 0
+    reloadTime: 0
+    rawDamage: 0
+    defense: []
+    barrelIntegrity: 0
+    batteriesIntegrity: 0
+    breechIntegrity: 0
+    radarIntegrity: 0
+    radiatorIntegrity: 0
+    rotativeStructureIntegrity: 0
+    trackLIntegrity: 0
+    trackRIntegrity: 0
+    plateBarrelIntegrity: 0
+    plateTrackLIntegrity: 0
+    plateTrackRIntegrity: 0
+    plateTurretIntegrity: 0
+    plateFrameFront: 0
+    plateFrameBack: 0
+    plateFrameLeft: 0
+    plateFrameRight: 0
+  barrelPart: {fileID: 0}
+  batteriesPart: {fileID: 0}
+  breechPart: {fileID: 0}
+  framePart: {fileID: 0}
+  radarPart: {fileID: 0}
+  radiatorPart: {fileID: 0}
+  rotativeStructurePart: {fileID: 0}
+  trackLPart: {fileID: 0}
+  trackRPart: {fileID: 0}
+  turretPart: {fileID: 0}
+--- !u!54 &1866131491
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
+--- !u!4 &1866131492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 92.7, y: 0, z: -35.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 596383274}
+  - {fileID: 136781904}
+  - {fileID: 1280691662}
+  - {fileID: 1606360266}
+  - {fileID: 1956919780}
+  - {fileID: 1727352502}
+  m_Father: {fileID: 0}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1888833367
 GameObject:
   m_ObjectHideFlags: 0
@@ -2869,6 +4249,38 @@ MonoBehaviour:
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
   m_Version: 2
+--- !u!1 &1956919779
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1956919780}
+  m_Layer: 0
+  m_Name: RotateCursor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1956919780
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956919779}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 5.42, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1142948571}
+  m_Father: {fileID: 1866131492}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1957629322
 GameObject:
   m_ObjectHideFlags: 0
@@ -3980,6 +5392,7 @@ MonoBehaviour:
   cursorTransform: {fileID: 5618308218773964908}
   cursorRotation: {fileID: 5618308219278231520}
   startPoint: {fileID: 5618308219311385921}
+  tankSpeed: 0
   timeByUnit: 0.3
   timeByAngle: 0.03
   energyToMoveByUnit: 0.5
@@ -4038,7 +5451,7 @@ MonoBehaviour:
     enemyTanks: []
     maxEnergy: 0
     energyLeft: 0
-    baseIntegrity: 100
+    baseIntegrity: 0
     maxIntegrity: 0
     speed: 0
     offRoad: 0
@@ -4531,7 +5944,7 @@ MonoBehaviour:
     enemyTanks: []
     maxEnergy: 0
     energyLeft: 0
-    baseIntegrity: 100
+    baseIntegrity: 0
     maxIntegrity: 0
     speed: 0
     offRoad: 0
@@ -4589,6 +6002,7 @@ MonoBehaviour:
   cursorTransform: {fileID: 5618308219034424734}
   cursorRotation: {fileID: 5618308218463115794}
   startPoint: {fileID: 5618308218497020083}
+  tankSpeed: 0
   timeByUnit: 0.3
   timeByAngle: 0.03
   energyToMoveByUnit: 0.5
@@ -5049,7 +6463,7 @@ MonoBehaviour:
     enemyTanks: []
     maxEnergy: 0
     energyLeft: 0
-    baseIntegrity: 100
+    baseIntegrity: 0
     maxIntegrity: 0
     speed: 0
     offRoad: 0
@@ -5107,6 +6521,7 @@ MonoBehaviour:
   cursorTransform: {fileID: 7007685263096987418}
   cursorRotation: {fileID: 7007685263668293782}
   startPoint: {fileID: 7007685263635438135}
+  tankSpeed: 0
   timeByUnit: 0.3
   timeByAngle: 0.03
   energyToMoveByUnit: 0.5

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class ShootingPhase_SC : MonoBehaviour
 {
+    #region Variables
+    
     [Header("Script références")]
     public ScopeAndShoot_SC scopeAndShoot_SC;
     public TankStats_SC tankStats_SC;
@@ -23,6 +25,8 @@ public class ShootingPhase_SC : MonoBehaviour
     [SerializeField] private float _rawDamage;
     [SerializeField] private float _enemyTankIntegrity;
     [SerializeField] private float _enemyPartsIntegrity;
+    
+    #endregion
 
     [Button(ButtonSizes.Large)]
     public void TrouverLesEnnemisVisibles()

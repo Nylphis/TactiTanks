@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class Tank
 {
     public enum tankType { light, medium, heavy}
@@ -62,15 +62,26 @@ public class Tank
     public float plateFrameRight;
 }
 
-[System.Serializable]
+
+
+
+
+[Serializable]
 public class Armor
 {
     public float intergrity;
     public float damageReduction;
     public GameObject plating;
 }
+
+
+
+
+
 public class TankStats_SC : MonoBehaviour
 {
+    #region Variables
+
     public Tank tank;
 
     [Header("Parts")]
@@ -84,6 +95,9 @@ public class TankStats_SC : MonoBehaviour
     [SerializeField] private TankParts_SC trackLPart;
     [SerializeField] private TankParts_SC trackRPart;
     [SerializeField] private TankParts_SC turretPart;
+
+    #endregion
+    
     private void Awake()
     {
         if(gameObject.CompareTag("BlueTeam"))
@@ -104,7 +118,7 @@ public class TankStats_SC : MonoBehaviour
         tank.tankName = gameObject.name; // définie le nom du tank comme étant le nom du gameObject
     }
 
-    private void Start()
+    private void Start() // doit se lancer après l'awake des "TankParts_SC" mais avant le start de "TankMouvement_SC"
     {
         SearchForParts();
         GetPartObject();

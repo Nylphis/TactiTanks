@@ -1,10 +1,5 @@
 using Sirenix.OdinInspector;
-using System.Collections;
 using System.Collections.Generic;
-using Sirenix.OdinInspector.Editor.Drawers;
-using Unity.VisualScripting;
-using UnityEditor.Build.Content;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class ScopeAndShoot_SC : MonoBehaviour
@@ -33,12 +28,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
     public float accuracyFalloff;
     public float generalAccuracy;
     public float missChance;
-    public float globalMiss = 0f;
-    public float localMiss = 0f;
-    public float scratchChance = 0f;
+    public float globalMiss;
+    public float localMiss;
+    public float scratchChance;
 
-    private int targetIndex = 0;
-    private int partIndex = 0;
+    private int targetIndex;
+    private int partIndex;
 
     #endregion
 
@@ -177,10 +172,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //déduit l'accuracy finale à partir de la fonction FDP, des valeurs de miss et des obstacles sur le chemin du tir 
     public void FinalAccuracy()
     {
-        if (obstacleValue > 0f)
-        {
-            generalAccuracy = generalAccuracy - obstacleValue + localMiss + globalMiss;
-        }
+        generalAccuracy = generalAccuracy - obstacleValue + localMiss + globalMiss;
     }
 
     #endregion

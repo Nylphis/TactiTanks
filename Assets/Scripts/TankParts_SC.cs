@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class TankParts_SC : MonoBehaviour
 {
+    #region Variables
+    
     public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
     [SerializeField] private ScriptableObject partSO;
@@ -48,6 +50,7 @@ public class TankParts_SC : MonoBehaviour
     [Header("Armor part")]
     public List<GameObject> armorParts;
 
+    #endregion
     private void Awake()
     {
         Setup();
