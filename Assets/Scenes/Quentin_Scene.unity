@@ -5944,7 +5944,7 @@ MonoBehaviour:
     enemyTanks: []
     maxEnergy: 0
     energyLeft: 0
-    baseIntegrity: 0
+    baseIntegrity: 100
     maxIntegrity: 0
     speed: 0
     offRoad: 0

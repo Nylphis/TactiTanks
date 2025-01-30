@@ -2903,6 +2903,7 @@ GameObject:
   - component: {fileID: 8764484798456847877}
   - component: {fileID: 2664302633835936634}
   - component: {fileID: -136333802161047596}
+  - component: {fileID: 6390583248168031712}
   m_Layer: 0
   m_Name: Track01_Msh
   m_TagString: Untagged
@@ -2953,6 +2954,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _obstacleValue: 0
+--- !u!114 &6390583248168031712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280541711300854975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f686adc7a91b12148a4c3c380ba5b66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partsToChange:
+  - {fileID: 4504389482414774522}
+  - {fileID: 788742469577547160}
+  - {fileID: 8143580293369461289}
+  - {fileID: 3553255991797789426}
+  - {fileID: 9198657294131029117}
+  - {fileID: 8210683141685708707}
+  - {fileID: 2154235430928455988}
+  - {fileID: 8381427009561991866}
+  - {fileID: 811256450985851834}
+  - {fileID: 9159707399540684683}
+  - {fileID: 5585143538847866439}
+  - {fileID: 4361279688958723192}
+  - {fileID: 7337644303268806638}
+  - {fileID: 2059461914084661134}
+  - {fileID: 7991144236415862622}
+  - {fileID: 1813452049616366579}
+  - {fileID: 8830933139933589069}
+  - {fileID: 5268635262814414289}
+  - {fileID: 2955490623966110272}
+  - {fileID: 728655843181565603}
+  - {fileID: 5579281191386602692}
+  - {fileID: 90608623077947393}
+  - {fileID: 1591232054840827584}
+  - {fileID: 4002074116086263670}
+  - {fileID: 6151924786097445224}
+  - {fileID: 4294049765619823299}
+  - {fileID: 2568011703427080557}
+  - {fileID: 1324241644874689412}
+  - {fileID: 6357011696837730076}
+  - {fileID: 4147665946713493240}
+  - {fileID: 4242158037181916942}
+  - {fileID: 1354101543659027532}
+  - {fileID: 6877689464932288445}
+  - {fileID: 4446771838036356617}
+  - {fileID: 6754016523881589132}
+  - {fileID: 8693948040207451401}
+  - {fileID: 1803739664469942971}
+  - {fileID: 1441812223424122836}
+  - {fileID: 2639601145253716222}
+  blueSquadMaterial: {fileID: 2100000, guid: 0f2b58761c5965a4194a400bcc023e80, type: 2}
+  redSquadMaterial: {fileID: 2100000, guid: 2da9688357c7d9d47a6698eb9d6b51c9, type: 2}
 --- !u!1 &8381427009561991866
 GameObject:
   m_ObjectHideFlags: 0

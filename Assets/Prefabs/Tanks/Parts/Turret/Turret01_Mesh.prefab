@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6956564511498092107}
   - component: {fileID: 2090616370797379835}
   - component: {fileID: -5275750350368258841}
+  - component: {fileID: 2338589610177365823}
   m_Layer: 0
   m_Name: Turret01_Mesh
   m_TagString: Untagged
@@ -197,3 +198,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _obstacleValue: 0
+--- !u!114 &2338589610177365823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7606810232388334107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f686adc7a91b12148a4c3c380ba5b66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  partsToChange:
+  - {fileID: 7606810232388334107}
+  - {fileID: 33359897779026199}
+  blueSquadMaterial: {fileID: 2100000, guid: 0f2b58761c5965a4194a400bcc023e80, type: 2}
+  redSquadMaterial: {fileID: 2100000, guid: 2da9688357c7d9d47a6698eb9d6b51c9, type: 2}

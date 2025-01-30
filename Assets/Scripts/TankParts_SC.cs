@@ -79,12 +79,14 @@ public class TankParts_SC : MonoBehaviour
     {
         float damageToTank;
         damageToTank = (1 - (partActualIntegrity / partMaxIntegrity)) * damageReceived; // retourne toujours 0 si la partie a 100% d'intégrité, ce qui fait que l'intégrité du tank ne baisse pas tant que la partie n'a pas pris de dégâts
-        tankStats_SC.ReceiveDamage(damageToTank);
+        
         partActualIntegrity -= damageReceived;
-        Debug.Log("Dégats subit : " + damageReceived);
-        Debug.Log("Dégats au tank : " + damageToTank);
+        Debug.Log(gameObject.name + " a subit : " + damageReceived + " dégats.");
         Debug.Log("Intégrité de la partie restante : " + partActualIntegrity);
         IsPartDestroyed();
+        
+        tankStats_SC.ReceiveDamage(damageToTank); //la logique est faite plus haut pour garantir une annulation de coup
+        tankStats_SC.UpdateStats();
     }
 
     public void IsPartDestroyed()

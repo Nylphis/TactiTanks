@@ -7,6 +7,7 @@ using UnityEngine;
 public class Tank
 {
     public enum tankType { light, medium, heavy}
+    
     public string tankName;
     public tankType type;
     public List<GameObject> Parts = new List<GameObject>(); //Liste de toutes les parties visables du tank
@@ -30,9 +31,9 @@ public class Tank
     [Range(0, 50)] public float offRoad;
 
     [Header("Shoot")]
-    [Range(0, 50)] public float maxRange = 20f;
-    [Range(0, 50)] public float tankAccuracy = 5f;
-    [Range(0, 50)] public float inaccuracy = 2f;
+    [Range(0, 100)] public float maxRange = 20f;
+    [Range(0, 100)] public float tankAccuracy = 5f;
+    [Range(0, 100)] public float inaccuracy = 2f;
     public AnimationCurve barrelAccuracy;
     [Range(0, 300)] public float turretSpeed;
     [Range(0, 300)] public float reloadTime;
@@ -234,7 +235,7 @@ public class TankStats_SC : MonoBehaviour
     
     // récupére, combine et envoie les stats de chaques parties du tank dans la classe "Tank"
     [Button]
-    private void SendStats()
+    public void SendStats()
     {
         //combine et envoie les stats des parties
         tank.rawDamage = (barrelPart.upDamage) - (barrelPart.DownDamage);
@@ -267,10 +268,43 @@ public class TankStats_SC : MonoBehaviour
         tank.plateTrackRIntegrity = (trackRPart.armorValue);
         tank.plateTurretIntegrity = (turretPart.armorValue);
     }
+    
+    public void UpdateStats() //identique à "SendStats" mais ne tranmets pas certaines valeur comme l'intégrité ou l'énergie (pour éviter de reset ces valeurs)
+    {
+        //combine et envoie les stats des parties
+        tank.rawDamage = (barrelPart.upDamage) - (barrelPart.DownDamage);
+        tank.maxRange = (barrelPart.upRange + radarPart.upRange) - (radarPart.DownRange);
+        tank.tankAccuracy = (barrelPart.upAccuracy + breechPart.upAccuracy + radarPart.upAccuracy + turretPart.upAccuracy) - (barrelPart.DownAccuracy + radarPart.DownAccuracy);
+        tank.reloadTime = (barrelPart.upReloading + breechPart.upReloading) - (breechPart.DownReloading);
+        tank.turretSpeed = (breechPart.upTurretRotationSpeed + turretPart.upTurretRotationSpeed) - (rotativeStructurePart.DownTurretRotationSpeed);
+        tank.offRoad = (trackLPart.upOffRoadSpeed + trackRPart.upOffRoadSpeed + radiatorPart.upOffRoadSpeed) - (radiatorPart.DownOffRoadSpeed);
+        tank.speed = (framePart.upSpeed + trackLPart.upSpeed + trackRPart.upSpeed + radiatorPart.upSpeed) - (trackLPart.DownSpeed + trackRPart.DownSpeed + radiatorPart.DownSpeed);
+
+        //envoi l'intégrité des parties
+        tank.barrelIntegrity = (barrelPart.partActualIntegrity);
+        tank.batteriesIntegrity = (batteriesPart.partActualIntegrity);
+        tank.breechIntegrity = (breechPart.partActualIntegrity);
+        tank.radarIntegrity = (radarPart.partActualIntegrity);
+        tank.radiatorIntegrity = (radiatorPart.partActualIntegrity);
+        tank.rotativeStructureIntegrity = (rotativeStructurePart.partActualIntegrity);
+        tank.trackLIntegrity = (trackLPart.partActualIntegrity); 
+        tank.trackRIntegrity = (trackRPart.partActualIntegrity);
+
+        //envoi la valeur de blindage des parties et des plaques de blindage
+        tank.plateBarrelIntegrity = (barrelPart.armorValue);
+        tank.plateFrameFront = (framePart.armorValue);
+        tank.plateFrameBack = (framePart.armorValue);
+        tank.plateFrameLeft = (framePart.armorValue);
+        tank.plateFrameRight = (framePart.armorValue);
+        tank.plateTrackLIntegrity = (trackLPart.armorValue);
+        tank.plateTrackRIntegrity = (trackRPart.armorValue);
+        tank.plateTurretIntegrity = (turretPart.armorValue);
+    }
 
     public void ReceiveDamage(float damageReceived)
     {
         tank.maxIntegrity -= damageReceived;
+        Debug.Log("Dégats au tank : " + damageReceived);
         Debug.Log("Intégrité du tank restante : " + tank.maxIntegrity);
         if (tank.maxIntegrity <= 0)
         {
@@ -282,5 +316,19 @@ public class TankStats_SC : MonoBehaviour
     private void RefillEnergy()
     {
         tank.energyLeft = tank.maxEnergy;
+    }
+
+    [Button]
+    private void UpIntegrity()
+    {
+        tank.maxIntegrity += 10f;
+        Debug.Log("Intégrité du tank restante : " + tank.maxIntegrity);
+    }
+    
+    [Button]
+    private void DownIntegrity()
+    {
+        tank.maxIntegrity -= 10f;
+        Debug.Log("Intégrité du tank restante : " + tank.maxIntegrity);
     }
 }

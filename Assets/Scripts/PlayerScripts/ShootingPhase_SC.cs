@@ -84,7 +84,7 @@ public class ShootingPhase_SC : MonoBehaviour
         _localMiss = scopeAndShoot_SC.localMiss;
         _scratchChance = scopeAndShoot_SC.scratchChance;
         _rawDamage = tankStats_SC.tank.rawDamage;
-        _enemyTankIntegrity = scopeAndShoot_SC.targetedTank?.GetComponent<TankStats_SC>()?.tank.maxIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
-        _enemyPartsIntegrity = scopeAndShoot_SC.targetedPart?.GetComponent<TankParts_SC>()?.partActualIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
+        //_enemyTankIntegrity = scopeAndShoot_SC.targetedTank?.GetComponent<TankStats_SC>()?.tank.maxIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
+        //_enemyPartsIntegrity = scopeAndShoot_SC.targetedPart?.GetComponent<TankParts_SC>()?.partActualIntegrity ?? 0f; // les "?" permettent d'éviter la NullReferenceException
     }
 }

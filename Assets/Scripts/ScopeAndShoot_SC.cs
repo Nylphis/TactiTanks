@@ -157,7 +157,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         }
         else
         {
-            print("pas d'obstacle");
+            //Debug.Log("pas d'obstacle");
         }
     }
 
@@ -195,13 +195,13 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
                 if(randomScratch > scratchChance)
                 {
-                    print("Missed");
+                    Debug.Log("Missed");
                     localMiss = localMiss + 5f;
                     globalMiss = globalMiss + 5f;
                 }
                 else
                 {
-                    print("Scratched");
+                    Debug.Log("Scratched");
                     localMiss = localMiss + 5f;
                     globalMiss = globalMiss + 5f;
                 }
@@ -209,7 +209,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
             }
             else
             {
-                print("Hit");
+                Debug.Log("Hit");
                 localMiss = 0f;
                 globalMiss = 0f;
                 SendDamage();
@@ -238,13 +238,14 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //fait apparaître les informations de tir dans la console
     public void ScopedPartInfo()
     {
-        
+        /*
         print("Distance de la partie = " + distanceToPart);
         print("Valeur de blocage = " + obstacleValue);
         print("Perte de précision = " + accuracyFalloff);
         print("Précision générale = " + generalAccuracy);
         print("Local miss = " + localMiss);
         print("Global miss = " + globalMiss);
+        */
 
     }
 
