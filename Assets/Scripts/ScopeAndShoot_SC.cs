@@ -13,13 +13,9 @@ public class ScopeAndShoot_SC : MonoBehaviour
     private List<GameObject> alliedTanks = new List<GameObject>();
     private List<GameObject> enemyTanks = new List<GameObject>();
     [SerializeField] public List<GameObject> validTarget = new List<GameObject>();
-    
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
-
-    [SerializeField] private List<GameObject> poolOfTargetedTanks = new List<GameObject>();
     [SerializeField] private List<GameObject> poolOfTargetedParts = new List<GameObject>();
     
-
     [Header("Information sur la cible")]
     public GameObject targetedTank;
     public GameObject targetedPart;
@@ -34,6 +30,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     private int targetIndex;
     private int partIndex;
+    private bool canShoot;
 
     #endregion
 
@@ -44,8 +41,8 @@ public class ScopeAndShoot_SC : MonoBehaviour
     
     public void Setup()
     {
-        shootingPoint = gameObject.transform.Find("ShootingPoint");
         tankStats_SC = gameObject.GetComponent<TankStats_SC>();
+        shootingPoint = gameObject.transform.Find("ShootingPoint");
     }
 
     private void Start() // doit se lancer après l'awake de TankStats_SC qui détermine les alliés et les ennemis 
@@ -56,53 +53,87 @@ public class ScopeAndShoot_SC : MonoBehaviour
     
     #region Choosing target
 
-    //met dans une liste les ennemis
-    public void SetTargetsPool()
-    {
-        poolOfTargetedTanks = validTarget;
-    }
-
     [Button(ButtonSizes.Large)]
     //Récupère les tank ennemis et check lequels sont à portée
-    public void FindAnEnemy()
+    public void FindVisibleEnemies()
     {
-        validTarget.Clear();
+        poolOfTargetedParts.Clear();
         foreach (var tank in enemyTanks)
         {
             float _distanceToEnemy = Vector3.Distance(tank.transform.position, shootingPoint.position);
-            if (_distanceToEnemy <= tankStats_SC.tank.maxRange)
+            if (_distanceToEnemy <= tankStats_SC.tank.maxRange && !validTarget.Contains(tank))
             {
                 validTarget.Add(tank);
             }
+            else if (_distanceToEnemy > tankStats_SC.tank.maxRange && validTarget.Contains(tank))
+            {
+                validTarget.Remove(tank);
+            }
         }
-        //update le pool de tank à portée (et donc visable)
-        SetTargetsPool();
+
+        if (validTarget.Count <= 0)
+        {
+            ClearAll();
+            Debug.Log("Aucun ennemi n'est à portée de tir");
+        }
     }
     
     [Button(ButtonSizes.Large)]
     public void ChooseTarget()
     {
-        NextTarget(1);
+        if (validTarget != null && validTarget.Count > 0) //update le pool de tank à portée (et donc visable) seulement si il y a plus d'une cible à portée 
+        {
+            NextTarget(1);
+        }
+        else
+        {
+            ClearAll();
+            Debug.Log("Aucune cible valide, veuillez chercher les cibles à portée");
+        }
     }
     public void NextTarget(int indexUp)
     {
-        targetIndex = (targetIndex + indexUp + poolOfTargetedTanks.Count) % poolOfTargetedTanks.Count;
-        targetedTank = poolOfTargetedTanks[targetIndex];
+        targetIndex = (targetIndex + indexUp + validTarget.Count) % validTarget.Count;
+        targetedTank = validTarget[targetIndex];
         poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tank.Parts);
-        partIndex = 0;
+        partIndex = 0; // set la part visée par défaut à la première de la liste
         NextTankPart(0);
     }
 
     [Button(ButtonSizes.Large)]
     public void ChoosePartToShoot()
     {
-        NextTankPart(1);
+        if (validTarget != null && validTarget.Count > 0)
+        {
+            if (poolOfTargetedParts != null && poolOfTargetedParts.Count > 0) //update le pool de tank à portée (et donc visable) seulement si il y a plus d'une cible à portée 
+            {
+                NextTankPart(1);
+            }
+            else
+            {
+                Debug.Log("Veuillez déjà choisir une cible parmi celles à portée");
+            }
+        }
+        else
+        {
+            ClearAll();
+            Debug.Log("Aucune cible valide, veuillez chercher les cibles à portée");
+        }
     }
 
     public void NextTankPart(int indexUp)
     {
-        partIndex = (partIndex + indexUp + poolOfTargetedParts.Count) % poolOfTargetedParts.Count;
-        targetedPart = poolOfTargetedParts[partIndex];
+        if (validTarget.Contains(targetedTank))
+        {
+            partIndex = (partIndex + indexUp + poolOfTargetedParts.Count) % poolOfTargetedParts.Count;
+            targetedPart = poolOfTargetedParts[partIndex];
+        }
+        else
+        {
+            poolOfTargetedParts.Clear();
+            targetedPart = null;
+            Debug.Log("Cette cible n'est plus valide, veuillez en choisir une autre");
+        }
     }
 
     #endregion
@@ -111,17 +142,25 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void ScopeOnPart()
     {
-        float _distanceToPart = Vector3.Distance(targetedPart.transform.position, shootingPoint.position);
-        distanceToPart = _distanceToPart;
+        if (targetedPart != null)
+        {
+            float _distanceToPart = Vector3.Distance(targetedPart.transform.position, shootingPoint.position);
+            distanceToPart = _distanceToPart;
 
-        IsThereObstacles();
-        FDP();
-        FinalAccuracy();
-        ScopedPartInfo();
+            FindObstacles();
+            FDP();
+            FinalAccuracy();
+            ScopedPartInfo();
+            canShoot = true;
+        }
+        else
+        {
+            Debug.Log("Veuillez d'abord viser une partie valide");
+        }
     }
 
     //check si il y a un obstacle entre le point de tir et la partie visée, puis stock le/les obstacles dans une liste
-    public void IsThereObstacles()
+    public void FindObstacles()
     {
         touchedObstacles.Clear();
         RaycastHit[] hits = Physics.RaycastAll(shootingPoint.position, targetedPart.transform.position - shootingPoint.position, distanceToPart);
@@ -152,12 +191,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
         {
             foreach (GameObject touchedObstacle in touchedObstacles)
             {
-                obstacleValue = obstacleValue + touchedObstacle.GetComponent<ObstacleValue_SC>()._obstacleValue;
+                obstacleValue += touchedObstacle.GetComponent<ObstacleValue_SC>()._obstacleValue;
             }
         }
         else
         {
-            //Debug.Log("pas d'obstacle");
+            Debug.Log("Pas d'obstacle entre vous et la cible");
         }
     }
 
@@ -183,7 +222,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     //gère le tir ainsi que les chances de miss et de scratch
     public void Fire()
     {
-        if (targetedPart != null)
+        if (targetedPart != null && canShoot)
         {
             int random100 = Random.Range(0, 101); //nombre aléatoire entre un min (inclus) et un max (exclus)
 
@@ -215,6 +254,11 @@ public class ScopeAndShoot_SC : MonoBehaviour
                 SendDamage();
             }
             UpdateGlobalMiss();
+            ClearAll();
+        }
+        else
+        {
+            Debug.Log("Veuillez d'abord viser une partie valide");
         }
     }
     
@@ -249,11 +293,12 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     }
 
-    //remet toutes les valeurs de tir à zéro
+    //remet toutes les valeurs de tir du tank à zéro (sauf localMiss et scratchChance qui se cumulent entre les tirs)
+    [Button(ButtonSizes.Large)]
     public void ClearAll()
     {
+        validTarget.Clear();
         touchedObstacles.Clear();
-        poolOfTargetedTanks.Clear();
         poolOfTargetedParts.Clear();
 
         targetedTank = null;
@@ -263,8 +308,8 @@ public class ScopeAndShoot_SC : MonoBehaviour
         accuracyFalloff = 0f;
         generalAccuracy = 0f;
         missChance = 0f;
-        scratchChance = 0f;
-}
+        canShoot = false;
+    }
 
     //montre quel tank est actuellement sélectionné par le joueur
     public void OnDrawGizmos()

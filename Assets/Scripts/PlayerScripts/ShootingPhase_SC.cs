@@ -31,7 +31,7 @@ public class ShootingPhase_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void TrouverLesEnnemisVisibles()
     {
-        scopeAndShoot_SC.FindAnEnemy();
+        scopeAndShoot_SC.FindVisibleEnemies();
         UpdateValues();
     }
 

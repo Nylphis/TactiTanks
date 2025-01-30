@@ -3894,7 +3894,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   validTarget: []
   touchedObstacles: []
-  poolOfTargetedTanks: []
   poolOfTargetedParts: []
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
@@ -5523,7 +5522,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   validTarget: []
   touchedObstacles: []
-  poolOfTargetedTanks: []
   poolOfTargetedParts: []
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
@@ -6036,7 +6034,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   validTarget: []
   touchedObstacles: []
-  poolOfTargetedTanks: []
   poolOfTargetedParts: []
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
@@ -6555,7 +6552,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   validTarget: []
   touchedObstacles: []
-  poolOfTargetedTanks: []
   poolOfTargetedParts: []
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
