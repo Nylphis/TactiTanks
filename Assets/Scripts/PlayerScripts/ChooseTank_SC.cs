@@ -199,13 +199,12 @@ public class ChooseTank_SC : MonoBehaviour
         actualTank = blueTank03;
     }
     #endregion
-
+    
     public void OnDrawGizmos()
     {
         if (actualTank != null)
         {
-            Gizmos.DrawWireSphere(actualTank.transform.position, gizmosRadius);
+            Gizmos.DrawWireSphere(actualTank.transform.position, actualTank.GetComponent<TankStats_SC>().tank.maxRange);
         }
     }
-
 }

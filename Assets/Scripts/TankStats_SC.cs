@@ -331,4 +331,9 @@ public class TankStats_SC : MonoBehaviour
         tank.maxIntegrity -= 10f;
         Debug.Log("Intégrité du tank restante : " + tank.maxIntegrity);
     }
+    
+    public void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireSphere(gameObject.transform.position, tank.maxRange);
+    }
 }
