@@ -8,7 +8,8 @@ public class TankParts_SC : MonoBehaviour
     public enum PartType {Barrel, Batteries, Breech, Frame, Radar, Radiator, RotativeStructure, TrackL, TrackR, Turret}
 
     [SerializeField] private ScriptableObject partSO;
-    [SerializeField] private TankStats_SC tankStats_SC;
+    private TankStats_SC tankStats_SC;
+    private ObstacleValue_SC obstacleValue_SC;
     
     [Header("Part Type")]
     public PartType partType;
@@ -56,6 +57,7 @@ public class TankParts_SC : MonoBehaviour
         Setup();
         InstantiatePart();
         tankStats_SC = GetComponentInParent<TankStats_SC>();
+        obstacleValue_SC = GetComponentInChildren<ObstacleValue_SC>();
     }
 
     private void Setup()
@@ -96,6 +98,8 @@ public class TankParts_SC : MonoBehaviour
             Debug.Log("La partie " + partSO.name + " est détruite.");
             isDestroyed = true;
             isTargetable = false;
+            obstacleValue_SC.obstacleValue = 0f;
+            partActualIntegrity = 0f; //remet sa valeur à 0 au cas où elle soit en négatif
         }
     }
 

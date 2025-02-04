@@ -12,7 +12,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Header("Paramètres de ciblage")]
     private List<GameObject> alliedTanks = new List<GameObject>();
     private List<GameObject> enemyTanks = new List<GameObject>();
-    [SerializeField] public List<GameObject> validTarget = new List<GameObject>();
+    public List<GameObject> validTarget = new List<GameObject>();
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
     [SerializeField] private List<GameObject> poolOfTargetedParts = new List<GameObject>();
     
@@ -39,7 +39,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         Setup();
     }
     
-    public void Setup()
+    private void Setup()
     {
         tankStats_SC = gameObject.GetComponent<TankStats_SC>();
         shootingPoint = gameObject.transform.Find("ShootingPoint");
@@ -91,13 +91,28 @@ public class ScopeAndShoot_SC : MonoBehaviour
             Debug.Log("Aucune cible valide, veuillez chercher les cibles à portée");
         }
     }
-    public void NextTarget(int indexUp)
+    private void NextTarget(int indexUp)
     {
         targetIndex = (targetIndex + indexUp + validTarget.Count) % validTarget.Count;
         targetedTank = validTarget[targetIndex];
-        poolOfTargetedParts = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tank.Parts);
+        
+        UpdateTargetableParts(); //gère la récupération des parties visibles et non détruite
+        
         partIndex = 0; // set la part visée par défaut à la première de la liste
         NextTankPart(0);
+    }
+    private void UpdateTargetableParts()
+    {
+        poolOfTargetedParts.Clear();
+        List<GameObject> partsToAdd = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tank.Parts);
+        
+        foreach (var part in partsToAdd) //ajoute à la liste des parties visables seulement celles qui sont visables selon leur script TankParts_SC
+        {
+            if (part.GetComponent<TankParts_SC>().isTargetable && part != null)
+            {
+                poolOfTargetedParts.Add(part);
+            }
+        }
     }
 
     [Button(ButtonSizes.Large)]
@@ -121,7 +136,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         }
     }
 
-    public void NextTankPart(int indexUp)
+    private void NextTankPart(int indexUp)
     {
         if (validTarget.Contains(targetedTank))
         {
@@ -160,7 +175,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //check si il y a un obstacle entre le point de tir et la partie visée, puis stock le/les obstacles dans une liste
-    public void FindObstacles()
+    private void FindObstacles()
     {
         touchedObstacles.Clear();
         RaycastHit[] hits = Physics.RaycastAll(shootingPoint.position, targetedPart.transform.position - shootingPoint.position, distanceToPart);
@@ -183,7 +198,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //calcul le montant total du bloquage entre le point de tir et la partie visée
-    public void ObstacleValue()
+    private void ObstacleValue()
     {
         obstacleValue = 0f;
 
@@ -191,7 +206,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
         {
             foreach (GameObject touchedObstacle in touchedObstacles)
             {
-                obstacleValue += touchedObstacle.GetComponent<ObstacleValue_SC>()._obstacleValue;
+                obstacleValue += touchedObstacle.GetComponent<ObstacleValue_SC>().obstacleValue;
             }
         }
         else
@@ -201,7 +216,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //calcul de la précision brute (avant malus / bonus de l'environnement)
-    public void FDP()
+    private void FDP()
     {
         accuracyFalloff = distanceToPart / tankStats_SC.tank.maxRange;
         generalAccuracy = (tankStats_SC.tank.barrelAccuracy.Evaluate(accuracyFalloff) * 100) + tankStats_SC.tank.tankAccuracy - tankStats_SC.tank.inaccuracy;
@@ -209,7 +224,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //déduit l'accuracy finale à partir de la fonction FDP, des valeurs de miss et des obstacles sur le chemin du tir 
-    public void FinalAccuracy()
+    private void FinalAccuracy()
     {
         generalAccuracy = generalAccuracy - obstacleValue + localMiss + globalMiss;
     }
@@ -269,7 +284,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
     
     // transmet les informations de miss globale entre les tank alliés
-    public void UpdateGlobalMiss()
+    private void UpdateGlobalMiss()
     {
         foreach (GameObject allied in alliedTanks)
         {
@@ -280,7 +295,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     #endregion
 
     //fait apparaître les informations de tir dans la console
-    public void ScopedPartInfo()
+    private void ScopedPartInfo()
     {
         /*
         print("Distance de la partie = " + distanceToPart);
@@ -312,7 +327,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //montre quel tank est actuellement sélectionné par le joueur
-    public void OnDrawGizmos()
+    private void OnDrawGizmos()
     {
         if(targetedPart != null)
         {
