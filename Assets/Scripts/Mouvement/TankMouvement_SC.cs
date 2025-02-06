@@ -1,11 +1,14 @@
-using System;
 using Sirenix.OdinInspector;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 public class TankMouvement_SC : MonoBehaviour
 {
+    #region Variables
+    
+    private TankStats_SC tankStats_SC;
+    private MovementControl_SC movementControl_SC;
+    
     [BoxGroup("Stats")]
     [TitleGroup("Stats/Destination Transform")]
     public Transform cursorTransform;
@@ -17,7 +20,6 @@ public class TankMouvement_SC : MonoBehaviour
     public Transform startPoint;
     
     [SerializeField] private float tankSpeed;
-    private TankStats_SC tankStats;
     
     [TitleGroup("Stats/Values by units")]
     [Range(0, 1)] public float timeByUnit = 0.3f;
@@ -35,13 +37,12 @@ public class TankMouvement_SC : MonoBehaviour
     [Title("Calculated values")]
     [PropertySpace(SpaceBefore = 5, SpaceAfter = 0)]
     public float distanceToMove;
+    [Wrap(-180f, 180f)]
+    public float angleToRotate;
     public float timeToMove;
     public float energyToMove;
     private float initialEnergy;
-    [Wrap(-180f, 180f)]
-    public float angleToRotate;
-
-
+    
     [BoxGroup("Sensors Emitter", showLabel: false)] [TitleGroup("Sensors Emitter/Rotation Sensors")]
     public float xDistance, zDistance;
     [TitleGroup("Sensors Emitter/Rotation Sensors")]
@@ -53,20 +54,30 @@ public class TankMouvement_SC : MonoBehaviour
     public Vector3 storedPosition;
     public Quaternion storedRotation;
     
-    private bool shouldMove;
     public bool canMove;
-    private bool shouldRotate;
     public bool canRotate;
+    private bool shouldMove;
+    private bool shouldRotate;
+    private bool blockCalculate;
+    
+    private float elapsedTime;
+    private Vector3 positionToMove;
+    private Vector3 initialPosition;
+    private Vector3 finalAngle;
+    private Vector3 initialAngle;
+    
+    #endregion
     
     private void Start()
     {
         Invoke("Setup", 0.5f);
     }
 
-    private void Setup() // doit être lancer après le start de TankStats_SC
+    private void Setup() // doit être lancé après le start de TankStats_SC
     {
-        tankStats = gameObject.GetComponent<TankStats_SC>();
-        tankSpeed = tankStats.tank.speed;
+        tankStats_SC = gameObject.GetComponent<TankStats_SC>();
+        movementControl_SC = gameObject.GetComponent<MovementControl_SC>();
+        tankSpeed = tankStats_SC.tank.speed;
         timeByUnit = timeByUnit * (tankSpeed * 2 / 100);
     }
 
@@ -82,215 +93,266 @@ public class TankMouvement_SC : MonoBehaviour
             RotateTank();
         }
     }
-
-    public void StopTank()
-    {
-        //stop la rotation et le mouvement du tank
-        shouldMove = false;
-        shouldRotate = false;
-        
-        //réinitialisation pour une réutilisation ultérieur
-        elapsedTime = 0;
-        timeToMove = 0;
-        energyToMove = 0;
-        
-        distanceToMove = 0;
-        angleToRotate = 0;
-    }
     
-    #region Forward
-
-    [TitleGroup("Buttons")]
-    [ButtonGroup("Buttons/ Mouvement Buttons")]
+    // Gestion des mouvements du tank en fonction de la position du curseur de déplacement
+    #region Mouvements
+    
+    [Button(ButtonSizes.Large)]
     public void MovementCalcul()
     {
-        //calcul de la distance ( distanceToMove ) entre le start et le curseur
-        distanceToMove = Vector3.Distance(startPoint.position, cursorTransform.position);
-        initialPosition = transform.position;
-        positionToMove = transform.position + ( cursorTransform.position - startPoint.position);
-        
-        //calcul de la direction du tank
-        direction = Vector3.Dot(startPoint.localPosition.normalized, cursorTransform.localPosition.normalized); 
-        
-        //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
-        //ce temps est calculé via une unité fixe ( timeByUnit ) modifiée par la vitesse du tank
-        //vitesse allant de  0 à 100  pour un multiplicateur de déplacement allant de  0 à 2
-
-        timeToMove = distanceToMove * timeByUnit;
-        
-        
-        //calcul de l'energie necéssaire au déplacement du tank
-        //elle est calculé en fonction du temps de déplacement
-
-        initialEnergy = tankStats.tank.energyLeft;
-        energyToMove = timeToMove * energyToMoveByUnit;
-        canMove = true;
-    }
-
-    private float elapsedTime;
-    private Vector3 positionToMove;
-    private Vector3 initialPosition;
-    
-    [ButtonGroup("Buttons/Mouvement Buttons")]
-    public void MoveTank()
-    {
-        shouldMove = true;
-        canMove = false;
-        if (elapsedTime < timeToMove)
+        if (!blockCalculate)
         {
-            if (this.direction > 0)
-            {
-                if (ForwardProximitySensor())
-                {
-                    StopTank();
-                    return;
-                }
-            }
-
-            if (this.direction < 0)
-            {
-                if (BackwardProximitySensor())
-                {
-                    StopTank();
-                    return;
-                }
-            }
-
-            elapsedTime += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsedTime / timeToMove);
-            transform.position = Vector3.Lerp(initialPosition, positionToMove, t);
+            //calcul de la distance ( distanceToMove ) entre le start et le curseur
+            distanceToMove = Vector3.Distance(startPoint.position, cursorTransform.position);
+            initialPosition = transform.position;
+            positionToMove = transform.position + (cursorTransform.position - startPoint.position);
             
-            //energy drain
-            float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
-            tankStats.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+            //calcul de la direction du tank
+            direction = Vector3.Dot(startPoint.localPosition.normalized, cursorTransform.localPosition.normalized); 
             
-            return;
-        }
+            //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
+            //ce temps est calculé via une unité fixe ( timeByUnit ) modifiée par la vitesse du tank
+            //vitesse allant de  0 à 100  pour un multiplicateur de déplacement allant de 0 à 2
 
-        elapsedTime = 0;
-        shouldMove = false;
-    }
-    #endregion
+            timeToMove = distanceToMove * timeByUnit;
+            
+            //calcul de l'énergie nécessaire au déplacement du tank
+            //elle est calculée en fonction du temps de déplacement
 
-    #region Rotation
-
-    [ButtonGroup("Buttons/Rotation Buttons")]
-    public void RotationCalcul()
-    {
-        //standardisation des rotation
-        float tankRotation = transform.rotation.eulerAngles.y;
-        float cursorRotationY = cursorRotation.rotation.eulerAngles.y;
-        
-        {//l'angle de rotation du tank est restreint entre -180° et 180°
-            if (tankRotation > 180)
-            {
-                tankRotation -= 360;
-                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
-                    transform.rotation.eulerAngles.z);
-            }
-
-            if (tankRotation < -180)
-            {
-                tankRotation += 360;
-                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
-                    transform.rotation.eulerAngles.z);
-            }
-        }
-        if (cursorRotationY > 180)
-        {
-            cursorRotationY -= 360;
-        }
-        if (cursorRotationY < -180)
-        {
-            cursorRotationY += 360;
-        }
-
-        //calcul de la distance de rotation entre le start et le curseur
-        calcul = tankRotation - cursorRotationY; 
-        if (calcul >= 0)
-        {
-            if (calcul > 180)
-            {
-                calcul -= 360;
-            }
+            initialEnergy = tankStats_SC.tank.energyLeft;
+            energyToMove = timeToMove * energyToMoveByUnit;
+            canMove = true;
+            
+            angleToRotate = 0f;
+            canRotate = false;
+            
+            Debug.Log("Calcul de mouvement terminé");
         }
         else
         {
-            if (calcul < -180)
-            {
-                calcul += 360;
-            }
+            Debug.Log("Vous ne pouvez pas changer de trajectoire pendant un mouvement ou une rotation");
         }
-        
-        angleToRotate = Mathf.Abs(calcul);
-        initialAngle = new Vector3(transform.rotation.x, tankRotation, transform.rotation.z);
-        finalAngle = new Vector3(transform.rotation.x, tankRotation - calcul, transform.rotation.z);
-        
-        
-        //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
-        //ce temps est calculé via une unité fixe ( timeByUnit ) modifiée par la vitesse du tank
-        //vitesse allant de  0 à 100  pour un multiplicateur de déplacement allant de  0 à 2
-
-        timeToMove = angleToRotate * timeByAngle;
-        
-        
-        //calcul de l'energie necéssaire au déplacement du tank
-        //elle est calculé en fonction du temps de déplacement
-
-        initialEnergy = tankStats.tank.energyLeft;
-        energyToMove = timeToMove * energyToRotateByUnit;
-        canRotate = true;
     }
     
-    
-    private Vector3 finalAngle;
-    private Vector3 initialAngle;
-    [ButtonGroup("Buttons/Rotation Buttons")]
-    public void RotateTank()
+    [Button(ButtonSizes.Large)]
+    public void MoveTank()
     {
-        shouldRotate = true;
-        canRotate = false;
-        if (elapsedTime < timeToMove)
+        shouldMove = true;
+        blockCalculate = true;
+        
+        if (canMove)
         {
-            if (this.calcul > 0)
+            if (elapsedTime < timeToMove)
             {
-                if (LefttRotationProximitySensor())
+                if (this.direction > 0)
                 {
-                    StopTank();
-                    return;
+                    if (ForwardProximitySensor())
+                    {
+                        StopTank();
+                        return;
+                    }
                 }
+
+                if (this.direction < 0)
+                {
+                    if (BackwardProximitySensor())
+                    {
+                        StopTank();
+                        return;
+                    }
+                }
+
+                elapsedTime += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsedTime / timeToMove);
+                transform.position = Vector3.Lerp(initialPosition, positionToMove, t);
+                
+                //energy drain
+                float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
+                tankStats_SC.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+                
+                return;
             }
             
-            if (this.calcul < 0)
-            {
-                if (RightRotationProximitySensor())
-                {
-                    StopTank();
-                    return;
-                }
-            }
-            
-            elapsedTime += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsedTime / timeToMove);
-            Vector3 calcul = Vector3.Lerp(initialAngle, finalAngle, t);
-            transform.rotation = Quaternion.Euler(calcul);
-            
-            //energy drain
-            float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
-            tankStats.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
-            
-            return;
+            elapsedTime = 0;
+        }
+        else
+        {
+            Debug.Log("Veuillez calculer un mouvement avant de bouger");
         }
 
-        elapsedTime = 0;
-        shouldRotate = false;
+        canMove = false;
+        blockCalculate = false;
+        shouldMove = false;
     }
 
     #endregion
 
-    #region Sensors
+    // Gestion de la rotation du tank en fonction de la rotation du curseur de rotation
+    #region Rotation
 
-    bool ForwardProximitySensor()
+    [Button(ButtonSizes.Large)]
+    public void RotationCalcul()
+    {
+        if (!blockCalculate)
+        {
+            //standardisation des rotation
+            float tankRotation = transform.rotation.eulerAngles.y;
+            float cursorRotationY = cursorRotation.rotation.eulerAngles.y;
+            
+            {//l'angle de rotation du tank est restreint entre -180° et 180°
+                if (tankRotation > 180)
+                {
+                    tankRotation -= 360;
+                    transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
+                        transform.rotation.eulerAngles.z);
+                }
+
+                if (tankRotation < -180)
+                {
+                    tankRotation += 360;
+                    transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, tankRotation,
+                        transform.rotation.eulerAngles.z);
+                }
+            }
+            if (cursorRotationY > 180)
+            {
+                cursorRotationY -= 360;
+            }
+            if (cursorRotationY < -180)
+            {
+                cursorRotationY += 360;
+            }
+
+            //calcul de la distance de rotation entre le start et le curseur
+            calcul = tankRotation - cursorRotationY; 
+            if (calcul >= 0)
+            {
+                if (calcul > 180)
+                {
+                    calcul -= 360;
+                }
+            }
+            else
+            {
+                if (calcul < -180)
+                {
+                    calcul += 360;
+                }
+            }
+            
+            angleToRotate = Mathf.Abs(calcul);
+            initialAngle = new Vector3(transform.rotation.x, tankRotation, transform.rotation.z);
+            finalAngle = new Vector3(transform.rotation.x, tankRotation - calcul, transform.rotation.z);
+            
+            
+            //calcul du temps ( timeToMove ) pris par le tank pour aller à sa destination
+            //ce temps est calculé via une unité fixe ( timeByUnit ) modifiée par la vitesse du tank
+            //vitesse allant de  0 à 100  pour un multiplicateur de déplacement allant de  0 à 2
+
+            timeToMove = angleToRotate * timeByAngle;
+            
+            
+            //calcul de l'energie necéssaire au déplacement du tank
+            //elle est calculé en fonction du temps de déplacement
+
+            initialEnergy = tankStats_SC.tank.energyLeft;
+            energyToMove = timeToMove * energyToRotateByUnit;
+            canRotate = true;
+            
+            distanceToMove = 0f;
+            canMove = false;
+            
+            Debug.Log("Calcul de rotation terminé");
+        }
+        else
+        {
+            Debug.Log("Vous ne pouvez pas pivoter pendant un mouvement ou une rotation");
+        }
+    }
+    
+    [Button(ButtonSizes.Large)]
+    public void RotateTank()
+    {
+        shouldRotate = true;
+        blockCalculate = true;
+        
+        if (canRotate)
+        {
+            if (elapsedTime < timeToMove)
+            {
+                if (this.calcul > 0)
+                {
+                    if (LeftRotationProximitySensor())
+                    {
+                        StopTank();
+                        return;
+                    }
+                }
+                
+                if (this.calcul < 0)
+                {
+                    if (RightRotationProximitySensor())
+                    {
+                        StopTank();
+                        return;
+                    }
+                }
+                
+                elapsedTime += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsedTime / timeToMove);
+                Vector3 calcul = Vector3.Lerp(initialAngle, finalAngle, t);
+                transform.rotation = Quaternion.Euler(calcul);
+                
+                //energy drain
+                float lerpedValue = Mathf.Lerp(initialEnergy, initialEnergy - energyToMove, t);
+                tankStats_SC.tank.energyLeft = Mathf.Clamp(lerpedValue, initialEnergy - energyToMove, initialEnergy); 
+                
+                return;
+            }
+            
+            elapsedTime = 0;
+        }
+        else
+        {
+            Debug.Log("Veuillez calculer une rotation avant de bouger");
+        }
+        
+        canRotate = false;
+        blockCalculate = false;
+        shouldRotate = false;
+    }
+
+    #endregion
+    
+    
+    #region Blocage
+    
+    [Button(ButtonSizes.Large)]
+    public void StopTank()
+    {
+        //réinitialise la potition des curseurs de déplacement et de rotation
+        movementControl_SC.ResetCursors();
+        
+        //stop la rotation et le mouvement du tank
+        shouldMove = false;
+        shouldRotate = false;
+        canMove = false;
+        canRotate = false;
+        
+        //réinitialisation des valeurs de déplacement et de rotation
+        blockCalculate = false;
+        elapsedTime = 0;
+        
+        distanceToMove = 0;
+        angleToRotate = 0;
+        timeToMove = 0;
+        energyToMove = 0;
+    }
+    #endregion
+    
+    // Détection des obctacles et blocages des mouvements en fonction
+    #region Sensors
+    private bool ForwardProximitySensor()
     {
         print("checking front");
         
@@ -316,7 +378,7 @@ public class TankMouvement_SC : MonoBehaviour
         return (frontRightRaycast || frontLeftRaycast || frontForwardRaycast);
     }
 
-    bool BackwardProximitySensor()
+    private bool BackwardProximitySensor()
     {
         print("checking back");
         //back left sensor
@@ -341,7 +403,7 @@ public class TankMouvement_SC : MonoBehaviour
         return (leftDownRaycast || backRightRaycast || backBackwardRaycast);
     }
 
-    private bool LefttRotationProximitySensor()
+    private bool LeftRotationProximitySensor()
     {
         //RED
         //construction d'un ray
@@ -409,7 +471,6 @@ public class TankMouvement_SC : MonoBehaviour
         return (leftBackwardRaycast || frontLeftRaycast || backRightRaycast || rightForwardRaycast);
     }
     
-    
     private void OnDrawGizmos()
     {
         Quaternion tankRotation = transform.rotation;
@@ -430,5 +491,6 @@ public class TankMouvement_SC : MonoBehaviour
         Gizmos.DrawRay(backEmitter.position, tankRotation * Vector3.right * xDistance);
         Gizmos.DrawRay(leftEmitter.position, tankRotation * Vector3.back * zDistance);
     }
+    
     #endregion
 }

@@ -1,57 +1,88 @@
+using System;
 using Sirenix.OdinInspector;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class MovementPhase_SC : MonoBehaviour
 {
-    [Header("Script références")]
-    public TankMouvement_SC tankMouvement_SC;
-    public ControlsMouvements_SC controlsMouvements_SC;
+    #region Variables
+    
+    private ChooseTank_SC chooseTank_SC;
+    [HideInInspector] public TankMouvement_SC tankMouvement_SC;
+    [HideInInspector] public MovementControl_SC movementControl_SC;
 
-    [OnValueChanged("Refresh")]
+    [Header("Cursors Values")]
+    [OnValueChanged("RefreshCursorsValues")]
     [Range(-40, 40)] public float cursorForwardValue;
-
-    [OnValueChanged("Refresh")]
+    [OnValueChanged("RefreshCursorsValues")]
     [Range(-180f, 180f)] public float cursorRotationValue;
+    
+    [Header("Movement Values")]
+    [SerializeField] private float _distanceToMove;
+    [SerializeField] private float _angleToRotate;
+    [SerializeField] private float _timeToMove;
+    [SerializeField] private float _energyToMove;
+    
+    #endregion
 
-    void Refresh()
+    private void Awake()
     {
-        controlsMouvements_SC._cursorForwardValue = cursorForwardValue;
-        controlsMouvements_SC._cursorRotationValue = cursorRotationValue;
+        chooseTank_SC = GetComponent<ChooseTank_SC>();
+    }
+
+    public void RefreshCursorsValues()
+    {
+        movementControl_SC.cursorForwardValue = cursorForwardValue;
+        movementControl_SC.cursorRotationValue = cursorRotationValue;
+        movementControl_SC.RefreshCursorsValues();
     }
 
     [Button(ButtonSizes.Large)]
     public void CalculDuMouvement()
     {
         tankMouvement_SC.MovementCalcul();
+        UpdateValues();
     }
     
     [Button(ButtonSizes.Large)]
     public void BougerLeTank()
     {
-        if (tankMouvement_SC.canMove)
-        {
-            tankMouvement_SC.MoveTank();
-            cursorForwardValue = 0f;
-            Refresh();
-        }
+        tankMouvement_SC.MoveTank();
+        cursorForwardValue = 0f;
+        RefreshCursorsValues();
+        UpdateValues();
+        chooseTank_SC.shootingPhase_SC.ClearAll();
     }
 
     [Button(ButtonSizes.Large)]
     public void CalculDeRotation()
     {
         tankMouvement_SC.RotationCalcul();
+        UpdateValues();
     }
 
     [Button(ButtonSizes.Large)]
-    public void RotaterLeTank()
+    public void PivoterLeTank()
     {
-        if (tankMouvement_SC.canRotate)
-        {
-            tankMouvement_SC.RotateTank();
-            cursorRotationValue = 0f;
-            Refresh();
-        }
+        tankMouvement_SC.RotateTank();
+        cursorRotationValue = 0f;
+        RefreshCursorsValues();
+        UpdateValues();
+        chooseTank_SC.shootingPhase_SC.ClearAll();
+    }
+
+    public void ClearAll()
+    {
+        cursorForwardValue = 0f;
+        cursorRotationValue = 0f;
+        RefreshCursorsValues();
+        UpdateValues();
+    }
+
+    public void UpdateValues()
+    {
+        _distanceToMove = tankMouvement_SC.distanceToMove;
+        _angleToRotate = tankMouvement_SC.angleToRotate;
+        _timeToMove = tankMouvement_SC.timeToMove;
+        _energyToMove = tankMouvement_SC.energyToMove;
     }
 }

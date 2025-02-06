@@ -11,7 +11,7 @@ public class InputManager_SC : MonoBehaviour
     public TankActionAsset.TankMovementActions tankMovement;
 
     public MovementPhase_SC movementPhase_SC;
-    public ControlsMouvements_SC controlsMouvements_SC;
+    public MovementControl_SC movementControl_SC;
 
     public float cursorValue;
     public float rotationCursorValue;
@@ -24,13 +24,13 @@ public class InputManager_SC : MonoBehaviour
 
         tankMovement.Bouger.started += _nothing => movementPhase_SC.BougerLeTank();
         tankMovement.Rotate.started += _nothing => movementPhase_SC.RotaterLeTank();
-        tankMovement.Stop.started += _nothing => movementPhase_SC.controlsMouvements_SC.StopTank();
+        tankMovement.Stop.started += _nothing => movementPhase_SC.movementControl_SC.StopTank();
         
         tankMovement.MoveCursor.performed += context => cursorValue = context.ReadValue<float>();
         tankMovement.RotationCursor.performed += context => rotationCursorValue = context.ReadValue<float>();
 
         //movementPhase_SC = gameObject.GetComponent<MovementPhase_SC>();
-        controlsMouvements_SC = movementPhase_SC.controlsMouvements_SC;
+        movementControl_SC = movementPhase_SC.movementControl_SC;
     }
 
     private void OnEnable()
@@ -45,8 +45,8 @@ public class InputManager_SC : MonoBehaviour
 
     private void FixedUpdate()
     {
-        movementPhase_SC.controlsMouvements_SC.ModifyCursorRange(cursorValue);
-        movementPhase_SC.controlsMouvements_SC.ModifyRotationCursor(rotationCursorValue);
+        movementPhase_SC.movementControl_SC.ModifyCursorRange(cursorValue);
+        movementPhase_SC.movementControl_SC.ModifyRotationCursor(rotationCursorValue);
     }
     */
 }

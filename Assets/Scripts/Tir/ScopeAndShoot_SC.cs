@@ -165,7 +165,6 @@ public class ScopeAndShoot_SC : MonoBehaviour
             FindObstacles();
             FDP();
             FinalAccuracy();
-            ScopedPartInfo();
             canShoot = true;
         }
         else
@@ -293,21 +292,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     #endregion
-
-    //fait apparaître les informations de tir dans la console
-    private void ScopedPartInfo()
-    {
-        /*
-        print("Distance de la partie = " + distanceToPart);
-        print("Valeur de blocage = " + obstacleValue);
-        print("Perte de précision = " + accuracyFalloff);
-        print("Précision générale = " + generalAccuracy);
-        print("Local miss = " + localMiss);
-        print("Global miss = " + globalMiss);
-        */
-
-    }
-
+    
     //remet toutes les valeurs de tir du tank à zéro (sauf localMiss et scratchChance qui se cumulent entre les tirs)
     [Button(ButtonSizes.Large)]
     public void ClearAll()

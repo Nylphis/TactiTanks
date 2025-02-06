@@ -6,9 +6,8 @@ public class ShootingPhase_SC : MonoBehaviour
 {
     #region Variables
     
-    [Header("Script références")]
-    public ScopeAndShoot_SC scopeAndShoot_SC;
-    public TankStats_SC tankStats_SC;
+    [HideInInspector] public ScopeAndShoot_SC scopeAndShoot_SC;
+    [HideInInspector] public TankStats_SC tankStats_SC;
 
     [Header("Information sur la cible")]
     [SerializeField] private List<GameObject> _validTarget;

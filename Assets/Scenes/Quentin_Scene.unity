@@ -168,7 +168,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 3
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -303,7 +302,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 7
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -490,7 +488,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 1
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -562,7 +559,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 8
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -699,7 +695,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!1 &260973502
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,7 +741,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 3
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -882,7 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 50
+  obstacleValue: 0
 --- !u!1 &305467854
 GameObject:
   m_ObjectHideFlags: 0
@@ -1000,7 +995,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 2
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1072,7 +1066,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 0
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1193,7 +1186,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 2
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1265,7 +1257,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 4
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1378,7 +1369,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 5
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1450,7 +1440,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 4
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1522,7 +1511,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 9
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1594,7 +1582,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 6
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1843,7 +1830,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 2
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1915,7 +1901,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 0
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -1989,7 +1974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!65 &1182678752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2098,7 +2083,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 4
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2170,7 +2154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 5
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2343,7 +2326,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 1
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2415,7 +2397,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 8
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2487,7 +2468,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 1
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2602,7 +2582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!65 &1381561930
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2711,7 +2691,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 6
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2783,7 +2762,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 7
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -2857,7 +2835,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!65 &1419116081
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2966,7 +2944,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 6
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3069,7 +3046,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 9
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3175,7 +3151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!65 &1610280469
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3315,7 +3291,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 3
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3387,7 +3362,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 7
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3496,7 +3470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72d64283f12c0d4469a5df28ca418c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _obstacleValue: 30
+  obstacleValue: 0
 --- !u!65 &1757789444
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3605,7 +3579,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 8
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3760,7 +3733,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 0
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3832,7 +3804,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 9
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -3871,7 +3842,7 @@ GameObject:
   - component: {fileID: 1866131491}
   - component: {fileID: 1866131490}
   - component: {fileID: 1866131489}
-  - component: {fileID: 1866131488}
+  - component: {fileID: 1866131493}
   - component: {fileID: 1866131487}
   m_Layer: 0
   m_Name: _TestTank2
@@ -3905,21 +3876,6 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
---- !u!114 &1866131488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866131486}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _cursorForwardValue: 0
-  _cursorRotationValue: 0
-  incrementValue: 1
 --- !u!114 &1866131489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4058,6 +4014,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1866131493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866131486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1888833367
 GameObject:
   m_ObjectHideFlags: 0
@@ -4103,7 +4071,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 5
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4419,7 +4386,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 1a630abd129b078468f3bd84f1a323b9, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 6
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4491,7 +4457,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d5dfd7e15ac68fa4cad2904b6d6b018c, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 5
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4594,7 +4559,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 8
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4666,7 +4630,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: c4475d9de6a881e419d4c99aa3bfa266, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 2
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4738,7 +4701,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 126ac7e2b0c513d46987588b8bab22bc, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 3
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4810,7 +4772,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 8eecba3e95c0025468774dfa5570e6d7, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 1
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -4882,7 +4843,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 76f9474c817358d4998ce9d7bd682d30, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 4
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -5009,7 +4969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tankMouvement_SC: {fileID: 0}
-  controlsMouvements_SC: {fileID: 0}
+  movementControl_SC: {fileID: 0}
   cursorForwardValue: 0
   cursorRotationValue: 0
 --- !u!114 &4128121609750859614
@@ -5024,8 +4984,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74dd870e20a7cda478aa302c5fcc1d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementPhase_SC: {fileID: 4128121609750859613}
-  controlsMouvements_SC: {fileID: 0}
+  movementPhase_SC: {fileID: 0}
+  movementControl_SC: {fileID: 0}
   cursorValue: 0
   rotationCursorValue: 0
 --- !u!1 &4831878234963760649
@@ -5367,7 +5327,7 @@ GameObject:
   - component: {fileID: 5618308218518989582}
   - component: {fileID: 5618308218518989583}
   - component: {fileID: 5618308218518989581}
-  - component: {fileID: 5618308218518989596}
+  - component: {fileID: 5618308218518989598}
   - component: {fileID: 5618308218518989597}
   m_Layer: 0
   m_Name: _BlueTank01
@@ -5493,21 +5453,6 @@ MonoBehaviour:
   trackLPart: {fileID: 0}
   trackRPart: {fileID: 0}
   turretPart: {fileID: 0}
---- !u!114 &5618308218518989596
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5618308218518989572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _cursorForwardValue: 0
-  _cursorRotationValue: 0
-  incrementValue: 1
 --- !u!114 &5618308218518989597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5533,6 +5478,18 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+--- !u!114 &5618308218518989598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5618308218518989572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!33 &5618308218773964905
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -5846,21 +5803,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &5618308219330967278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5618308219330967286}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _cursorForwardValue: 0
-  _cursorRotationValue: 0
-  incrementValue: 1
 --- !u!4 &5618308219330967282
 Transform:
   m_ObjectHideFlags: 0
@@ -5894,7 +5836,7 @@ GameObject:
   - component: {fileID: 5618308219330967292}
   - component: {fileID: 5618308219330967293}
   - component: {fileID: 5618308219330967295}
-  - component: {fileID: 5618308219330967278}
+  - component: {fileID: 5618308219330967297}
   - component: {fileID: 5618308219330967296}
   m_Layer: 0
   m_Name: _TestTank
@@ -6045,6 +5987,18 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+--- !u!114 &5618308219330967297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5618308219330967286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &6881147998592288372
 Transform:
   m_ObjectHideFlags: 0
@@ -6090,7 +6044,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 51b5102fff9d01246a03b2a2e42ce446, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 9
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -6224,7 +6177,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: d1ff3f59e3a9e134db156e18ee710f60, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 7
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -6296,7 +6248,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   partSO: {fileID: 11400000, guid: 26267247908056146a8202e806dddd42, type: 2}
-  tankStats_SC: {fileID: 0}
   partType: 0
   partMesh: {fileID: 0}
   isAChoosablePart: 0
@@ -6364,21 +6315,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &7007685262842518634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7007685262842518642}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _cursorForwardValue: 0
-  _cursorRotationValue: 0
-  incrementValue: 1
 --- !u!1 &7007685262842518642
 GameObject:
   m_ObjectHideFlags: 0
@@ -6391,7 +6327,7 @@ GameObject:
   - component: {fileID: 7007685262842518648}
   - component: {fileID: 7007685262842518649}
   - component: {fileID: 7007685262842518651}
-  - component: {fileID: 7007685262842518634}
+  - component: {fileID: 7007685262842518653}
   - component: {fileID: 7007685262842518652}
   m_Layer: 0
   m_Name: _RedTank01
@@ -6563,6 +6499,18 @@ MonoBehaviour:
   globalMiss: 0
   localMiss: 0
   scratchChance: 0
+--- !u!114 &7007685262842518653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7007685262842518642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7007685263096987418
 Transform:
   m_ObjectHideFlags: 0

@@ -5,8 +5,7 @@ using Random = UnityEngine.Random;
 
 public class ChooseTank_SC : MonoBehaviour
 {
-    [Header("Script références")]
-    private ShootingPhase_SC shootingPhase_SC;
+    [HideInInspector] public ShootingPhase_SC shootingPhase_SC;
     private MovementPhase_SC movementPhase_SC;
     private InputManager_SC inputManager_SC;
 
@@ -105,7 +104,7 @@ public class ChooseTank_SC : MonoBehaviour
             shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponent<ScopeAndShoot_SC>();
             shootingPhase_SC.tankStats_SC = redTank01.GetComponent<TankStats_SC>();
             movementPhase_SC.tankMouvement_SC = redTank01.GetComponent<TankMouvement_SC>();
-            movementPhase_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
+            movementPhase_SC.movementControl_SC = redTank01.GetComponent<MovementControl_SC>();
             //inputManager_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
             
         }
@@ -116,7 +115,7 @@ public class ChooseTank_SC : MonoBehaviour
             shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponent<ScopeAndShoot_SC>();
             shootingPhase_SC.tankStats_SC = blueTank01.GetComponent<TankStats_SC>();
             movementPhase_SC.tankMouvement_SC = blueTank01.GetComponent<TankMouvement_SC>();
-            movementPhase_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
+            movementPhase_SC.movementControl_SC = blueTank01.GetComponent<MovementControl_SC>();
             //inputManager_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
         }
     }
@@ -130,36 +129,42 @@ public class ChooseTank_SC : MonoBehaviour
     public void RedTank01()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = redTank01.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = redTank01.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = redTank01.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = redTank01.GetComponent<MovementControl_SC>();
         //inputManager_SC.controlsMouvements_SC = redTank01.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank01;
+        movementPhase_SC.UpdateValues();
     }
 
     [ButtonGroup("Tanks/Red tanks buttons/Buttons")]
     public void RedTank02()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = redTank02.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = redTank02.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = redTank02.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = redTank02.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = redTank02.GetComponent<MovementControl_SC>();
         //inputManager_SC.controlsMouvements_SC = redTank02.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank02;
+        movementPhase_SC.UpdateValues();
     }
 
     [ButtonGroup("Tanks/Red tanks buttons/Buttons")]
     public void RedTank03()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = redTank03.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = redTank03.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = redTank03.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = redTank03.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = redTank03.GetComponent<MovementControl_SC>();
        // inputManager_SC.controlsMouvements_SC = redTank03.GetComponent<ControlsMouvements_SC>();
         actualTank = redTank03;
+        movementPhase_SC.UpdateValues();
     }
 
     [TitleGroup("Tanks/Blue tanks buttons")]
@@ -167,36 +172,42 @@ public class ChooseTank_SC : MonoBehaviour
     public void BlueTank01()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = blueTank01.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = blueTank01.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = blueTank01.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = blueTank01.GetComponent<MovementControl_SC>();
        // inputManager_SC.controlsMouvements_SC = blueTank01.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank01;
+        movementPhase_SC.UpdateValues();
     }
 
     [ButtonGroup("Tanks/Blue tanks buttons/Buttons")]
     public void BlueTank02()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = blueTank02.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = blueTank02.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = blueTank02.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = blueTank02.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = blueTank02.GetComponent<MovementControl_SC>();
        // inputManager_SC.controlsMouvements_SC = blueTank02.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank02;
+        movementPhase_SC.UpdateValues();
     }
 
     [ButtonGroup("Tanks/Blue tanks buttons/Buttons")]
     public void BlueTank03()
     {
         shootingPhase_SC.ClearAll();
+        movementPhase_SC.ClearAll();
         shootingPhase_SC.scopeAndShoot_SC = blueTank03.GetComponent<ScopeAndShoot_SC>();
         shootingPhase_SC.tankStats_SC = blueTank03.GetComponent<TankStats_SC>();
         movementPhase_SC.tankMouvement_SC = blueTank03.GetComponent<TankMouvement_SC>();
-        movementPhase_SC.controlsMouvements_SC = blueTank03.GetComponent<ControlsMouvements_SC>();
+        movementPhase_SC.movementControl_SC = blueTank03.GetComponent<MovementControl_SC>();
        // inputManager_SC.controlsMouvements_SC = blueTank03.GetComponent<ControlsMouvements_SC>();
         actualTank = blueTank03;
+        movementPhase_SC.UpdateValues();
     }
     #endregion
     
