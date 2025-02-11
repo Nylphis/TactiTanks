@@ -12,9 +12,11 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Header("Paramètres de ciblage")]
     private List<GameObject> alliedTanks = new List<GameObject>();
     private List<GameObject> enemyTanks = new List<GameObject>();
+    public List<GameObject> enemiesInRange = new List<GameObject>();
     public List<GameObject> validTarget = new List<GameObject>();
     [SerializeField] private List<GameObject> touchedObstacles = new List<GameObject>();
     [SerializeField] private List<GameObject> poolOfTargetedParts = new List<GameObject>();
+    [SerializeField] private float maximumObstructionValue = 100f;
     
     [Header("Information sur la cible")]
     public GameObject targetedTank;
@@ -31,6 +33,8 @@ public class ScopeAndShoot_SC : MonoBehaviour
     private int targetIndex;
     private int partIndex;
     private bool canShoot;
+    
+    private RaycastHit[] obstaclesHits = new RaycastHit[10];
 
     #endregion
 
@@ -55,7 +59,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
 
     [Button(ButtonSizes.Large)]
     //Récupère les tank ennemis et check lequels sont à portée
-    public void FindVisibleEnemies()
+    public void FindEnemiesInRange()
     {
         poolOfTargetedParts.Clear();
         foreach (var tank in enemyTanks)
@@ -81,30 +85,47 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void ChooseTarget()
     {
-        if (validTarget != null && validTarget.Count > 0) //update le pool de tank à portée (et donc visable) seulement si il y a plus d'une cible à portée 
+        if (validTarget != null && validTarget.Count > 0) //update le pool de tank à portée seulement si il y a plus d'une cible à portée 
         {
             NextTarget(1);
         }
         else
         {
             ClearAll();
-            Debug.Log("Aucune cible valide, veuillez chercher les cibles à portée");
+            Debug.Log("Aucune cible n'est à portée");
         }
     }
+    
     private void NextTarget(int indexUp)
     {
         targetIndex = (targetIndex + indexUp + validTarget.Count) % validTarget.Count;
         targetedTank = validTarget[targetIndex];
         
-        UpdateTargetableParts(); //gère la récupération des parties visibles et non détruite
+        UpdateTargetableParts(targetedTank); //gère la récupération des parties visibles et non détruite
         
-        partIndex = 0; // set la part visée par défaut à la première de la liste
+        /*
+        AddVisibleTank(); //gère la visibilité des tanks ennemis
+
+        if (validTarget != null && validTarget.Count > 0)
+        {
+            partIndex = 0; // set la part visée par défaut à la première de la liste
+            NextTankPart(0);
+        }
+        else
+        {
+            Debug.Log("Aucun enemi à portée n'est ciblable");
+        }
+        */
+        
+        partIndex = 0; // set la part vis?e par d?faut ? la premi?re de la liste
         NextTankPart(0);
+        
     }
-    private void UpdateTargetableParts()
+    
+    private void UpdateTargetableParts(GameObject target)
     {
         poolOfTargetedParts.Clear();
-        List<GameObject> partsToAdd = new List<GameObject>(targetedTank.GetComponent<TankStats_SC>().tank.Parts);
+        List<GameObject> partsToAdd = new List<GameObject>(target.GetComponent<TankStats_SC>().tank.Parts);
         
         foreach (var part in partsToAdd) //ajoute à la liste des parties visables seulement celles qui sont visables selon leur script TankParts_SC
         {
@@ -114,7 +135,27 @@ public class ScopeAndShoot_SC : MonoBehaviour
             }
         }
     }
-
+    
+    private bool IsPartVisible(GameObject part)
+    {
+        if (part != null && part.GetComponent<TankParts_SC>().isTargetable)
+        {
+            float _distanceToPart = Vector3.Distance(part.transform.position, shootingPoint.position);
+            FindObstacles(part, _distanceToPart);
+            return ObstacleValue(touchedObstacles) < maximumObstructionValue;
+        }
+        return false;
+    }
+    
+    private void AddVisibleTank()
+    {
+        if (poolOfTargetedParts.Count > 0 && !validTarget.Contains(targetedTank))
+        {
+            validTarget.Add(targetedTank);
+        }
+    }
+    
+    
     [Button(ButtonSizes.Large)]
     public void ChoosePartToShoot()
     {
@@ -162,7 +203,8 @@ public class ScopeAndShoot_SC : MonoBehaviour
             float _distanceToPart = Vector3.Distance(targetedPart.transform.position, shootingPoint.position);
             distanceToPart = _distanceToPart;
 
-            FindObstacles();
+            FindObstacles(targetedPart, distanceToPart);
+            ObstacleValue(touchedObstacles);
             FDP();
             FinalAccuracy();
             canShoot = true;
@@ -174,44 +216,60 @@ public class ScopeAndShoot_SC : MonoBehaviour
     }
 
     //check si il y a un obstacle entre le point de tir et la partie visée, puis stock le/les obstacles dans une liste
-    private void FindObstacles()
+    private void FindObstacles(GameObject target, float distanceToTarget)
     {
         touchedObstacles.Clear();
-        RaycastHit[] hits = Physics.RaycastAll(shootingPoint.position, targetedPart.transform.position - shootingPoint.position, distanceToPart);
 
-        // Vérifie s'il y a des collisions
-        if (hits.Length > 0)
+        int hitCount;
+        
+        do
         {
-            // Parcourt tous les rayons touchés
-            foreach (RaycastHit hit in hits)
+            //fait un raycast sans allocation de mémoire (évite de remplir le garbage collector)
+            hitCount = Physics.RaycastNonAlloc(new Ray(shootingPoint.position, target.transform.position - shootingPoint.position), obstaclesHits, distanceToTarget);
+
+            //si le tableau est plein, je double sa taille
+            if (hitCount >= obstaclesHits.Length)
             {
-                GameObject hitObject = hit.collider.gameObject;
-                // Ajoute les objets trouvés dans une liste
+                obstaclesHits = new RaycastHit[obstaclesHits.Length * 2];
+            }
+            else
+            {
+                break;
+            }
+        }
+        while (true);
+        
+        // Vérifie s'il y a des collisions
+        if (hitCount > 0)
+        {
+            for (int i = 0; i < hitCount; i++)
+            {
+                GameObject hitObject = obstaclesHits[i].collider.gameObject;
                 touchedObstacles.Add(hitObject);
             }
             //retire du pool des obstacles l'objet visé pour ne prendre que les objets sur le chemin
-            touchedObstacles.Remove(targetedPart);
+            touchedObstacles.Remove(target);
         }
-
-        ObstacleValue();
     }
 
     //calcul le montant total du bloquage entre le point de tir et la partie visée
-    private void ObstacleValue()
+    private float ObstacleValue(List<GameObject> obstacles)
     {
         obstacleValue = 0f;
 
-        if(touchedObstacles != null)
+        if(obstacles != null)
         {
-            foreach (GameObject touchedObstacle in touchedObstacles)
+            foreach (GameObject obstacle in obstacles)
             {
-                obstacleValue += touchedObstacle.GetComponent<ObstacleValue_SC>().obstacleValue;
+                obstacleValue += obstacle.GetComponent<ObstacleValue_SC>().obstacleValue;
             }
         }
         else
         {
             Debug.Log("Pas d'obstacle entre vous et la cible");
         }
+        
+        return obstacleValue;
     }
 
     //calcul de la précision brute (avant malus / bonus de l'environnement)
@@ -297,6 +355,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void ClearAll()
     {
+        enemiesInRange.Clear();
         validTarget.Clear();
         touchedObstacles.Clear();
         poolOfTargetedParts.Clear();

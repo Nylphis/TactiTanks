@@ -3866,6 +3866,7 @@ MonoBehaviour:
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
+  maximumObstructionValue: 100
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
   distanceToPart: 0
@@ -3897,9 +3898,9 @@ MonoBehaviour:
   energyToMoveByUnit: 0.5
   energyToRotateByUnit: 0.5
   distanceToMove: 0
+  angleToRotate: 0
   timeToMove: 0
   energyToMove: 0
-  angleToRotate: 0
   xDistance: 3.8
   zDistance: 5.5
   frontEmitter: {fileID: 373373481}
@@ -4026,6 +4027,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cursorForwardValue: 0
+  cursorRotationValue: 0
+  incrementValue: 1
 --- !u!1 &1888833367
 GameObject:
   m_ObjectHideFlags: 0
@@ -4909,6 +4913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40f793a3d1501be41a875f21b42b8534, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shootingPhase_SC: {fileID: 0}
   redTag: RedTeam
   blueTag: BlueTeam
   redTanks: []
@@ -4972,6 +4977,10 @@ MonoBehaviour:
   movementControl_SC: {fileID: 0}
   cursorForwardValue: 0
   cursorRotationValue: 0
+  _distanceToMove: 0
+  _angleToRotate: 0
+  _timeToMove: 0
+  _energyToMove: 0
 --- !u!114 &4128121609750859614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5357,9 +5366,9 @@ MonoBehaviour:
   energyToMoveByUnit: 0.5
   energyToRotateByUnit: 0.5
   distanceToMove: 0
+  angleToRotate: 0
   timeToMove: 0
   energyToMove: 0
-  angleToRotate: 0
   xDistance: 3.8
   zDistance: 5.5
   frontEmitter: {fileID: 8049681544872115952}
@@ -5468,6 +5477,7 @@ MonoBehaviour:
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
+  maximumObstructionValue: 100
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
   distanceToPart: 0
@@ -5490,6 +5500,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cursorForwardValue: 0
+  cursorRotationValue: 0
+  incrementValue: 1
 --- !u!33 &5618308218773964905
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -5948,9 +5961,9 @@ MonoBehaviour:
   energyToMoveByUnit: 0.5
   energyToRotateByUnit: 0.5
   distanceToMove: 0
+  angleToRotate: 0
   timeToMove: 0
   energyToMove: 0
-  angleToRotate: 0
   xDistance: 3.8
   zDistance: 5.5
   frontEmitter: {fileID: 8049681545684116226}
@@ -5977,6 +5990,7 @@ MonoBehaviour:
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
+  maximumObstructionValue: 100
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
   distanceToPart: 0
@@ -5999,6 +6013,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cursorForwardValue: 0
+  cursorRotationValue: 0
+  incrementValue: 1
 --- !u!4 &6881147998592288372
 Transform:
   m_ObjectHideFlags: 0
@@ -6460,9 +6477,9 @@ MonoBehaviour:
   energyToMoveByUnit: 0.5
   energyToRotateByUnit: 0.5
   distanceToMove: 0
+  angleToRotate: 0
   timeToMove: 0
   energyToMove: 0
-  angleToRotate: 0
   xDistance: 3.8
   zDistance: 5.5
   frontEmitter: {fileID: 4831878236207188358}
@@ -6489,6 +6506,7 @@ MonoBehaviour:
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
+  maximumObstructionValue: 100
   targetedTank: {fileID: 0}
   targetedPart: {fileID: 0}
   distanceToPart: 0
@@ -6511,6 +6529,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df6b04b0f177fe644ac8e52674ad7e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cursorForwardValue: 0
+  cursorRotationValue: 0
+  incrementValue: 1
 --- !u!4 &7007685263096987418
 Transform:
   m_ObjectHideFlags: 0

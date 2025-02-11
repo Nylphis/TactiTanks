@@ -10,6 +10,7 @@ public class ShootingPhase_SC : MonoBehaviour
     [HideInInspector] public TankStats_SC tankStats_SC;
 
     [Header("Information sur la cible")]
+    [SerializeField] private List<GameObject> _enemiesInRange;
     [SerializeField] private List<GameObject> _validTarget;
     [SerializeField] private GameObject _targetedTank;
     [SerializeField] private GameObject _targetedPart;
@@ -30,7 +31,7 @@ public class ShootingPhase_SC : MonoBehaviour
     [Button(ButtonSizes.Large)]
     public void TrouverLesEnnemisVisibles()
     {
-        scopeAndShoot_SC.FindVisibleEnemies();
+        scopeAndShoot_SC.FindEnemiesInRange();
         UpdateValues();
     }
 
@@ -71,6 +72,7 @@ public class ShootingPhase_SC : MonoBehaviour
 
     public void UpdateValues()
     {
+        _enemiesInRange = scopeAndShoot_SC.enemiesInRange;
         _validTarget = scopeAndShoot_SC.validTarget;
         _targetedTank = scopeAndShoot_SC.targetedTank;
         _targetedPart = scopeAndShoot_SC.targetedPart;
