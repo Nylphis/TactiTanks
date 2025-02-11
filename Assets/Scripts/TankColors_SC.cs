@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TankColors : MonoBehaviour
+public class TankColors_SC : MonoBehaviour
 {
     [SerializeField] private List<GameObject> partsToChange;
     [SerializeField] private Material blueSquadMaterial;

@@ -676,7 +676,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 252963720}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.3, y: 0.35000002, z: 20.7}
+  m_LocalPosition: {x: -22.7, y: 6.98, z: 20.7}
   m_LocalScale: {x: 4.3506, y: 4.3506, z: 4.3506}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -858,7 +858,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267147546}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 30.63, y: -0.3, z: 9.1}
+  m_LocalPosition: {x: 55.3, y: -0.3, z: 1.8}
   m_LocalScale: {x: 20.278706, y: 11.01422, z: 5.7312}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2563,7 +2563,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1381561927}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15.8, y: 0.35000002, z: 20.8}
+  m_LocalPosition: {x: -3.4, y: 0.35000002, z: 41}
   m_LocalScale: {x: 4.3506, y: 4.3506, z: 4.3506}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3451,7 +3451,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757789441}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5, y: 0.35000002, z: 24.2}
+  m_LocalPosition: {x: -3.2, y: 0.35000002, z: 55.2}
   m_LocalScale: {x: 4.3506, y: 4.3506, z: 4.3506}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3863,6 +3863,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemiesInRange: []
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
@@ -4282,6 +4283,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2075094860
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2075094862}
+  - component: {fileID: 2075094861}
+  m_Layer: 0
+  m_Name: Observateur
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2075094861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075094860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce51494c63a79eb429f83a713f4182b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 252963724}
+  rayCount: 100
+  valeurIgnorance: 20
+--- !u!4 &2075094862
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075094860}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &156517116699854640
 GameObject:
@@ -4887,6 +4935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scopeAndShoot_SC: {fileID: 0}
   tankStats_SC: {fileID: 0}
+  _enemiesInRange: []
   _validTarget: []
   _targetedTank: {fileID: 0}
   _targetedPart: {fileID: 0}
@@ -5474,6 +5523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemiesInRange: []
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
@@ -5987,6 +6037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemiesInRange: []
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
@@ -6503,6 +6554,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe758ec7dd20944797001726c87a896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemiesInRange: []
   validTarget: []
   touchedObstacles: []
   poolOfTargetedParts: []
