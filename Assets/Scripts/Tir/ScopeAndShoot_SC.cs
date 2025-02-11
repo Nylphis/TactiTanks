@@ -58,27 +58,49 @@ public class ScopeAndShoot_SC : MonoBehaviour
     #region Choosing target
 
     [Button(ButtonSizes.Large)]
-    //Récupère les tank ennemis et check lequels sont à portée
-    public void FindEnemiesInRange()
+    
+    public void FindEnemiesInRange() //Récupère les tank ennemis et check lequels sont à portée
     {
         poolOfTargetedParts.Clear();
+        
         foreach (var tank in enemyTanks)
         {
             float _distanceToEnemy = Vector3.Distance(tank.transform.position, shootingPoint.position);
-            if (_distanceToEnemy <= tankStats_SC.tank.maxRange && !validTarget.Contains(tank))
+            if (_distanceToEnemy <= tankStats_SC.tank.maxRange && !enemiesInRange.Contains(tank))
             {
-                validTarget.Add(tank);
+                enemiesInRange.Add(tank);
             }
-            else if (_distanceToEnemy > tankStats_SC.tank.maxRange && validTarget.Contains(tank))
+            else if (_distanceToEnemy > tankStats_SC.tank.maxRange && enemiesInRange.Contains(tank))
             {
-                validTarget.Remove(tank);
+                enemiesInRange.Remove(tank);
             }
         }
 
-        if (validTarget.Count <= 0)
+        if (enemiesInRange.Count <= 0)
         {
             ClearAll();
             Debug.Log("Aucun ennemi n'est à portée de tir");
+        }
+        
+        FindVisibleEnemies();
+    }
+
+    private void FindVisibleEnemies() //Parmi les tanks à portée, défini ceux qui sont visibles
+    {
+        validTarget.Clear();
+        
+        if (enemiesInRange.Count > 0)
+        {
+            foreach (GameObject enemyTank in enemiesInRange)
+            {
+                UpdateTargetableParts(enemyTank);
+
+                if (poolOfTargetedParts.Count > 0)
+                {
+                    validTarget.Add(enemyTank);
+                }
+            }
+            poolOfTargetedParts.Clear();
         }
     }
     
@@ -92,69 +114,45 @@ public class ScopeAndShoot_SC : MonoBehaviour
         else
         {
             ClearAll();
-            Debug.Log("Aucune cible n'est à portée");
+            Debug.Log("Aucune cible à portée n'est visible");
         }
     }
     
-    private void NextTarget(int indexUp)
+    private void NextTarget(int indexUp) //cycle au travers des cibles valides et refresh les informations de la cible
     {
         targetIndex = (targetIndex + indexUp + validTarget.Count) % validTarget.Count;
         targetedTank = validTarget[targetIndex];
         
         UpdateTargetableParts(targetedTank); //gère la récupération des parties visibles et non détruite
         
-        /*
-        AddVisibleTank(); //gère la visibilité des tanks ennemis
-
-        if (validTarget != null && validTarget.Count > 0)
-        {
-            partIndex = 0; // set la part visée par défaut à la première de la liste
-            NextTankPart(0);
-        }
-        else
-        {
-            Debug.Log("Aucun enemi à portée n'est ciblable");
-        }
-        */
-        
-        partIndex = 0; // set la part vis?e par d?faut ? la premi?re de la liste
+        partIndex = 0; // set la partie visée par défaut à la première de la liste
         NextTankPart(0);
-        
     }
     
-    private void UpdateTargetableParts(GameObject target)
+    private void UpdateTargetableParts(GameObject target) // Refresh les parties visibles de la cible
     {
         poolOfTargetedParts.Clear();
         List<GameObject> partsToAdd = new List<GameObject>(target.GetComponent<TankStats_SC>().tank.Parts);
         
-        foreach (var part in partsToAdd) //ajoute à la liste des parties visables seulement celles qui sont visables selon leur script TankParts_SC
+        foreach (var part in partsToAdd) // ajoute à la liste des parties visables seulement celles qui sont visables selon leur script TankParts_SC
         {
-            if (part.GetComponent<TankParts_SC>().isTargetable && part != null)
+            if (IsPartVisible(part))
             {
                 poolOfTargetedParts.Add(part);
             }
         }
     }
     
-    private bool IsPartVisible(GameObject part)
+    private bool IsPartVisible(GameObject part) // méthode appellée par "UpdateTargetableParts" pour savoir si la partie est visible ou non
     {
         if (part != null && part.GetComponent<TankParts_SC>().isTargetable)
         {
             float _distanceToPart = Vector3.Distance(part.transform.position, shootingPoint.position);
             FindObstacles(part, _distanceToPart);
-            return ObstacleValue(touchedObstacles) < maximumObstructionValue;
+            return ObstacleValue(touchedObstacles) < maximumObstructionValue; // regarde si la valeur d'obstacle sur la trajectoire jusqu'à la partie est bien inférieur au maximum autorisé
         }
         return false;
     }
-    
-    private void AddVisibleTank()
-    {
-        if (poolOfTargetedParts.Count > 0 && !validTarget.Contains(targetedTank))
-        {
-            validTarget.Add(targetedTank);
-        }
-    }
-    
     
     [Button(ButtonSizes.Large)]
     public void ChoosePartToShoot()
@@ -301,7 +299,7 @@ public class ScopeAndShoot_SC : MonoBehaviour
             if(random100 > generalAccuracy)
             {
                 scratchChance = ((0.2f * generalAccuracy) / missChance) * 100;
-                Mathf.Clamp(scratchChance, 0, generalAccuracy);
+                scratchChance = Mathf.Clamp(scratchChance, 0, generalAccuracy);
                 int randomScratch = Random.Range(0, Mathf.RoundToInt(generalAccuracy));
 
                 if(randomScratch > scratchChance)
