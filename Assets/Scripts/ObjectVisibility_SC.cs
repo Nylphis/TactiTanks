@@ -77,9 +77,9 @@ public class ObjectVisibility_SC : MonoBehaviour
     {
         if (boundingPoints != null && boundingPoints.Count > 0)
         {
-            for (int i = 0; i < boundingPoints.Count; i++)
+            foreach (var point in boundingPoints)
             {
-                Gizmos.DrawLine(transform.position, boundingPoints[i]);
+                Gizmos.DrawLine(transform.position, point);
             }
         }
     }
