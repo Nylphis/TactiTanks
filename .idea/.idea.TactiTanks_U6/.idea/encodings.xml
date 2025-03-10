@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/NewMonoBehaviourScript.cs" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ObjectVisibility_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/PlayerScripts/ShootingPhase_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Barrel_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Batteries_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Breech_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Frame_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Radar_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Radiator_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Track_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/ScriptableObjects/TankParts/TankPart_Turret_SO.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/TankColors_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/TankParts_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/TankStats_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/Tir/ObstacleValue_SC.cs" charset="windows-1252" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/Tir/ScopeAndShoot_SC.cs" charset="windows-1252" />
+  </component>
+</project>

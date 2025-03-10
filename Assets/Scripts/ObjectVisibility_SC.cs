@@ -7,9 +7,9 @@ using Random = UnityEngine.Random;
 
 public class ObjectVisibility_SC : MonoBehaviour
 {
-    [SerializeField] private Transform target; // Objet à vérifier
-    [SerializeField] private int rayCount = 5; // Nombre de raycasts à lancer
-    [SerializeField] private float valeurIgnorance = 2f; // une valeur qui va servir pour ignorer les extrémités du mesh
+    [SerializeField] private Transform target; // Objet Ã  vÃ©rifier
+    [SerializeField] private int rayCount = 5; // Nombre de raycasts Ã  lancer
+    [SerializeField] private float valeurIgnorance = 2f; // une valeur qui va servir pour ignorer les extrÃ©mitÃ©es du mesh
     private List<Vector3> boundingPoints;
 
     [Button(ButtonSizes.Large)]
@@ -45,9 +45,9 @@ public class ObjectVisibility_SC : MonoBehaviour
     private Vector3[] GetSamplePoints(Bounds bounds, int count)
     {
         Vector3[] points = new Vector3[count];
-        points[0] = bounds.center;  // Inclusion du centre dans l'array (nécessaire au bon fonctionnement)
+        points[0] = bounds.center;  // Inclusion du centre dans l'array (nÃ©cessaire au bon fonctionnement)
         
-        // Définition d'une marge proportionnelle à la taille du bounding box
+        // DÃ©finition d'une marge proportionnelle Ã  la taille du bounding box
         float marginX = bounds.size.x / valeurIgnorance;
         float marginY = bounds.size.y / valeurIgnorance;
         float marginZ = bounds.size.z / valeurIgnorance;
