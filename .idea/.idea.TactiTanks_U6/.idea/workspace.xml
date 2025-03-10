@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="26109a95-cf25-4009-8bef-7a1819c0589d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.TactiTanks_U6/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TactiTanks_U6/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/ObjectVisibility_SC.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ObjectVisibility_SC.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -95,7 +96,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1741616907731</updated>
-      <workItem from="1741616911012" duration="476000" />
+      <workItem from="1741616911012" duration="1463000" />
     </task>
     <servers />
   </component>
